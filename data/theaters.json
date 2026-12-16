@@ -1,1 +1,313 @@
-[]
+[
+ {
+  "name": "KU시네마테크",
+  "name_en": null,
+  "area": "건대",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "예술영화관",
+   "확인 필요"
+  ],
+  "id": "KU시네마테크",
+  "sections": {
+   "극장 소개": "[운영 상태와 예매처 확인 필요]"
+  },
+  "programs": []
+ },
+ {
+  "name": "더숲아트시네마",
+  "name_en": null,
+  "area": "노원",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "독립·예술영화관"
+  ],
+  "id": "더숲아트시네마",
+  "sections": {
+   "극장 소개": "2016년 노원문고 안에 문을 연 독립·예술영화 전용관."
+  },
+  "programs": []
+ },
+ {
+  "name": "라이카시네마",
+  "name_en": null,
+  "area": "연희",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": "자체",
+  "instagram": null,
+  "homepage": "https://laikacinema.imweb.me/",
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "예술영화관"
+  ],
+  "id": "라이카시네마",
+  "sections": {
+   "극장 소개": "연희동 예술영화관. 홈페이지에 주 단위 상영시간표를 올린다."
+  },
+  "programs": []
+ },
+ {
+  "name": "무비랜드",
+  "name_en": null,
+  "area": "성수",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "큐레이션 극장"
+  ],
+  "id": "무비랜드",
+  "sections": {
+   "극장 소개": "2024년 2월 성수동에 문을 연 30석 극장. 매달 한 명의 큐레이터가 상영작을 고른다."
+  },
+  "programs": []
+ },
+ {
+  "name": "서울아트시네마",
+  "name_en": null,
+  "area": "종로",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "시네마테크"
+  ],
+  "id": "서울아트시네마",
+  "sections": {
+   "극장 소개": "2002년 문을 연 서울의 민간 비영리 시네마테크 전용관. 고전 회고전과 감독 특별전이 중심이다."
+  },
+  "programs": []
+ },
+ {
+  "name": "서울영화센터",
+  "name_en": null,
+  "area": "충무로",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": "디트릭스",
+  "instagram": null,
+  "homepage": "https://www.seoulfilmcenter.com",
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "공공 영화문화공간"
+  ],
+  "id": "서울영화센터",
+  "sections": {
+   "극장 소개": "2025년 11월 28일 개관한 서울시 공공 영화문화공간(3개관). 1관(166석)은 35mm 필름 상영이 가능하다. 서울영화센터 누리집과 디트릭스에서 예매한다. 루프톱 '스카이시네마'를 운영한다."
+  },
+  "programs": []
+ },
+ {
+  "name": "시네마테크KOFA",
+  "name_en": null,
+  "area": "상암",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": "자체",
+  "instagram": null,
+  "homepage": "https://www.koreafilm.or.kr/cinematheque",
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "시네마테크",
+   "무료"
+  ],
+  "id": "시네마테크KOFA",
+  "sections": {
+   "극장 소개": "한국영상자료원 안 시네마테크(1관 321석, 2관 150석). 모든 상영이 무료지만 좌석 예매와 발권이 필요하다. 일·월요일 휴관."
+  },
+  "programs": []
+ },
+ {
+  "name": "씨네큐브 광화문",
+  "name_en": null,
+  "area": "광화문",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": "디트릭스",
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "예술영화관"
+  ],
+  "id": "씨네큐브 광화문",
+  "sections": {
+   "극장 소개": "흥국생명빌딩 지하의 예술영화 전용관(2개관). 정시 입장, 상영 중 조명을 켜지 않는 관람 원칙이 있다. 예매 앱은 디트릭스가 운영한다."
+  },
+  "programs": []
+ },
+ {
+  "name": "아리랑시네센터",
+  "name_en": null,
+  "area": "성북",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "공립영화관"
+  ],
+  "id": "아리랑시네센터",
+  "sections": {
+   "극장 소개": "성북구 공립영화관. 상업영화와 독립영화를 함께 상영하고, 3관은 독립영화관 '아리랑인디웨이브'로 운영한다."
+  },
+  "programs": []
+ },
+ {
+  "name": "아트나인",
+  "name_en": null,
+  "area": "이수",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "예술영화관",
+   "확인 필요"
+  ],
+  "id": "아트나인",
+  "sections": {
+   "극장 소개": "[운영 상태와 예매처 확인 필요]"
+  },
+  "programs": []
+ },
+ {
+  "name": "아트하우스 모모",
+  "name_en": null,
+  "area": "신촌",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": "디트릭스",
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "예술영화관"
+  ],
+  "id": "아트하우스 모모",
+  "sections": {
+   "극장 소개": "이화여대 안 예술영화관. 디트릭스로 예매한다."
+  },
+  "programs": []
+ },
+ {
+  "name": "에무시네마",
+  "name_en": null,
+  "area": "광화문",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "예술영화관"
+  ],
+  "id": "에무시네마",
+  "sections": {
+   "극장 소개": "광화문 일대의 복합문화공간 에무 안 예술영화관. 루프톱 야외 상영 프로그램을 운영한다."
+  },
+  "programs": []
+ },
+ {
+  "name": "인디스페이스",
+  "name_en": null,
+  "area": "홍대",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "독립영화관"
+  ],
+  "id": "인디스페이스",
+  "sections": {
+   "극장 소개": "2007년 문을 연 국내 첫 독립영화 전용관. 정기 기획전, 특별 상영, 인디토크(감독과의 대화)를 운영한다."
+  },
+  "programs": []
+ },
+ {
+  "name": "필름포럼",
+  "name_en": null,
+  "area": "신촌",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "booking_url": null,
+  "booking_platform": null,
+  "instagram": null,
+  "homepage": null,
+  "screens": null,
+  "stamp": null,
+  "tags": [
+   "예술영화관"
+  ],
+  "id": "필름포럼",
+  "sections": {
+   "극장 소개": "신촌의 예술영화관."
+  },
+  "programs": []
+ }
+]
