@@ -435,12 +435,23 @@
  },
  {
   "title_ko": "그녀가 돌아온 날",
-  "title_en": null,
-  "director": [],
-  "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "title_en": "THE DAY SHE RETURNS",
+  "director": [
+   "홍상수"
+  ],
+  "director_en": [
+   "HONG Sang-soo"
+  ],
+  "cast": [
+   "송선미",
+   "조윤희",
+   "박미소",
+   "김선진"
+  ],
+  "runtime": 84,
+  "country": [
+   "한국"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-05-06",
@@ -825,12 +836,23 @@
  },
  {
   "title_ko": "내 이름은",
-  "title_en": null,
-  "director": [],
-  "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "title_en": "My Name",
+  "director": [
+   "정지영"
+  ],
+  "director_en": [
+   "CHUNG Ji-young"
+  ],
+  "cast": [
+   "염혜란",
+   "신우빈",
+   "최준우",
+   "박지빈"
+  ],
+  "runtime": 112,
+  "country": [
+   "한국"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-04-15",
@@ -2109,12 +2131,24 @@
  },
  {
   "title_ko": "르누아르",
-  "title_en": null,
-  "director": [],
-  "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "title_en": "RENOIR",
+  "director": [
+   "하야카와 치에"
+  ],
+  "director_en": [
+   "Hayakawa Chie"
+  ],
+  "cast": [
+   "스즈키 유이",
+   "이시다 히카리",
+   "릴리 프랭키",
+   "카와이 유미"
+  ],
+  "runtime": 119,
+  "country": [
+   "일본",
+   "프랑스"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-04-22",
@@ -2130,12 +2164,21 @@
  },
  {
   "title_ko": "리 크로닌의 미이라",
-  "title_en": null,
-  "director": [],
-  "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "title_en": "Lee Cronin's The Mummy",
+  "director": [
+   "리 크로닌"
+  ],
+  "director_en": [
+   "Lee Cronin"
+  ],
+  "cast": [
+   "잭 레이너",
+   "라이아 코스타"
+  ],
+  "runtime": 134,
+  "country": [
+   "미국"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-04-22",
@@ -3954,12 +3997,21 @@
  },
  {
   "title_ko": "쉘터",
-  "title_en": null,
-  "director": [],
-  "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "title_en": "Shelter",
+  "director": [
+   "릭 로먼 워"
+  ],
+  "director_en": [
+   "Ric Roman Waugh"
+  ],
+  "cast": [
+   "제이슨 스타뎀",
+   "보디 레이 브레스낙"
+  ],
+  "runtime": 107,
+  "country": [
+   "미국"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-04-15",
@@ -5760,12 +5812,23 @@
  },
  {
   "title_ko": "이반리 장만옥",
-  "title_en": null,
-  "director": [],
-  "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "title_en": "Manok",
+  "director": [
+   "이유진"
+  ],
+  "director_en": [
+   "LEE Yujin"
+  ],
+  "cast": [
+   "양말복",
+   "성재윤",
+   "박완규",
+   "김정영"
+  ],
+  "runtime": 108,
+  "country": [
+   "한국"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-06-10",
@@ -6270,12 +6333,21 @@
  },
  {
   "title_ko": "직장상사 길들이기",
-  "title_en": null,
-  "director": [],
-  "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "title_en": "Send Help",
+  "director": [
+   "샘 레이미"
+  ],
+  "director_en": [
+   "Sam Raimi"
+  ],
+  "cast": [
+   "레이첼 맥아담스",
+   "딜런 오브라이언"
+  ],
+  "runtime": 112,
+  "country": [
+   "미국"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-01-28",
@@ -6629,12 +6701,17 @@
  },
  {
   "title_ko": "침묵의 친구",
-  "title_en": null,
+  "title_en": "Silent Friend",
   "director": [],
   "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "cast": [
+   "양조위",
+   "레아 세이두"
+  ],
+  "runtime": 147,
+  "country": [
+   "독일"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-04-15",
@@ -7717,12 +7794,21 @@
  },
  {
   "title_ko": "현재를 위하여",
-  "title_en": null,
-  "director": [],
-  "director_en": [],
-  "cast": [],
-  "runtime": null,
-  "country": [],
+  "title_en": "SOAR",
+  "director": [
+   "김다솜"
+  ],
+  "director_en": [
+   "KIM Da-som"
+  ],
+  "cast": [
+   "황보운",
+   "채정안"
+  ],
+  "runtime": 90,
+  "country": [
+   "한국"
+  ],
   "film_type": null,
   "release_status": null,
   "release_kr": "2026-06-17",

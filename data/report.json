@@ -14,12 +14,6 @@
    ]
   },
   {
-   "film": "그녀가 돌아온 날",
-   "missing": [
-    "director"
-   ]
-  },
-  {
    "film": "긴긴밤",
    "missing": [
     "release_kr"
@@ -29,12 +23,6 @@
    "film": "나니아 - 마법사의 조카",
    "missing": [
     "release_kr"
-   ]
-  },
-  {
-   "film": "내 이름은",
-   "missing": [
-    "director"
    ]
   },
   {
@@ -88,18 +76,6 @@
   },
   {
    "film": "류이치 사카모토 - 다이어리",
-   "missing": [
-    "director"
-   ]
-  },
-  {
-   "film": "르누아르",
-   "missing": [
-    "director"
-   ]
-  },
-  {
-   "film": "리 크로닌의 미이라",
    "missing": [
     "director"
    ]
@@ -177,12 +153,6 @@
    ]
   },
   {
-   "film": "쉘터",
-   "missing": [
-    "director"
-   ]
-  },
-  {
    "film": "아이스 에이지 6 - 화산 대폭발",
    "missing": [
     "release_kr",
@@ -220,12 +190,6 @@
    ]
   },
   {
-   "film": "이반리 장만옥",
-   "missing": [
-    "director"
-   ]
-  },
-  {
    "film": "주희에게",
    "missing": [
     "director"
@@ -235,12 +199,6 @@
    "film": "쥬만지 - 오픈 월드",
    "missing": [
     "release_kr"
-   ]
-  },
-  {
-   "film": "직장상사 길들이기",
-   "missing": [
-    "director"
    ]
   },
   {
@@ -268,12 +226,6 @@
    ]
   },
   {
-   "film": "현재를 위하여",
-   "missing": [
-    "director"
-   ]
-  },
-  {
    "film": "호컴",
    "missing": [
     "director"
@@ -286,7 +238,7 @@
    ]
   }
  ],
- "generated_at": "2026-12-16T05:58:34+00:00",
+ "generated_at": "2026-12-16T05:59:43+00:00",
  "counts": {
   "films": 272,
   "theaters": 0,
