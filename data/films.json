@@ -1,5 +1,38 @@
 [
  {
+  "title_ko": "1980 사북",
+  "title_en": "1980 Sabuk",
+  "director": [
+   "박봉남"
+  ],
+  "director_en": [],
+  "cast": [],
+  "runtime": 128,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2025-10-29",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20212425",
+  "tmdb_id": 1329853,
+  "poster": "https://image.tmdb.org/t/p/w185/dGXnfXEVEwGi3lr8lMVNjfVrzt4.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "1980 사북",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-22 아트나인)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "28년 후: 뼈의 사원",
   "title_en": "28 Years Later: The Bone Temple",
   "director": [
@@ -28,6 +61,44 @@
   "link": null,
   "tags": [],
   "id": "28년 후 - 뼈의 사원",
+  "programs": []
+ },
+ {
+  "title_ko": "8과 1/2",
+  "title_en": "Eight and a Half",
+  "director": [
+   "페데리코 펠리니"
+  ],
+  "director_en": [
+   "Federico Fellini"
+  ],
+  "cast": [
+   "마르첼로 마스트로얀니",
+   "클라우디아 카르디날레"
+  ],
+  "runtime": 139,
+  "country": [
+   "이탈리아"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2025-07-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19638041",
+  "tmdb_id": 422,
+  "poster": "https://image.tmdb.org/t/p/w185/8ShY9iLtn7cvNYdgYLmmc1yVDrm.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "8과 1 2",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 라이카시네마)"
+  },
   "programs": []
  },
  {
@@ -122,6 +193,37 @@
   "link": null,
   "tags": [],
   "id": "거짓말 - 4K 무삭제 완전판",
+  "programs": []
+ },
+ {
+  "title_ko": "게오르그 바젤리츠",
+  "title_en": "Georg Baselitz",
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": 105,
+  "country": [
+   "독일"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20266683",
+  "tmdb_id": 851710,
+  "poster": "https://image.tmdb.org/t/p/w185/wfjZu7xCRbmlxxvMGKsBct9ww1D.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "게오르그 바젤리츠",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 씨네큐브 광화문)"
+  },
   "programs": []
  },
  {
@@ -242,6 +344,70 @@
   "link": null,
   "tags": [],
   "id": "고독의 오후",
+  "programs": []
+ },
+ {
+  "title_ko": "고래의 바다",
+  "title_en": "Sea of Whales",
+  "director": [
+   "이정준"
+  ],
+  "director_en": [
+   "Jeong-joon Lee"
+  ],
+  "cast": [],
+  "runtime": 91,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-12-02",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20265720",
+  "tmdb_id": 1706662,
+  "poster": "https://image.tmdb.org/t/p/w185/f7Fr6BEfvhdeCqKyK0CwSCor5qm.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "고래의 바다",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 씨네큐브 광화문)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "공무도하",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": null,
+  "poster": null,
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "공무도하",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 서울영화센터)"
+  },
   "programs": []
  },
  {
@@ -869,6 +1035,44 @@
   "programs": []
  },
  {
+  "title_ko": "내 인생을 망친 제인 오스틴",
+  "title_en": "Jane Austen Wrecked My Life",
+  "director": [
+   "로라 피아니"
+  ],
+  "director_en": [
+   "Laura Piani"
+  ],
+  "cast": [
+   "카밀 러더퍼드",
+   "파블로 폴리"
+  ],
+  "runtime": 98,
+  "country": [
+   "프랑스"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-12-09",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20268404",
+  "tmdb_id": 1082424,
+  "poster": "https://image.tmdb.org/t/p/w185/80ciWppfDyzLBKMZJC1M2kkwtwK.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "내 인생을 망친 제인 오스틴",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 씨네큐브 광화문)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "내일의 민재",
   "title_en": "TOMORROW'S MIN-JAE",
   "director": [
@@ -1343,6 +1547,88 @@
   "programs": []
  },
  {
+  "title_ko": "더 랍스터",
+  "title_en": "The Lobster",
+  "director": [
+   "요르고스 란티모스"
+  ],
+  "director_en": [
+   "Giorgos Lanthimos"
+  ],
+  "cast": [
+   "콜린 파렐",
+   "레이첼 와이즈",
+   "레아 세이두",
+   "벤 위쇼"
+  ],
+  "runtime": 118,
+  "country": [
+   "영국",
+   "그리스",
+   "아일랜드",
+   "네덜란드",
+   "프랑스"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2015-10-29",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20150862",
+  "tmdb_id": 254320,
+  "poster": "https://image.tmdb.org/t/p/w185/xzcgaz0GScYIUMT8XaRInaSb60c.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "더 랍스터",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "더 폴: 디렉터스 컷",
+  "title_en": "The Fall",
+  "director": [
+   "타셈 싱"
+  ],
+  "director_en": [
+   "Tarsem Singh"
+  ],
+  "cast": [
+   "리 페이스",
+   "카틴카 언타루"
+  ],
+  "runtime": 119,
+  "country": [
+   "영국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2024-12-25",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20246777",
+  "tmdb_id": 14784,
+  "poster": "https://image.tmdb.org/t/p/w185/i4fdAyiapSg2RCoQ1O081drER9D.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "더 폴 - 디렉터스 컷",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-23 에무시네마)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "데몬 샤크 헌터스",
   "title_en": "The Last Breath",
   "director": [
@@ -1422,6 +1708,46 @@
   "link": null,
   "tags": [],
   "id": "도그 스타 - 마지막 희망",
+  "programs": []
+ },
+ {
+  "title_ko": "돼지가 우물에 빠진 날",
+  "title_en": "The Day a Pig Fell into a Well",
+  "director": [
+   "홍상수"
+  ],
+  "director_en": [
+   "HONG Sang-soo"
+  ],
+  "cast": [
+   "김의성",
+   "박진성",
+   "조은숙",
+   "이응경"
+  ],
+  "runtime": 114,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "1996-05-15",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19960051",
+  "tmdb_id": 86267,
+  "poster": "https://image.tmdb.org/t/p/w185/o3DRqviGpktZCTODUXOqiZD6g9z.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "돼지가 우물에 빠진 날",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 에무시네마)"
+  },
   "programs": []
  },
  {
@@ -1606,6 +1932,46 @@
   "programs": []
  },
  {
+  "title_ko": "드라이브 마이 카",
+  "title_en": "Drive My Car",
+  "director": [
+   "하마구치 류스케"
+  ],
+  "director_en": [
+   "HAMAGUCHI Ryusuke"
+  ],
+  "cast": [
+   "니시지마 히데토시",
+   "미우라 토코",
+   "오카다 마사키",
+   "기리시마 레이카"
+  ],
+  "runtime": 179,
+  "country": [
+   "일본"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2021-12-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20218415",
+  "tmdb_id": 1236214,
+  "poster": null,
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "드라이브 마이 카",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 씨네큐브 광화문)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "드라큘라: 러브 테일",
   "title_en": "Dracula: A Love Tale",
   "director": [
@@ -1779,6 +2145,75 @@
   "programs": []
  },
  {
+  "title_ko": "라라랜드",
+  "title_en": "LA LA LAND",
+  "director": [
+   "데이미언 셔젤"
+  ],
+  "director_en": [
+   "Damien Chazelle"
+  ],
+  "cast": [
+   "엠마 스톤",
+   "라이언 고슬링",
+   "핀 위트록",
+   "J.K. 시몬스"
+  ],
+  "runtime": 127,
+  "country": [
+   "미국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2016-12-07",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20167904",
+  "tmdb_id": 313369,
+  "poster": "https://image.tmdb.org/t/p/w185/ad9ndytwOckyShSc0A6tx1rZRkW.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "라라랜드",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "라이트하우스",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 503919,
+  "poster": "https://image.tmdb.org/t/p/w185/tpu92BfGTkkHlg9tDi1jnVMOXmE.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "라이트하우스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 아트하우스 모모)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "란 12.3",
   "title_en": "RAN 12.3",
   "director": [
@@ -1803,6 +2238,64 @@
   "link": null,
   "tags": [],
   "id": "란 12.3",
+  "programs": []
+ },
+ {
+  "title_ko": "러브 액츄얼리",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 508,
+  "poster": "https://image.tmdb.org/t/p/w185/tvaPe5kPoJCLn0xycctkHUaph7w.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "러브 액츄얼리",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-23 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "러브레터",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 47002,
+  "poster": "https://image.tmdb.org/t/p/w185/v1ZHoLx5GFUMZJ5jaeBkIeOhsvu.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "러브레터",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 에무시네마)"
+  },
   "programs": []
  },
  {
@@ -2046,6 +2539,46 @@
   "programs": []
  },
  {
+  "title_ko": "로슈포르의 숙녀들",
+  "title_en": "The Young Girls of Rochefort",
+  "director": [
+   "자끄 드미"
+  ],
+  "director_en": [
+   "Jacques Demy"
+  ],
+  "cast": [
+   "까뜨린느 드뇌브",
+   "프랑수아즈 도를리크",
+   "다니엘 다리우",
+   "진 켈리"
+  ],
+  "runtime": 127,
+  "country": [
+   "프랑스"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2019-08-22",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20157989",
+  "tmdb_id": 2433,
+  "poster": "https://image.tmdb.org/t/p/w185/xwiA2BA91M4NQQfSWpS93RKOK1a.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "로슈포르의 숙녀들",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-22 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "룩백",
   "title_en": "Look Back",
   "director": [
@@ -2131,6 +2664,43 @@
   "link": null,
   "tags": [],
   "id": "류이치 사카모토 - 도쿄 멜로디",
+  "programs": []
+ },
+ {
+  "title_ko": "류이치 사카모토: 오퍼스",
+  "title_en": "Ryuichi Sakamoto: Opus",
+  "director": [
+   "소라 네오"
+  ],
+  "director_en": [
+   "SORA Neo"
+  ],
+  "cast": [
+   "류이치 사카모토"
+  ],
+  "runtime": 103,
+  "country": [
+   "일본"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2023-12-27",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20236080",
+  "tmdb_id": 1156189,
+  "poster": "https://image.tmdb.org/t/p/w185/qF5T7C2pJPPoF7u1bBVY8xsT65i.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "류이치 사카모토 - 오퍼스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 아트나인)"
+  },
   "programs": []
  },
  {
@@ -2546,6 +3116,44 @@
   "programs": []
  },
  {
+  "title_ko": "마티아스와 막심",
+  "title_en": "Matthias & Maxime",
+  "director": [
+   "자비에 돌란"
+  ],
+  "director_en": [
+   "Xavier Dolan"
+  ],
+  "cast": [
+   "자비에 돌란",
+   "가브리엘 달메이다 프레이타스"
+  ],
+  "runtime": 120,
+  "country": [
+   "캐나다"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2020-07-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20190735",
+  "tmdb_id": 519141,
+  "poster": "https://image.tmdb.org/t/p/w185/cqFexAWJswq1f69IlbMsqL7aded.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "마티아스와 막심",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 아트나인)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "만달로리안과 그로구",
   "title_en": "STAR WARS: THE MANDALORIAN AND GROGU",
   "director": [
@@ -2634,6 +3242,46 @@
   "link": null,
   "tags": [],
   "id": "매드 댄스 오피스",
+  "programs": []
+ },
+ {
+  "title_ko": "매쉬빌",
+  "title_en": "Mash Ville",
+  "director": [
+   "황욱"
+  ],
+  "director_en": [
+   "HWANG Wook"
+  ],
+  "cast": [
+   "전신환",
+   "박종환",
+   "진예솔",
+   "김형균"
+  ],
+  "runtime": 126,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-10-28",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20249903",
+  "tmdb_id": 1287846,
+  "poster": "https://image.tmdb.org/t/p/w185/r3HJGwejUkyuKQtS3HzYdwVuHYF.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "매쉬빌",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 서울영화센터)"
+  },
   "programs": []
  },
  {
@@ -2965,6 +3613,35 @@
   "programs": []
  },
  {
+  "title_ko": "미국인 친구",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 477663,
+  "poster": "https://image.tmdb.org/t/p/w185/wke2THL4djUR8b8VfEj0XZI5XW2.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "미국인 친구",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "미니언즈 & 몬스터즈",
   "title_en": "MINIONS & MONSTERS",
   "director": [
@@ -2992,6 +3669,46 @@
   "programs": []
  },
  {
+  "title_ko": "미망교실",
+  "title_en": "Classroom Delusions",
+  "director": [
+   "서은영"
+  ],
+  "director_en": [
+   "SEO Eun-young"
+  ],
+  "cast": [
+   "박종환",
+   "한해인",
+   "권용근",
+   "배준형"
+  ],
+  "runtime": 102,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-12-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20249832",
+  "tmdb_id": 1276686,
+  "poster": "https://image.tmdb.org/t/p/w185/5Z4n0BOLN0RfyU3t9IZtwvGgYQP.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "미망교실",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "미명",
   "title_en": "The Glimmering",
   "director": [
@@ -3016,6 +3733,35 @@
   "link": null,
   "tags": [],
   "id": "미명",
+  "programs": []
+ },
+ {
+  "title_ko": "미션",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 1369554,
+  "poster": "https://image.tmdb.org/t/p/w185/gHQTg7KgC7VPMcy6f6zfJc8fu34.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "미션",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 서울영화센터)"
+  },
   "programs": []
  },
  {
@@ -3100,6 +3846,35 @@
   "programs": []
  },
  {
+  "title_ko": "바람이 전하는 말",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 1268800,
+  "poster": "https://image.tmdb.org/t/p/w185/calwHmJS1axlVI0TBwyxqnC2lD3.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "바람이 전하는 말",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-21 아트나인)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "반칙왕 몽키",
   "title_en": "The Rule Breaker",
   "director": [
@@ -3126,6 +3901,46 @@
   "link": null,
   "tags": [],
   "id": "반칙왕 몽키",
+  "programs": []
+ },
+ {
+  "title_ko": "밤을 기다리는 사람들",
+  "title_en": "NIGHTHAWKS",
+  "director": [
+   "윤유경",
+   "조성환"
+  ],
+  "director_en": [
+   "Sung Cho"
+  ],
+  "cast": [
+   "심은경",
+   "박호산",
+   "김준한"
+  ],
+  "runtime": 60,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-12-16",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20268911",
+  "tmdb_id": 21610,
+  "poster": "https://image.tmdb.org/t/p/w185/gSx6Ab5Rc2zdppwNWVIohJgMWvd.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "밤을 기다리는 사람들",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 라이카시네마)"
+  },
   "programs": []
  },
  {
@@ -3274,6 +4089,46 @@
   "programs": []
  },
  {
+  "title_ko": "베를린 천사의 시",
+  "title_en": "Wings Of Desire",
+  "director": [
+   "빔 벤더스"
+  ],
+  "director_en": [
+   "Wim Wenders"
+  ],
+  "cast": [
+   "브루노 간츠",
+   "솔베이그 도마르틴",
+   "오토 잔더",
+   "피터 포크"
+  ],
+  "runtime": 129,
+  "country": [
+   "프랑스"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "1993-05-15",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20050314",
+  "tmdb_id": 144,
+  "poster": "https://image.tmdb.org/t/p/w185/yN2CfkDyOyncwKw5G1BIVXN3fxf.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "베를린 천사의 시",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "베헤모스!",
   "title_en": "Behemoth!",
   "director": [
@@ -3395,6 +4250,44 @@
   "programs": []
  },
  {
+  "title_ko": "붉은 사막",
+  "title_en": "The Red Desert",
+  "director": [
+   "미켈란젤로 안토니오니"
+  ],
+  "director_en": [
+   "Michelangelo Antonioni"
+  ],
+  "cast": [
+   "모니카 비티",
+   "리차드 해리스"
+  ],
+  "runtime": 117,
+  "country": [
+   "이탈리아"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2023-07-26",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19648021",
+  "tmdb_id": 26638,
+  "poster": "https://image.tmdb.org/t/p/w185/u9GdCKd4IIMs9htCNmHWTfT2s6A.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "붉은 사막",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-22 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "브라이드!",
   "title_en": "The Bride!",
   "director": [
@@ -3424,6 +4317,84 @@
   "link": null,
   "tags": [],
   "id": "브라이드!",
+  "programs": []
+ },
+ {
+  "title_ko": "블루 벨벳",
+  "title_en": "Blue Velvet",
+  "director": [
+   "데이빗 린치"
+  ],
+  "director_en": [
+   "David Lynch"
+  ],
+  "cast": [
+   "카일 맥라클란",
+   "이사벨라 로셀리니",
+   "데니스 호퍼"
+  ],
+  "runtime": 120,
+  "country": [
+   "미국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "1992-10-17",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19920315",
+  "tmdb_id": 793,
+  "poster": "https://image.tmdb.org/t/p/w185/ad5xNQg53japfM6zHXinqPpOg25.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "블루 벨벳",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "블루 자이언트",
+  "title_en": "Blue Giant",
+  "director": [
+   "타치카와 유즈루"
+  ],
+  "director_en": [
+   "Yuzuru Tachikawa"
+  ],
+  "cast": [
+   "야마다 유키",
+   "마미야 쇼타로",
+   "오카야마 아마네"
+  ],
+  "runtime": 119,
+  "country": [
+   "일본"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2023-10-18",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20233178",
+  "tmdb_id": 887870,
+  "poster": "https://image.tmdb.org/t/p/w185/zHFvjM57ynDvwGtLU5RSZoBfYbY.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "블루 자이언트",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 라이카시네마)"
+  },
   "programs": []
  },
  {
@@ -3566,6 +4537,46 @@
   "link": null,
   "tags": [],
   "id": "사진의 얼굴",
+  "programs": []
+ },
+ {
+  "title_ko": "사탄탱고",
+  "title_en": "Satantango",
+  "director": [
+   "벨라 타르"
+  ],
+  "director_en": [
+   "Bela Tarr"
+  ],
+  "cast": [
+   "미할리 빅",
+   "푸티 호르바스"
+  ],
+  "runtime": 439,
+  "country": [
+   "헝가리",
+   "독일",
+   "스위스"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20147111",
+  "tmdb_id": 31414,
+  "poster": "https://image.tmdb.org/t/p/w185/cOrtWdUflqXL9BqoQNjv9WwQiPs.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "사탄탱고",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 에무시네마)"
+  },
   "programs": []
  },
  {
@@ -3718,6 +4729,81 @@
   "link": null,
   "tags": [],
   "id": "새벽의 Tango",
+  "programs": []
+ },
+ {
+  "title_ko": "석류의 빛깔",
+  "title_en": "The Color of Pomegranates",
+  "director": [
+   "세르게이 파라자노프"
+  ],
+  "director_en": [
+   "Sergei Parajanov"
+  ],
+  "cast": [],
+  "runtime": 80,
+  "country": [
+   "소련"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2025-11-26",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20125316",
+  "tmdb_id": 26302,
+  "poster": "https://image.tmdb.org/t/p/w185/k1qAufYqTp4RZ92OEMrAShuupY.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "석류의 빛깔",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-23 에무시네마)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "세계의 주인",
+  "title_en": "The World of Love",
+  "director": [
+   "윤가은"
+  ],
+  "director_en": [
+   "YOON Ga-eun"
+  ],
+  "cast": [
+   "서수빈",
+   "장혜진",
+   "김정식",
+   "강채윤"
+  ],
+  "runtime": 119,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2025-10-22",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20247429",
+  "tmdb_id": 1317512,
+  "poster": "https://image.tmdb.org/t/p/w185/1UrMMAChGXORYrbCef7GNId98Vk.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "세계의 주인",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-21 아트나인)"
+  },
   "programs": []
  },
  {
@@ -3927,6 +5013,44 @@
   "programs": []
  },
  {
+  "title_ko": "수능 창시자",
+  "title_en": "Frankenstein of Korean Education;  Founder of Suneung",
+  "director": [
+   "백진우"
+  ],
+  "director_en": [],
+  "cast": [
+   "최은민",
+   "남재원",
+   "윤건",
+   "강채연"
+  ],
+  "runtime": 77,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-11-25",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20256771",
+  "tmdb_id": 1522749,
+  "poster": "https://image.tmdb.org/t/p/w185/tZC9WffXvV7zArXPFQqKm8EGhOt.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "수능 창시자",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 서울영화센터)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "수능, 출제의 비밀",
   "title_en": "Ugly Duckling Ms. Maeng",
   "director": [
@@ -3986,6 +5110,47 @@
   "programs": []
  },
  {
+  "title_ko": "순응자",
+  "title_en": "The Conformist",
+  "director": [
+   "베르나르도 베르톨루치"
+  ],
+  "director_en": [
+   "Bernardo Bertolucci"
+  ],
+  "cast": [
+   "장-루이 트린티냥",
+   "스테파니아 산드렐리",
+   "도미니크 샌다"
+  ],
+  "runtime": 112,
+  "country": [
+   "이탈리아",
+   "프랑스",
+   "독일"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2016-01-28",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20150762",
+  "tmdb_id": 8416,
+  "poster": "https://image.tmdb.org/t/p/w185/nBJhFI9HJX2EAejk0ksNtwQTGFp.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "순응자",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-23 서울영화센터)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "술타나의 꿈",
   "title_en": "Sultana’s Dream",
   "director": [],
@@ -4006,6 +5171,46 @@
   "link": null,
   "tags": [],
   "id": "술타나의 꿈",
+  "programs": []
+ },
+ {
+  "title_ko": "쉘부르의 우산",
+  "title_en": "The Umbrellas Of Cherbourg",
+  "director": [
+   "자끄 드미"
+  ],
+  "director_en": [
+   "Jacques Demy"
+  ],
+  "cast": [
+   "까뜨린느 드뇌브",
+   "니노 카스텔누오보",
+   "마르크 미셸"
+  ],
+  "runtime": 92,
+  "country": [
+   "프랑스",
+   "독일"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "1992-09-26",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20080603",
+  "tmdb_id": 5967,
+  "poster": "https://image.tmdb.org/t/p/w185/swgClRI2kbOfg0CEgTDC0IUsaWI.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "쉘부르의 우산",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 라이카시네마)"
+  },
   "programs": []
  },
  {
@@ -4101,6 +5306,46 @@
   "link": null,
   "tags": [],
   "id": "슈퍼걸",
+  "programs": []
+ },
+ {
+  "title_ko": "스윙걸즈",
+  "title_en": "Swing Girls",
+  "director": [
+   "야구치 시노부"
+  ],
+  "director_en": [
+   "Shinobu Yaguchi"
+  ],
+  "cast": [
+   "우에노 주리",
+   "간지야 시호리",
+   "모토카리야 유이카",
+   "히라오카 유타"
+  ],
+  "runtime": 103,
+  "country": [
+   "일본"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2006-03-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20060045",
+  "tmdb_id": 36592,
+  "poster": "https://image.tmdb.org/t/p/w185/hgoTGkwNu5IM5n5ombnZiKRq3Lz.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "스윙걸즈",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 라이카시네마)"
+  },
   "programs": []
  },
  {
@@ -4564,6 +5809,44 @@
   "programs": []
  },
  {
+  "title_ko": "아사코",
+  "title_en": "Asako I & II",
+  "director": [
+   "하마구치 류스케"
+  ],
+  "director_en": [
+   "HAMAGUCHI Ryusuke"
+  ],
+  "cast": [
+   "히가시데 마사히로",
+   "카라타 에리카"
+  ],
+  "runtime": 119,
+  "country": [
+   "일본"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2019-03-14",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20181200",
+  "tmdb_id": 487850,
+  "poster": "https://image.tmdb.org/t/p/w185/tDuXhTiEyjt721MDYQ2Km5G0Uej.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "아사코",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 아트나인)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "아이스 에이지 6: 화산 대폭발",
   "title_en": "Ice Age: Boiling Point",
   "director": [],
@@ -4771,6 +6054,35 @@
   "link": null,
   "tags": [],
   "id": "암살자(들)",
+  "programs": []
+ },
+ {
+  "title_ko": "애정만세",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 199315,
+  "poster": "https://image.tmdb.org/t/p/w185/7zqUStZKoJhUgYC749SnveAJGbf.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "애정만세",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 서울영화센터)"
+  },
   "programs": []
  },
  {
@@ -5591,6 +6903,37 @@
   "programs": []
  },
  {
+  "title_ko": "움베르토 에코. 세계의 도서관",
+  "title_en": "Umberto Eco. A Library of the World",
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": 76,
+  "country": [
+   "이탈리아"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2024-12-11",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20244796",
+  "tmdb_id": 1089512,
+  "poster": "https://image.tmdb.org/t/p/w185/griwp9jGj4Ne8xC88UWIF6ISHfz.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "움베르토 에코. 세계의 도서관",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 서울영화센터)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "워페어",
   "title_en": "Warfare",
   "director": [
@@ -5834,6 +7177,122 @@
   "programs": []
  },
  {
+  "title_ko": "육체의 약속",
+  "title_en": "Promises",
+  "director": [
+   "김기영"
+  ],
+  "director_en": [
+   "KIM Ki-young"
+  ],
+  "cast": [
+   "이정길",
+   "김지미"
+  ],
+  "runtime": 95,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "1975-07-26",
+  "release_month": null,
+  "year": 1975,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19750082",
+  "tmdb_id": 279159,
+  "poster": "https://image.tmdb.org/t/p/w185/ea7jZ1hOQP7GRUvmID4dMfOsONg.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "육체의 약속",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 서울영화센터)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "윤희에게",
+  "title_en": "Moonlit Winter",
+  "director": [
+   "임대형"
+  ],
+  "director_en": [
+   "LIM Dae-hyung"
+  ],
+  "cast": [
+   "김희애",
+   "나카무라 유코",
+   "김소혜",
+   "성유빈"
+  ],
+  "runtime": 104,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2019-11-14",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20196284",
+  "tmdb_id": 578209,
+  "poster": "https://image.tmdb.org/t/p/w185/fh8gZVe1gxrCfe8AI9eXrloiykJ.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "윤희에게",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 에무시네마)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "이다",
+  "title_en": "Ida",
+  "director": [
+   "파벨 파블리코브스키"
+  ],
+  "director_en": [
+   "Pawel Pawlikowski"
+  ],
+  "cast": [
+   "조안나 쿠릭"
+  ],
+  "runtime": 82,
+  "country": [
+   "폴란드",
+   "덴마크"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2015-02-18",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20145462",
+  "tmdb_id": 209274,
+  "poster": "https://image.tmdb.org/t/p/w185/cJLPdhmd92wNOFigA05E7ySQwNx.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "이다",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 씨네큐브 광화문)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "이반리 장만옥",
   "title_en": "Manok",
   "director": [
@@ -5930,6 +7389,46 @@
   "programs": []
  },
  {
+  "title_ko": "이어도",
+  "title_en": "Ieoh Island",
+  "director": [
+   "김기영"
+  ],
+  "director_en": [
+   "KIM Ki-young"
+  ],
+  "cast": [
+   "김정철",
+   "박암",
+   "최윤석",
+   "이화시"
+  ],
+  "runtime": 110,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": 1977,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20080897",
+  "tmdb_id": 104310,
+  "poster": "https://image.tmdb.org/t/p/w185/3nH2OjveT29YYUjuMekFR42cxFT.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "이어도",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-24 서울영화센터)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "이인",
   "title_en": "A WATER[S]",
   "director": [
@@ -6021,6 +7520,49 @@
   "link": null,
   "tags": [],
   "id": "인-아이 인 모션",
+  "programs": []
+ },
+ {
+  "title_ko": "인사이드 르윈",
+  "title_en": "Inside Lewyn Davis",
+  "director": [
+   "에단 코엔",
+   "조엘 코엔"
+  ],
+  "director_en": [
+   "Ethan Coen",
+   "Joel Coen"
+  ],
+  "cast": [
+   "오스카 아이삭",
+   "캐리 멀리건",
+   "저스틴 팀버레이크",
+   "존 굿맨"
+  ],
+  "runtime": 104,
+  "country": [
+   "미국",
+   "프랑스"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2014-01-29",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20133585",
+  "tmdb_id": 86829,
+  "poster": "https://image.tmdb.org/t/p/w185/1XKbrWUobAyHjET7W2ousaDCOA3.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "인사이드 르윈",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 라이카시네마)"
+  },
   "programs": []
  },
  {
@@ -6174,6 +7716,124 @@
   "programs": []
  },
  {
+  "title_ko": "장미의 이름",
+  "title_en": "The Name Of The Rose",
+  "director": [
+   "장 자끄 아노"
+  ],
+  "director_en": [
+   "Jean-Jacques Annaud"
+  ],
+  "cast": [
+   "숀 코네리",
+   "크리스찬 슬레이터"
+  ],
+  "runtime": 131,
+  "country": [
+   "독일"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "1989-06-03",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19890174",
+  "tmdb_id": 192,
+  "poster": "https://image.tmdb.org/t/p/w185/fY8MAv403bTIfFPP4ePdHGHUKrp.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "장미의 이름",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 서울영화센터)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "장화, 홍련",
+  "title_en": "A Tale Of Two Sisters",
+  "director": [
+   "김지운"
+  ],
+  "director_en": [
+   "KIM Jee-woon"
+  ],
+  "cast": [
+   "임수정",
+   "문근영",
+   "염정아",
+   "김갑수"
+  ],
+  "runtime": 115,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2003-06-13",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20030131",
+  "tmdb_id": 461291,
+  "poster": "https://image.tmdb.org/t/p/w185/wCwwHbkZcUSld7V4PIOcobxP0o8.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "장화, 홍련",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 에무시네마)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "전장의 크리스마스",
+  "title_en": "Merry Christmas, Mr. Lawrence",
+  "director": [
+   "오시마 나기사"
+  ],
+  "director_en": [
+   "Nagisa Oshima"
+  ],
+  "cast": [
+   "데이빗 보위",
+   "류이치 사카모토",
+   "기타노 다케시",
+   "톰 콘티"
+  ],
+  "runtime": 123,
+  "country": [
+   "영국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2024-11-20",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20142159",
+  "tmdb_id": 11948,
+  "poster": "https://image.tmdb.org/t/p/w185/qJzGgjUrFMUvdLi9iTexbH0x6mK.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "전장의 크리스마스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 아트나인)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "정가네",
   "title_en": "Cattle Run",
   "director": [
@@ -6292,6 +7952,46 @@
   "programs": []
  },
  {
+  "title_ko": "지난 해 마리앙바드에서",
+  "title_en": "Last Year at Marienbad",
+  "director": [
+   "알랭 레네"
+  ],
+  "director_en": [
+   "Alain Resnais"
+  ],
+  "cast": [
+   "델핀 세이릭",
+   "사샤 피퇴프",
+   "조르지오 알베르타찌"
+  ],
+  "runtime": 94,
+  "country": [
+   "프랑스",
+   "이탈리아"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20081436",
+  "tmdb_id": 4024,
+  "poster": "https://image.tmdb.org/t/p/w185/aGPYM6Y8RtaL8DD8u6rfVsRvhD7.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "지난 해 마리앙바드에서",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 아트하우스 모모)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "지느러미",
   "title_en": "The Fin",
   "director": [
@@ -6321,6 +8021,86 @@
   "link": null,
   "tags": [],
   "id": "지느러미",
+  "programs": []
+ },
+ {
+  "title_ko": "지옥만세",
+  "title_en": "Hail to Hell",
+  "director": [
+   "임오정"
+  ],
+  "director_en": [
+   "LIM Oh-jeong"
+  ],
+  "cast": [
+   "오우리",
+   "방효린",
+   "정이주",
+   "박성훈"
+  ],
+  "runtime": 109,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2023-08-16",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20227891",
+  "tmdb_id": 1019810,
+  "poster": "https://image.tmdb.org/t/p/w185/5dLYQzzYf7CbXjZCvcLjpNnpzES.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "지옥만세",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 라이카시네마)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "지우러 가는 길",
+  "title_en": "En Route To",
+  "director": [
+   "유재인"
+  ],
+  "director_en": [
+   "YOO Jaein"
+  ],
+  "cast": [
+   "심수빈",
+   "이지원",
+   "장선",
+   "이예인"
+  ],
+  "runtime": 105,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-12-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20259280",
+  "tmdb_id": 1511292,
+  "poster": "https://image.tmdb.org/t/p/w185/AYcXYulGwfrp1uY2zxP7KXwL8q.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "지우러 가는 길",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 라이카시네마)"
+  },
   "programs": []
  },
  {
@@ -6809,6 +8589,35 @@
   "programs": []
  },
  {
+  "title_ko": "콜드 워",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 440298,
+  "poster": "https://image.tmdb.org/t/p/w185/pzQ5FrqzQqBYlSUdU46A9vHr4dV.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "콜드 워",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 씨네큐브 광화문)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "퀸 락 몬트리올",
   "title_en": "Queen Rock Montréal",
   "director": [
@@ -6833,6 +8642,44 @@
   "link": null,
   "tags": [],
   "id": "퀸 락 몬트리올",
+  "programs": []
+ },
+ {
+  "title_ko": "크리스마스에 기적을 만날 확률",
+  "title_en": "Tokyo Godfathers",
+  "director": [
+   "곤 사토시"
+  ],
+  "director_en": [
+   "Kon Satoshi"
+  ],
+  "cast": [
+   "오카모토 아야",
+   "에모리 토오루"
+  ],
+  "runtime": 91,
+  "country": [
+   "일본"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2007-12-12",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20070670",
+  "tmdb_id": 13398,
+  "poster": "https://image.tmdb.org/t/p/w185/nR5NbQewfdPwy5mLNkrYfmUkI1b.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "크리스마스에 기적을 만날 확률",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 라이카시네마)"
+  },
   "programs": []
  },
  {
@@ -7013,6 +8860,45 @@
   "programs": []
  },
  {
+  "title_ko": "트레인스포팅",
+  "title_en": "Trainspotting",
+  "director": [
+   "대니 보일"
+  ],
+  "director_en": [
+   "Danny Boyle"
+  ],
+  "cast": [
+   "이완 맥그리거",
+   "로버트 칼라일",
+   "조니 리 밀러"
+  ],
+  "runtime": 93,
+  "country": [
+   "영국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "1997-02-22",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19970084",
+  "tmdb_id": 627,
+  "poster": "https://image.tmdb.org/t/p/w185/3m9uXlDfrNXERDMGCcVlJrOF7mn.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "트레인스포팅",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 아트나인)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "트루먼의 사랑",
   "title_en": "The Love of Truman",
   "director": [
@@ -7072,6 +8958,45 @@
   "link": null,
   "tags": [],
   "id": "파더랜드",
+  "programs": []
+ },
+ {
+  "title_ko": "파리, 텍사스",
+  "title_en": "Paris,Texas",
+  "director": [
+   "빔 벤더스"
+  ],
+  "director_en": [
+   "Wim Wenders"
+  ],
+  "cast": [
+   "해리 딘 스탠튼",
+   "나스타샤 킨스키",
+   "헌터 카슨"
+  ],
+  "runtime": 145,
+  "country": [
+   "독일"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "1987-08-29",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20080356",
+  "tmdb_id": 655,
+  "poster": "https://image.tmdb.org/t/p/w185/3urLYGDMKAve5Yu3slhhtcBwuMU.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "파리, 텍사스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 에무시네마)"
+  },
   "programs": []
  },
  {
@@ -7507,6 +9432,35 @@
   "programs": []
  },
  {
+  "title_ko": "피닉스",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 11866,
+  "poster": "https://image.tmdb.org/t/p/w185/pcj6unMsKCw0ogWFlUXmbc9gKap.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "피닉스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 에무시네마)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "피어스",
   "title_en": "PIERCE",
   "director": [],
@@ -7529,6 +9483,35 @@
   "link": null,
   "tags": [],
   "id": "피어스",
+  "programs": []
+ },
+ {
+  "title_ko": "하나 그리고 둘",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 25538,
+  "poster": "https://image.tmdb.org/t/p/w185/qdx6yQJ8WLLyBnwLcdxMznIg4bB.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "하나 그리고 둘",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 에무시네마)"
+  },
   "programs": []
  },
  {
@@ -7686,6 +9669,35 @@
   "link": null,
   "tags": [],
   "id": "해상화",
+  "programs": []
+ },
+ {
+  "title_ko": "해피 아워",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 354759,
+  "poster": "https://image.tmdb.org/t/p/w185/uv79q5vVRVvyswYxJXa29BDM8Lt.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "해피 아워",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-23 에무시네마)"
+  },
   "programs": []
  },
  {
@@ -8056,6 +10068,44 @@
   "link": null,
   "tags": [],
   "id": "회로",
+  "programs": []
+ },
+ {
+  "title_ko": "후광",
+  "title_en": "Halo",
+  "director": [
+   "노영완"
+  ],
+  "director_en": [],
+  "cast": [
+   "최강현",
+   "김한",
+   "문성환",
+   "맹주원"
+  ],
+  "runtime": 106,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-11-11",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20259725",
+  "tmdb_id": 770523,
+  "poster": "https://image.tmdb.org/t/p/w185/90jgxI5Co5f9lAaSGNcJthouhiS.jpg",
+  "link": null,
+  "tags": [
+   "상영작 자동등록"
+  ],
+  "id": "후광",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 라이카시네마)"
+  },
   "programs": []
  },
  {

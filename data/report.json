@@ -8,8 +8,23 @@
    ]
   },
   {
+   "film": "게오르그 바젤리츠",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "고독의 오후",
    "missing": [
+    "director"
+   ]
+  },
+  {
+   "film": "공무도하",
+   "missing": [
+    "release_kr",
+    "poster",
     "director"
    ]
   },
@@ -50,6 +65,12 @@
    ]
   },
   {
+   "film": "드라이브 마이 카",
+   "missing": [
+    "poster"
+   ]
+  },
+  {
    "film": "드로스테 저편의 우리들",
    "missing": [
     "director"
@@ -57,6 +78,27 @@
   },
   {
    "film": "디어유",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
+   "film": "라이트하우스",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
+   "film": "러브 액츄얼리",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
+   "film": "러브레터",
    "missing": [
     "release_kr",
     "director"
@@ -99,6 +141,20 @@
    ]
   },
   {
+   "film": "미국인 친구",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
+   "film": "미션",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "미스터리 택배",
    "missing": [
     "director"
@@ -107,6 +163,13 @@
   {
    "film": "미야자키 하야오의 그대들은 어떻게 살 것인가",
    "missing": [
+    "director"
+   ]
+  },
+  {
+   "film": "바람이 전하는 말",
+   "missing": [
+    "release_kr",
     "director"
    ]
   },
@@ -120,6 +183,12 @@
    "film": "사랑, 우유, 그리고 치즈",
    "missing": [
     "director"
+   ]
+  },
+  {
+   "film": "사탄탱고",
+   "missing": [
+    "release_kr"
    ]
   },
   {
@@ -160,6 +229,13 @@
    ]
   },
   {
+   "film": "애정만세",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "어떻게 해야 했을까",
    "missing": [
     "director"
@@ -178,6 +254,18 @@
    ]
   },
   {
+   "film": "움베르토 에코. 세계의 도서관",
+   "missing": [
+    "director"
+   ]
+  },
+  {
+   "film": "이어도",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "주희에게",
    "missing": [
     "director"
@@ -190,8 +278,21 @@
    ]
   },
   {
+   "film": "지난 해 마리앙바드에서",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "침묵의 친구",
    "missing": [
+    "director"
+   ]
+  },
+  {
+   "film": "콜드 워",
+   "missing": [
+    "release_kr",
     "director"
    ]
   },
@@ -208,8 +309,29 @@
    ]
   },
   {
+   "film": "피닉스",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "피어스",
    "missing": [
+    "director"
+   ]
+  },
+  {
+   "film": "하나 그리고 둘",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
+   "film": "해피 아워",
+   "missing": [
+    "release_kr",
     "director"
    ]
   },
@@ -226,9 +348,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-17T06:23:13+00:00",
+ "generated_at": "2026-12-17T06:28:15+00:00",
  "counts": {
-  "films": 272,
+  "films": 328,
   "theaters": 15,
   "programs": 2,
   "curation": 0,
