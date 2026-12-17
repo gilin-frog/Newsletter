@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 Passport · 이번 주에 뭐볼까...</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body { background: var(--white); }
+.page { max-width: 1200px; padding-top: 40px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.hero { display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; }
+.pcard { flex: 0 0 320px; border: 2px solid var(--black); display: flex; flex-direction: column; }
+.pcard .top { background: var(--yellow); padding: 20px 22px; border-bottom: 2px solid var(--black); }
+.pcard .top .k { font: 600 12px var(--mono); letter-spacing: .24em; }
+.pcard .top .q { font-size: 28px; font-weight: 700; line-height: 1.25; margin-top: 16px; word-break: keep-all; }
+.pcard .info { padding: 18px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; font: 400 12px var(--mono); color: var(--gray); }
+.pcard .info b { display: block; color: var(--black); font: 700 16px var(--sans); margin-top: 4px; }
+.pcard .mrz { margin-top: auto; border-top: 1px solid var(--black); padding: 10px 22px; font: 400 11px var(--mono); letter-spacing: .1em; display: flex; justify-content: space-between; }
+.intro { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.badge { display: inline-flex; gap: 0; }
+.badge button { background: var(--white); border: 2px solid var(--black); border-left-width: 0; font: 600 12px var(--mono); letter-spacing: .1em; padding: 6px 10px; }
+.badge button:first-child { border-left-width: 2px; }
+.badge button.on { background: var(--black); color: var(--yellow); }
+.intro h1 { margin-top: 14px; font-size: 48px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.intro p { margin-top: 12px; font-size: 16px; color: #3D3D3D; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
+.stats > div { padding: 14px 14px 16px; border-left: 1px solid var(--black); }
+.stats > div:first-child { border-left: 0; padding-left: 0; }
+.stats > div.y { background: var(--yellow); }
+.stats .l { font: 400 11px var(--mono); letter-spacing: .08em; }
+.stats .v { font-size: 40px; font-weight: 700; margin-top: 4px; font-family: var(--mono); }
+.stats .v small { font-size: 16px; font-weight: 400; font-family: var(--sans); }
+.sec-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--black); padding-bottom: 10px; margin-bottom: 20px; }
+.sec-h h2 { font-size: 26px; font-weight: 700; }
+.sec-h .m { font: 400 13px var(--mono); }
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
+.stp { height: 150px; border: 3px solid var(--black); outline: 1px solid var(--black); outline-offset: -8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: var(--white); }
+.stp .a { display: flex; justify-content: space-between; font: 600 11px var(--mono); letter-spacing: .1em; }
+.stp .n { font-size: 18px; font-weight: 700; line-height: 1.25; word-break: keep-all; }
+.stp .f { font: 400 12px var(--mono); }
+.cap { font: 400 12px var(--mono); margin-top: 10px; }
+.ledger-wrap { overflow-x: auto; }
+.ledger { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px; }
+.ledger th { font: 600 11px var(--mono); letter-spacing: .08em; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--black); }
+.ledger td { padding: 14px 12px; border-bottom: 1px solid var(--black); vertical-align: top; }
+.ledger tr[data-id] { cursor: pointer; }
+.ledger tr[data-id]:hover td { background: var(--paper); }
+.ledger .mono { font: 400 13px var(--mono); }
+.ledger .q { color: var(--gray); }
+.fmt { font: 600 11px var(--mono); padding: 3px 6px; white-space: nowrap; display: inline-block; margin: 0 4px 4px 0; }
+.fmt.film { background: var(--yellow); border: 1px solid var(--black); }
+.fmt.gv { background: var(--black); color: var(--white); }
+.fmt.dg { font-weight: 400; padding-left: 0; }
+.empty { border: 2px dashed #8A8A8A; padding: 32px; text-align: center; color: var(--gray); }
+@media (max-width: 640px) {
+  .page { padding-top: 24px; gap: 36px; }
+  .pcard { flex-basis: 100%; }
+  .intro h1 { font-size: 32px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stats > div:nth-child(n+3) { border-top: 1px solid var(--black); }
+  .stats .v { font-size: 32px; }
+  .stamps { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .stp { height: 130px; padding: 12px; }
+  .stp .n { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap page" id="app"><p class="label">불러오는 중…</p></main>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/records.js"></script>
+<script>
+(function () {
+  Site.header("passport.html");
+  var app = document.getElementById("app");
+  var now = Site.nowKST();
+  var year = now.date.slice(0, 4);
+  var visits = [], user = null, filmInfo = {};
+  // 등급: 올해 관람 편수 기준 (바꾸려면 숫자만 고치면 됨)
+  var GRADES = [[50, "아키비스트"], [10, "시네필"], [0, "관객"]];
+
+  var films = Site.load("films").then(function (rows) {
+    rows.forEach(function (r) { filmInfo[Site.norm(r.title_ko || r.id)] = r; });
+  }).catch(function () {});
+
+  Records.onUser(function (u) {
+    user = u;
+    if (!u) { app.innerHTML = '<div class="intro"><div class="label">Cinema archive · passport</div><h1>영화로 어디까지 가셨나요?</h1></div>' + Records.GATE; return; }
+    Promise.all([Records.list(), films]).then(function (r) { visits = r[0]; render(); })
+      .catch(function (e) { app.innerHTML = '<p class="empty">' + Site.esc(Records.explain(e)) + "</p>"; });
+  });
+
+  function dot(d) { return (d || "").slice(5).replace("-", "."); }
+
+  function render() {
+    var years = visits.map(function (v) { return (v.date || "").slice(0, 4); }).concat([now.date.slice(0, 4)])
+      .filter(function (x, i, a) { return x && a.indexOf(x) === i; }).sort();
+    var vs = visits.filter(function (v) { return (v.date || "").slice(0, 4) === year; });
+    var theaters = [];
+    vs.forEach(function (v) {
+      var t = theaters.filter(function (x) { return x.name === v.theater; })[0];
+      if (!t) { t = { name: v.theater, first: v.date, count: 0 }; theaters.push(t); }
+      t.count++;
+    });
+    var countries = {};
+    vs.forEach(function (v) {
+      var info = filmInfo[Site.norm(v.film)];
+      (info && info.country || []).forEach(function (c) { countries[c] = 1; });
+    });
+    var filmCount = vs.filter(function (v) { return v.format === "35mm"; }).length;
+    var grade = GRADES.filter(function (g) { return vs.length >= g[0]; })[0][1];
+    var name = user.displayName || user.email || "";
+    var issued = visits.length ? visits[0].date.replace(/-/g, ".") : now.date.replace(/-/g, ".");
+    var mrzName = name.toUpperCase().replace(/[^A-Z0-9]/g, "") || "CINEPHILE";
+
+    var html =
+      '<section class="hero">' +
+        '<div class="pcard"><div class="top"><div class="k">CINEMA ARCHIVE · PASSPORT</div><div class="q">영화로 어디까지 가셨나요?</div></div>' +
+        '<div class="info"><div>소지인<b>' + Site.esc(name) + '</b></div><div>발급일<b class="mono">' + issued + '</b></div><div>등급<b>' + grade + '</b></div><div>관람 누적<b class="mono">' + visits.length + "편</b></div></div>" +
+        '<div class="mrz"><span>P&lt;KOR&lt;&lt;' + Site.esc(mrzName.slice(0, 12)) + "&lt;&lt;&lt;&lt;&lt;&lt;</span><span>" + year + "</span></div></div>" +
+        '<div class="intro"><div><div class="badge">' + years.map(function (y) {
+          return '<button type="button" data-year="' + y + '" class="' + (y === year ? "on" : "") + '">' + y + " 여행기록</button>";
+        }).join("") + "</div>" +
+        "<h1>" + (year === now.date.slice(0, 4) ? "올해" : year + "년") + " 극장에서 보낸 시간</h1>" +
+        "<p>본 영화마다 극장의 도장이 찍히고, 한 편 한 편이 카드로 보관됩니다.</p></div>" +
+        '<div class="stats"><div><div class="l">관람 편수</div><div class="v">' + vs.length + '</div></div>' +
+        '<div><div class="l">방문 극장</div><div class="v">' + theaters.length + "<small>곳</small></div></div>" +
+        '<div><div class="l">영화 국적</div><div class="v">' + Object.keys(countries).length + "</div></div>" +
+        '<div class="y"><div class="l">필름 상영</div><div class="v">' + filmCount + "</div></div></div></div>" +
+      "</section>";
+
+    html += '<section><div class="sec-h"><h2>도장</h2><div class="m">' + theaters.length + "곳 방문</div></div>";
+    if (!theaters.length) {
+      html += '<div class="empty">아직 도장이 없어요. 영화를 보고 <a href="checkin.html">관람 체크</a>를 하면 극장 도장이 찍힙니다.</div>';
+    } else {
+      var rots = [-2, 1.5, -1, 2, -2.5, 1];
+      html += '<div class="stamps">' + theaters.map(function (t, i) {
+        return '<div><div class="stp" style="transform:rotate(' + rots[i % rots.length] + "deg)" + (i === 0 ? ";background:var(--yellow)" : "") + '">' +
+          '<div class="a"><span>ADMITTED</span><span>No.' + String(i + 1).padStart(2, "0") + "</span></div>" +
+          '<div class="n">' + Site.esc(t.name) + '</div><div class="f">FIRST ' + dot(t.first) + "</div></div>" +
+          '<div class="cap">' + t.count + "회 방문</div></div>";
+      }).join("") + "</div>";
+    }
+    html += "</section>";
+
+    html += '<section><div class="sec-h"><h2>여행 기록</h2><a class="m" href="cards.html">카드로 보기 →</a></div>';
+    if (!vs.length) {
+      html += '<div class="empty">' + year + '년 기록이 없어요. <a href="checkin.html">첫 관람 기록하기 →</a></div>';
+    } else {
+      html += '<div class="ledger-wrap"><table class="ledger"><thead><tr><th style="width:9%">카드</th><th style="width:9%">날짜</th><th style="width:16%">극장</th><th style="width:28%">영화</th><th style="width:12%">상영</th><th style="width:7%">별점</th><th>한줄평</th></tr></thead><tbody>' +
+        vs.slice().reverse().map(function (v) {
+          var info = filmInfo[Site.norm(v.film)];
+          var sub = info ? [(info.director || []).join(", "), info.release_status === "재개봉" ? "재개봉" : ""].filter(Boolean).join(" · ") : "";
+          var fmt = (v.format === "35mm" ? '<span class="fmt film">35MM</span>' : '<span class="fmt dg">DIGITAL</span>') + (v.gv ? '<span class="fmt gv">with GV</span>' : "");
+          return '<tr data-id="' + v.id + '" title="눌러서 고치기"><td class="mono">' + v.no + '</td><td class="mono">' + dot(v.date) + "</td><td>" + Site.esc(v.theater) +
+            "</td><td><strong>" + Site.esc(v.film) + "</strong>" + (sub ? '<div class="hint">' + Site.esc(sub) + "</div>" : "") + "</td><td>" + fmt +
+            '</td><td class="mono">' + (v.rating ? v.rating + ".0" : "-") + '</td><td class="q">' + Site.esc(v.note || "") + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    }
+    html += '</section><p class="who">' + Records.whoHTML(user) + "</p>";
+    app.innerHTML = html;
+  }
+
+  document.addEventListener("click", function (e) {
+    var y = e.target.closest("[data-year]");
+    if (y) { year = y.dataset.year; render(); return; }
+    var row = e.target.closest("tr[data-id]");
+    if (row) location.href = "checkin.html?id=" + encodeURIComponent(row.dataset.id);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드 보관함 · 이번 주에 뭐볼까...</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body { background: var(--white); }
+.page { max-width: 1200px; padding-top: 40px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.ph { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 2px solid var(--black); padding-bottom: 14px; }
+.ph h1 { font-size: 48px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+.ph p { margin-top: 10px; font-size: 15px; color: #3D3D3D; }
+.ph .cnt { font: 400 14px var(--mono); text-align: right; }
+.chain-l { font: 600 12px var(--mono); letter-spacing: .14em; margin-bottom: 14px; }
+.chain { display: flex; flex-wrap: wrap; row-gap: 12px; }
+.chain .lk { display: flex; align-items: stretch; }
+.chain .bar { width: 28px; display: flex; align-items: center; }
+.chain .bar i { height: 2px; width: 100%; background: var(--black); }
+.mini { width: 220px; border: 2px solid var(--black); background: var(--white); display: flex; flex-direction: column; text-align: left; }
+.mini.y { background: var(--yellow); }
+.mini .hd, .card .hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 2px solid var(--black); }
+.mini .hd b { font: 700 15px var(--mono); }
+.kind { font: 600 11px var(--mono); background: var(--black); color: var(--white); padding: 3px 6px; white-space: nowrap; }
+.mini .bd { padding: 12px; display: grid; gap: 4px; }
+.mini .t { font-size: 17px; font-weight: 700; word-break: keep-all; }
+.meta { font: 400 12px var(--mono); color: #3D3D3D; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.tabs { display: flex; flex-wrap: wrap; border: 2px solid var(--black); }
+.tabs button { min-height: 42px; padding: 0 16px; border-left: 2px solid var(--black); background: var(--white); font-size: 14px; }
+.tabs button:first-child { border-left: 0; }
+.tabs button.on { background: var(--black); color: var(--yellow); font-weight: 700; }
+.tabs button .n { font: 400 11px var(--mono); margin-left: 4px; opacity: .6; }
+.search { max-width: 260px; min-height: 42px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.card { border: 2px solid var(--black); background: var(--white); display: flex; flex-direction: column; min-height: 250px; scroll-margin-top: 24px; }
+.card.hl { outline: 4px solid var(--yellow); outline-offset: 2px; }
+.card .hd b { font: 700 17px var(--mono); }
+.card.visit .hd { background: var(--yellow); }
+.card .bd { padding: 16px; display: grid; gap: 8px; align-content: start; flex: 1; }
+.card h2 { font-size: 20px; font-weight: 700; word-break: keep-all; line-height: 1.3; }
+.card .note { font-size: 14px; line-height: 1.6; color: #3D3D3D; }
+.card .ft { border-top: 1px solid var(--black); padding: 10px 16px; display: grid; gap: 6px; }
+.links { font: 400 12px var(--mono); line-height: 1.8; }
+.links button { font: 400 12px var(--mono); text-decoration: underline; text-underline-offset: 2px; margin-right: 8px; text-align: left; }
+.links button b { font-weight: 700; }
+.tags { font: 400 12px var(--mono); color: var(--gray); }
+.poster { width: 54px; height: 78px; background: var(--soft) center/cover no-repeat; float: right; margin: 0 0 6px 12px; border: 1px solid var(--black); }
+.empty { border: 2px dashed #8A8A8A; padding: 28px; text-align: center; color: var(--gray); }
+@media (max-width: 640px) {
+  .page { padding-top: 24px; gap: 28px; }
+  .ph h1 { font-size: 34px; }
+  .ph .cnt { text-align: left; }
+  .tabs button { padding: 0 10px; font-size: 13px; }
+  .search { max-width: none; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap page">
+  <div class="ph">
+    <div><h1>카드 보관함</h1><p>영화, 사람, 극장, 특별전, 관람 기록이 한 장씩 카드가 되고, 번호로 서로 이어집니다.</p></div>
+    <div class="cnt" id="cnt"></div>
+  </div>
+  <section id="chain"></section>
+  <section>
+    <div class="tools"><div class="tabs" id="tabs" role="group" aria-label="카드 종류"></div>
+      <input class="input search" id="q" type="search" placeholder="카드 검색"></div>
+    <div id="gate"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <p class="who" id="who"></p>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/records.js"></script>
+<script>
+(function () {
+  Site.header("cards.html");
+  var KINDS = ["전체", "영화", "사람", "극장", "특별전", "관람 기록"];
+  var state = { kind: "전체", q: "" };
+  var pub = null, visits = [], cards = [], byId = {};
+
+  var loaded = Promise.all([Site.load("films"), Site.load("theaters"), Site.load("programs")])
+    .then(function (r) { pub = { films: r[0], theaters: r[1], programs: r[2] }; });
+
+  Records.onUser(function (u) {
+    document.getElementById("who").innerHTML = Records.whoHTML(u);
+    document.getElementById("gate").innerHTML = u ? "" : Records.GATE.replace("로그인이 필요해요", "로그인하면 내 관람 기록 카드도 함께 보여요");
+    (u ? Records.list().catch(function (e) { alert(Records.explain(e)); return []; }) : Promise.resolve([]))
+      .then(function (v) { visits = v; return loaded; }).then(build);
+  });
+
+  function pad(n, w) { return String(n).padStart(w || 2, "0"); }
+  function add(c) { c.links = []; cards.push(c); byId[c.id] = c; return c; }
+  function link(a, b) { if (a && b && a.links.indexOf(b.id) < 0) a.links.push(b.id); if (a && b && b.links.indexOf(a.id) < 0) b.links.push(a.id); }
+
+  function build() {
+    cards = []; byId = {};
+    var filmByNorm = {};
+    pub.films.forEach(function (f) { filmByNorm[Site.norm(f.title_ko || f.id)] = f; });
+
+    // 어떤 영화를 카드로 만들지: 내가 본 영화 + 특별전에 연결된 영화
+    var want = {};
+    visits.forEach(function (v) { var f = filmByNorm[Site.norm(v.film)]; if (f) want[f.id] = f; });
+    pub.programs.forEach(function (p) { (p.films || []).forEach(function (id) { var f = pub.films.filter(function (x) { return x.id === id; })[0]; if (f) want[f.id] = f; }); });
+    var filmCards = {}, people = {};
+    Object.keys(want).sort().forEach(function (k, i) {
+      var f = want[k];
+      var c = add({ id: "F" + pad(i + 1, 3), kind: "영화", title: f.title_ko || f.id,
+        meta: [f.release_kr ? f.release_kr.replace(/-/g, ".") + (f.release_status === "재개봉" ? " 재개봉" : " 개봉") : (f.release_month || ""), f.runtime ? f.runtime + "MIN" : "", (f.country || []).join("/")].filter(Boolean).join(" · "),
+        note: (f.sections || {})["한줄 소개"] || "", tags: (f.tags || []).map(function (t) { return "#" + t; }).join(" "), poster: f.poster, src: f });
+      filmCards[Site.norm(c.title)] = c;
+      (f.director || []).forEach(function (d) { (people[d] = people[d] || []).push(c); });
+    });
+    Object.keys(people).sort().forEach(function (d, i) {
+      var p = add({ id: "D" + pad(i + 1), kind: "사람", title: d, meta: "감독", note: "", tags: "" });
+      people[d].forEach(function (fc) { link(p, fc); });
+    });
+
+    var theaterCards = {};
+    var visited = {};
+    visits.forEach(function (v) { visited[v.theater] = (visited[v.theater] || 0) + 1; });
+    var tnames = pub.theaters.map(function (t) { return t.name || t.id; });
+    Object.keys(visited).forEach(function (n) { if (tnames.indexOf(n) < 0) tnames.push(n); });
+    tnames.sort().forEach(function (n, i) {
+      var t = pub.theaters.filter(function (x) { return (x.name || x.id) === n; })[0] || {};
+      theaterCards[n] = add({ id: "T" + pad(i + 1), kind: "극장", title: n,
+        meta: [t.area, (t.tags || [])[0]].filter(Boolean).join(" · ") || "직접 추가한 극장",
+        note: (t.sections || {})["극장 소개"] || "", tags: visited[n] ? visited[n] + "회 방문" : "" });
+    });
+
+    pub.programs.slice().sort(function (a, b) { return (a.start || "").localeCompare(b.start || ""); }).forEach(function (p, i) {
+      var c = add({ id: "P" + pad(i + 1), kind: "특별전", title: p.title || p.id,
+        meta: [(p.start || "").slice(5).replace("-", ".") + "–" + (p.end ? p.end.slice(5).replace("-", ".") : ""), (p.theaters || []).join(", ")].join(" · "),
+        note: (p.sections || {})["소개"] || "", tags: (p.features || []).map(function (t) { return "#" + t; }).join(" ") });
+      (p.theaters || []).forEach(function (n) { link(c, theaterCards[n]); });
+      (p.films || []).forEach(function (id) { var f = pub.films.filter(function (x) { return x.id === id; })[0]; if (f) link(c, filmCards[Site.norm(f.title_ko || f.id)]); });
+    });
+
+    visits.forEach(function (v) {
+      var c = add({ id: v.no, kind: "관람 기록", title: v.film,
+        meta: [v.date.replace(/-/g, "."), v.theater, v.format === "35mm" ? "35mm" : "", v.gv ? "with GV" : ""].filter(Boolean).join(" · "),
+        note: v.note || "", tags: v.rating ? "★ " + v.rating + ".0" : "", visit: v });
+      link(c, theaterCards[v.theater]);
+      link(c, filmCards[Site.norm(v.film)]);
+    });
+
+    renderChain();
+    render();
+  }
+
+  function mini(c, first) {
+    return '<button type="button" class="mini' + (first ? " y" : "") + '" data-go="' + c.id + '"><div class="hd"><b>' + c.id + '</b><span class="kind">' + c.kind + "</span></div>" +
+      '<div class="bd"><div class="t">' + Site.esc(c.title) + '</div><div class="meta">' + Site.esc(c.meta) + "</div></div></button>";
+  }
+  function renderChain() {
+    var last = cards.filter(function (c) { return c.kind === "관람 기록"; }).pop();
+    var el = document.getElementById("chain");
+    if (!last) { el.innerHTML = ""; return; }
+    var chain = [last];
+    var film = last.links.map(function (id) { return byId[id]; }).filter(function (c) { return c.kind === "영화"; })[0];
+    var th = last.links.map(function (id) { return byId[id]; }).filter(function (c) { return c.kind === "극장"; })[0];
+    if (film) chain.push(film);
+    if (film) { var d = film.links.map(function (id) { return byId[id]; }).filter(function (c) { return c.kind === "사람"; })[0]; if (d) chain.push(d); }
+    if (th) chain.push(th);
+    el.innerHTML = '<div class="chain-l">최근 관람 줄기 · ' + Site.esc(last.title) + '</div><div class="chain">' +
+      chain.map(function (c, i) { return '<div class="lk">' + (i ? '<div class="bar" aria-hidden="true"><i></i></div>' : "") + mini(c, i === 0) + "</div>"; }).join("") + "</div>";
+  }
+
+  function render() {
+    var counts = {};
+    cards.forEach(function (c) { counts[c.kind] = (counts[c.kind] || 0) + 1; });
+    counts["전체"] = cards.length;
+    var nLinks = cards.reduce(function (s, c) { return s + c.links.length; }, 0) / 2;
+    document.getElementById("cnt").innerHTML = "카드 " + cards.length + "장<br>연결 " + nLinks + "개";
+    document.getElementById("tabs").innerHTML = KINDS.map(function (k) {
+      return '<button type="button" data-kind="' + k + '" class="' + (state.kind === k ? "on" : "") + '" aria-pressed="' + (state.kind === k) + '">' + k + '<span class="n">' + (counts[k] || 0) + "</span></button>";
+    }).join("");
+    var q = Site.norm(state.q);
+    var list = cards.filter(function (c) {
+      return (state.kind === "전체" || c.kind === state.kind) && (!q || Site.norm(c.title + c.meta + c.note + c.tags + c.id).indexOf(q) >= 0);
+    });
+    if (state.kind === "전체") {
+      var order = { "관람 기록": 0, "특별전": 1, "극장": 2, "영화": 3, "사람": 4 };
+      list.sort(function (a, b) { return order[a.kind] - order[b.kind] || (a.kind === "관람 기록" ? b.id.localeCompare(a.id) : 0); });
+    } else if (state.kind === "관람 기록") list.reverse();
+    document.getElementById("grid").innerHTML = list.length ? list.map(card).join("") : '<p class="empty">해당하는 카드가 없어요.</p>';
+  }
+
+  function card(c) {
+    var links = c.links.map(function (id) { var o = byId[id]; return '<button type="button" data-go="' + id + '"><b>' + id + "</b> " + Site.esc(o.title) + "</button>"; }).join("");
+    return '<article class="card' + (c.kind === "관람 기록" ? " visit" : "") + '" id="card-' + c.id + '"><div class="hd"><b>' + c.id + '</b><span class="kind">' + c.kind + "</span></div>" +
+      '<div class="bd">' + (c.poster ? '<div class="poster" style="background-image:url(\'' + Site.esc(c.poster) + '\')"></div>' : "") +
+      "<h2>" + Site.esc(c.title) + '</h2><div class="meta">' + Site.esc(c.meta) + "</div>" + (c.note ? '<p class="note">' + Site.esc(c.note) + "</p>" : "") + "</div>" +
+      '<div class="ft">' + (links ? '<div class="links">→ ' + links + "</div>" : "") + (c.tags ? '<div class="tags">' + Site.esc(c.tags) + "</div>" : "") +
+      (c.visit ? '<div class="links"><a href="checkin.html?id=' + encodeURIComponent(c.visit.id) + '">고치기</a></div>' : "") + "</div></article>";
+  }
+
+  document.addEventListener("click", function (e) {
+    var k = e.target.closest("[data-kind]");
+    if (k) { state.kind = k.dataset.kind; render(); return; }
+    var g = e.target.closest("[data-go]");
+    if (g) {
+      var id = g.dataset.go;
+      if (state.kind !== "전체" && state.kind !== byId[id].kind) { state.kind = "전체"; }
+      state.q = ""; document.getElementById("q").value = "";
+      render();
+      var el = document.getElementById("card-" + id);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("hl"); setTimeout(function () { el.classList.remove("hl"); }, 1600); }
+    }
+  });
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+})();
+</script>
+</body>
+</html>

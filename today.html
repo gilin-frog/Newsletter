@@ -55,10 +55,7 @@
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap">
-  <a class="brand" href="today.html"><b>SEOUL</b>이번 주에 뭐볼까...</a>
-  <nav class="nav"><a class="on" href="today.html">오늘 극장에서</a><a href="index.html">개봉 일정</a></nav>
-</div></header>
+<header id="top"></header>
 
 <main class="wrap">
   <section class="head">
@@ -87,6 +84,7 @@
 <script src="assets/site.js"></script>
 <script>
 (function () {
+  Site.header("today.html");
   var TAGS = [
     ["GV", /GV|관객과의\s*대화|토크/i],
     ["무대인사", /무대인사/],
@@ -94,7 +92,6 @@
     ["35mm", /35\s*mm/i],
     ["16mm", /16\s*mm/i],
     ["4K", /4\s*K\b/i],
-    ["특전", /굿즈|특전|패키지/],
     ["프리미어", /프리미어|시사회/],
     ["배리어프리", /가치봄|배리어\s*프리/],
     ["영어자막", /영문자막|영어자막|English/i]

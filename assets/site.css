@@ -23,14 +23,44 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mono { font-family: var(--mono); }
 .label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
 
-/* 상단 */
-.topbar { background: var(--black); color: var(--white); }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px; gap: 12px; }
-.brand { font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
-.brand b { background: var(--yellow); color: var(--black); padding: 0 4px; margin-right: 6px; font-family: var(--mono); font-size: 12px; }
-.nav { display: flex; gap: 2px; overflow-x: auto; }
-.nav a { font-size: 13px; text-decoration: none; padding: 6px 10px; color: #BDBDBD; white-space: nowrap; }
-.nav a.on { color: var(--black); background: var(--yellow); font-weight: 700; }
+/* 상단 (모든 페이지 공통) */
+.topbar { background: var(--black); color: var(--white); border-bottom: 6px solid var(--yellow); }
+.topbar .wrap { display: flex; align-items: stretch; gap: 0; max-width: 1200px; }
+.brand { background: var(--yellow); color: var(--black); text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 16px; display: flex; align-items: center; white-space: nowrap; }
+.nav { display: flex; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; padding-left: 8px; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--white); text-decoration: none; font-size: 14px; padding: 16px 12px; white-space: nowrap; }
+.nav a.on { color: var(--yellow); font-weight: 700; }
+.nav a:hover { color: var(--yellow); }
+.checkbtn { align-self: center; flex: none; margin-left: 8px; border: 2px solid var(--white); color: var(--white); text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 12px; white-space: nowrap; }
+.checkbtn.on, .checkbtn:hover { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+@media (max-width: 640px) {
+  .topbar .wrap { flex-wrap: wrap; padding: 0; }
+  .brand { font-size: 14px; padding: 10px 12px; }
+  .checkbtn { margin: 0 12px 0 auto; }
+  .nav { order: 3; flex-basis: 100%; padding: 0 4px; border-top: 1px solid #333; }
+  .nav a { padding: 10px 10px; font-size: 13px; }
+}
+
+/* 버튼·입력 */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--black); background: var(--white); font-weight: 700; font-size: 14px; text-decoration: none; }
+.btn.dark { background: var(--black); color: var(--yellow); }
+.btn.yellow { background: var(--yellow); }
+.field { display: grid; gap: 6px; }
+.field > label, .field > legend { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
+.input { min-height: 48px; border: 2px solid var(--black); padding: 0 12px; font: 400 15px var(--sans); color: var(--black); background: var(--white); width: 100%; border-radius: 0; -webkit-appearance: none; appearance: none; }
+select.input { background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
+.seg { display: flex; border: 2px solid var(--black); }
+.seg button { flex: 1; min-height: 44px; border-left: 2px solid var(--black); background: var(--white); font-size: 14px; }
+.seg button:first-child { border-left: 0; }
+.seg button.on { background: var(--black); color: var(--yellow); font-weight: 700; }
+.hint { font-size: 12px; color: var(--gray); }
+
+/* 로그인 안내 */
+.gate { border: 2px solid var(--black); background: var(--white); padding: 24px; display: grid; gap: 12px; justify-items: start; margin: 24px 0; }
+.gate p { color: var(--gray); font-size: 14px; }
+.who { font-family: var(--mono); font-size: 12px; color: var(--gray); }
+.who button { text-decoration: underline; font-family: var(--mono); font-size: 12px; color: var(--gray); }
 
 /* 페이지 머리 */
 .head { padding: 28px 0 16px; border-bottom: 2px solid var(--line); }

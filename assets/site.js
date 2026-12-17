@@ -29,5 +29,22 @@ var Site = (function () {
   function norm(s) {
     return String(s || "").toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)/g, "").replace(/[\s:·\-–—,.!?'"~]/g, "");
   }
-  return { load: load, nowKST: nowKST, dayLabel: dayLabel, esc: esc, norm: norm };
+  // 모든 페이지 공통 상단 메뉴. 메뉴를 바꾸려면 여기만 고치면 된다.
+  var MENU = [
+    ["today.html", "오늘 극장에서"],
+    ["index.html", "개봉 일정"],
+    ["cards.html", "카드 보관함"],
+    ["passport.html", "내 Passport"]
+  ];
+  function header(current) {
+    var el = document.getElementById("top");
+    if (!el) return;
+    el.className = "topbar";
+    el.innerHTML = '<div class="wrap"><a class="brand" href="today.html">이번 주에 뭐볼까…</a>' +
+      '<nav class="nav" aria-label="주요 메뉴">' + MENU.map(function (m) {
+        return '<a href="' + m[0] + '"' + (m[0] === current ? ' class="on" aria-current="page"' : "") + ">" + m[1] + "</a>";
+      }).join("") + "</nav>" +
+      '<a class="checkbtn' + (current === "checkin.html" ? " on" : "") + '" href="checkin.html">관람 체크</a></div>';
+  }
+  return { load: load, nowKST: nowKST, dayLabel: dayLabel, esc: esc, norm: norm, header: header };
 })();

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관람 체크 · 이번 주에 뭐볼까...</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.page { max-width: 560px; padding-top: 24px; padding-bottom: 56px; }
+.page h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.who { margin: 6px 0 20px; }
+form { display: grid; gap: 18px; }
+.picks { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.pick { flex: none; border: 1px solid var(--black); background: var(--white); padding: 6px 8px; font-size: 13px; text-align: left; }
+.pick b { font-family: var(--mono); font-size: 12px; margin-right: 6px; }
+.pick.on { background: var(--yellow); }
+.stars { display: flex; gap: 6px; }
+.stars button { width: 44px; height: 44px; border: 2px solid var(--black); background: var(--white); font: 600 14px var(--mono); }
+.stars button.on { background: var(--yellow); }
+.submit { min-height: 52px; font-size: 16px; }
+.row2 { display: flex; gap: 8px; }
+.row2 .btn { flex: 1; }
+.del { color: #B42318; border-color: #B42318; }
+.done { border: 2px solid var(--black); display: flex; margin-bottom: 18px; background: var(--white); }
+.done .st { flex: 0 0 128px; background: var(--yellow); border-right: 2px solid var(--black); padding: 12px; display: flex; align-items: center; }
+.stamp { width: 100%; border: 3px solid var(--black); outline: 1px solid var(--black); outline-offset: -7px; padding: 10px; transform: rotate(-3deg); background: var(--yellow); }
+.stamp .a { font: 600 9px var(--mono); letter-spacing: .1em; }
+.stamp .n { font-size: 15px; font-weight: 700; line-height: 1.25; margin: 6px 0; word-break: keep-all; }
+.stamp .d { font: 400 10px var(--mono); }
+.done .tx { flex: 1; padding: 14px; display: grid; gap: 6px; align-content: center; }
+.done .tx .k { font: 600 11px var(--mono); letter-spacing: .1em; }
+.done .tx .h { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.done .tx .m { font: 400 12px var(--mono); color: var(--gray); }
+.err { border: 2px solid #B42318; color: #B42318; padding: 10px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap page">
+  <div class="label">Check-in</div>
+  <h1 id="title">관람 체크</h1>
+  <p class="who" id="who"></p>
+  <div id="done"></div>
+  <div id="app"></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/records.js"></script>
+<script>
+(function () {
+  Site.header("checkin.html");
+  var q = new URLSearchParams(location.search);
+  var editId = q.get("id");
+  var now = Site.nowKST();
+  var NEW = "__new__";
+  var data = { theaters: [], shows: [], films: [], visits: [] };
+  var f = { date: q.get("date") || now.date, theater: q.get("theater") || "", film: q.get("film") || "", format: "디지털", gv: false, rating: 0, note: "" };
+
+  var pub = Promise.all([
+    Site.load("theaters").catch(function () { return []; }),
+    Site.load("showtimes").catch(function () { return []; }),
+    Site.load("films").catch(function () { return []; })
+  ]).then(function (r) {
+    data.theaters = r[0].map(function (t) { return t.name || t.id; });
+    r[1].forEach(function (doc) { (doc.shows || []).forEach(function (s) { s.theater = doc.theater; data.shows.push(s); }); });
+    data.films = r[2].map(function (x) { return x.title_ko || x.id; });
+  });
+
+  Records.onUser(function (u) {
+    document.getElementById("who").innerHTML = Records.whoHTML(u);
+    if (!u) { document.getElementById("app").innerHTML = Records.GATE; return; }
+    Promise.all([pub, Records.list(), editId ? Records.get(editId) : null]).then(function (r) {
+      data.visits = r[1];
+      if (r[2]) {
+        f = Object.assign(f, r[2]);
+        document.getElementById("title").textContent = "관람 기록 고치기";
+      }
+      if (!f.theater && data.visits.length) f.theater = data.visits[data.visits.length - 1].theater;
+      render();
+    }).catch(function (e) { document.getElementById("app").innerHTML = '<p class="err">' + Site.esc(Records.explain(e)) + "</p>"; });
+  });
+
+  function theaterOptions() {
+    var mine = data.visits.map(function (v) { return v.theater; });
+    var all = data.theaters.concat(mine).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).sort();
+    if (f.theater && f.theater !== NEW && all.indexOf(f.theater) < 0) all.push(f.theater);
+    return all;
+  }
+
+  function render() {
+    var ths = theaterOptions();
+    var shows = data.shows.filter(function (s) { return s.theater === f.theater && s.date === f.date; });
+    var titles = data.shows.map(function (s) { return s.title; }).concat(data.films)
+      .filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    var html =
+      '<form id="form" autocomplete="off">' +
+      '<div class="field"><label for="date">날짜</label><input class="input" type="date" id="date" value="' + Site.esc(f.date) + '" max="' + now.date + '"></div>' +
+      '<div class="field"><label for="theater">극장</label><select class="input" id="theater">' +
+        '<option value="">극장을 고르세요</option>' +
+        ths.map(function (t) { return '<option' + (t === f.theater ? " selected" : "") + ">" + Site.esc(t) + "</option>"; }).join("") +
+        '<option value="' + NEW + '"' + (f.theater === NEW ? " selected" : "") + ">+ 새 극장 추가</option></select>" +
+        (f.theater === NEW ? '<input class="input" id="newTheater" placeholder="극장 이름" value="">' : "") +
+        '<span class="hint">목록에 없으면 \'새 극장 추가\'로 직접 입력하세요</span></div>' +
+      '<div class="field"><label for="film">영화</label>' +
+        (shows.length ? '<div class="picks">' + shows.map(function (s) {
+          return '<button type="button" class="pick' + (s.title === f.film ? " on" : "") + '" data-film="' + Site.esc(s.title) + '"><b>' + Site.esc(s.start) + "</b>" + Site.esc(s.title) + "</button>";
+        }).join("") + "</div>" : "") +
+        '<input class="input" id="film" list="filmlist" placeholder="영화 제목" value="' + Site.esc(f.film) + '">' +
+        '<datalist id="filmlist">' + titles.map(function (t) { return '<option value="' + Site.esc(t) + '">'; }).join("") + "</datalist>" +
+        (shows.length ? '<span class="hint">그날 이 극장 상영작이에요. 누르면 바로 채워집니다.</span>' : "") + "</div>" +
+      '<fieldset class="field" style="border:0"><legend>상영 형태</legend><div class="seg">' +
+        ["디지털", "35mm"].map(function (x) { return '<button type="button" data-format="' + x + '" class="' + (f.format === x ? "on" : "") + '">' + x + "</button>"; }).join("") +
+        '<button type="button" data-gv class="' + (f.gv ? "on" : "") + '">with GV</button></div></fieldset>' +
+      '<fieldset class="field" style="border:0"><legend>별점</legend><div class="stars">' +
+        [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rate="' + n + '" aria-label="' + n + '점" class="' + (n <= f.rating ? "on" : "") + '">' + n + "</button>"; }).join("") +
+        "</div></fieldset>" +
+      '<div class="field"><label for="note">한줄평</label><input class="input" id="note" maxlength="60" placeholder="20자 안팎으로 남겨 보세요" value="' + Site.esc(f.note) + '"></div>' +
+      '<div id="msg"></div>' +
+      '<button type="submit" class="btn dark submit">' + (editId ? "수정 저장" : "여권에 기록하기") + "</button>" +
+      (editId ? '<div class="row2"><a class="btn" href="passport.html">취소</a><button type="button" class="btn del" data-delete>이 기록 삭제</button></div>' : "") +
+      "</form>";
+    document.getElementById("app").innerHTML = html;
+  }
+
+  function sync() {
+    var g = function (id) { var el = document.getElementById(id); return el ? el.value : ""; };
+    f.date = g("date") || f.date;
+    f.film = g("film").trim();
+    f.note = g("note").trim();
+  }
+
+  document.addEventListener("change", function (e) {
+    if (e.target.id === "theater") { sync(); f.theater = e.target.value; render(); if (f.theater === NEW) document.getElementById("newTheater").focus(); }
+    if (e.target.id === "date") { sync(); render(); }
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-film],[data-format],[data-gv],[data-rate],[data-delete]");
+    if (!b) return;
+    var nt = document.getElementById("newTheater"); var keepNew = nt ? nt.value : "";
+    sync();
+    if (b.dataset.film) f.film = b.dataset.film;
+    if (b.dataset.format) f.format = b.dataset.format;
+    if (b.hasAttribute("data-gv")) f.gv = !f.gv;
+    if (b.dataset.rate) f.rating = (f.rating === +b.dataset.rate) ? 0 : +b.dataset.rate;
+    if (b.hasAttribute("data-delete")) {
+      if (!confirm("이 관람 기록을 삭제할까요?")) return;
+      Records.remove(editId).then(function () { location.href = "passport.html"; })
+        .catch(function (err) { alert(Records.explain(err)); });
+      return;
+    }
+    render();
+    if (keepNew && document.getElementById("newTheater")) document.getElementById("newTheater").value = keepNew;
+  });
+
+  document.addEventListener("submit", function (e) {
+    e.preventDefault();
+    sync();
+    var theater = f.theater === NEW ? (document.getElementById("newTheater").value || "").trim() : f.theater;
+    var msg = document.getElementById("msg");
+    if (!theater || !f.film) { msg.innerHTML = '<p class="err">극장과 영화는 꼭 적어 주세요.</p>'; return; }
+    var rec = Object.assign({}, f, { theater: theater });
+    var before = data.visits.filter(function (v) { return v.id !== editId; });
+    var firstHere = !before.some(function (v) { return v.theater === theater; });
+    Records.save(rec, editId).then(function () {
+      if (editId) { location.href = "passport.html"; return; }
+      var theaterCount = before.map(function (v) { return v.theater; }).concat(theater).filter(function (x, i, a) { return a.indexOf(x) === i; }).length;
+      var visitsHere = before.filter(function (v) { return v.theater === theater; }).length + 1;
+      document.getElementById("done").innerHTML =
+        '<div class="done"><div class="st"><div class="stamp"><div class="a">ADMITTED</div><div class="n">' + Site.esc(theater) + '</div><div class="d">' + rec.date.replace(/-/g, ".") + "</div></div></div>" +
+        '<div class="tx"><div class="k">' + (firstHere ? "NEW STAMP" : "STAMPED") + '</div><div class="h">' +
+        (firstHere ? "새 도장을 받았어요" : Site.esc(theater) + " " + visitsHere + "번째 방문") + '</div><div class="m">' +
+        theaterCount + "번째 극장 · " + (before.length + 1) + '번째 관람</div><div class="m"><a href="passport.html">Passport 보기 →</a></div></div></div>';
+      data.visits = before.concat([Object.assign({ id: "new" }, rec)]);
+      f = { date: f.date, theater: theater, film: "", format: "디지털", gv: false, rating: 0, note: "" };
+      render();
+      window.scrollTo(0, 0);
+    }).catch(function (err) { msg.innerHTML = '<p class="err">' + Site.esc(Records.explain(err)) + "</p>"; });
+  });
+})();
+</script>
+</body>
+</html>
