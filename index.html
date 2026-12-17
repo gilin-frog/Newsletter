@@ -34,7 +34,7 @@
 .fr.past { opacity: .38; }
 .fr .tm { font-family: var(--mono); font-size: 16px; font-weight: 600; }
 .fr .wh { margin: 0; }
-.fr .bk { font-family: var(--mono); font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); padding: 4px 7px; white-space: nowrap; }
+.fr .bk { font-family: var(--sans); font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); padding: 4px 7px; white-space: nowrap; }
 .fr .bk:hover { background: var(--yellow); }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 13px; }
 .opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
@@ -42,10 +42,10 @@
 
 .progs { margin: 16px 0 4px; display: grid; gap: 8px; }
 .prog { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; background: var(--yellow); padding: 10px 12px; text-decoration: none; }
-.prog .k { justify-self: start; font-family: var(--mono); font-size: 11px; border: 1px solid var(--black); padding: 2px 5px; }
+.prog .k { justify-self: start; font-family: var(--sans); font-weight: 700; font-size: 11px; border: 1px solid var(--black); padding: 2px 5px; }
 .prog .t { font-weight: 700; font-size: 14px; }
 .prog .w { font-size: 12px; }
-.prog .d { font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+.prog .d { font-family: var(--sans); font-size: 12px; white-space: nowrap; }
 
 .hour { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
 .hour span { font-family: var(--mono); font-size: 12px; font-weight: 600; background: var(--black); color: var(--white); padding: 1px 6px; }
@@ -59,7 +59,7 @@
 .show .wh { font-size: 13px; color: var(--gray); margin-top: 2px; }
 .show .wh b { color: var(--black); font-weight: 500; }
 .show .tg { margin-top: 6px; }
-.show .bk { font-family: var(--mono); font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); padding: 5px 8px; white-space: nowrap; background: var(--white); }
+.show .bk { font-family: var(--sans); font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); padding: 5px 8px; white-space: nowrap; background: var(--white); }
 .show .bk:hover { background: var(--yellow); }
 .now { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
 .now span { font-family: var(--mono); font-size: 11px; font-weight: 600; background: var(--yellow); padding: 1px 6px; }
@@ -89,7 +89,7 @@
   </div>
   <div class="opts">
     <div class="viewsw" id="viewsw" role="group" aria-label="보기 방식"><button type="button" data-view="time" class="on">시간순</button><button type="button" data-view="film">영화별</button></div>
-    <div class="opt-r"><span class="label" id="count"></span>
+    <div class="opt-r">
     <label id="past-wrap"><input type="checkbox" id="past"> 지난 회차도 보기</label></div>
   </div>
 
@@ -239,7 +239,6 @@
 
     var list = ofDay.filter(function (s) { return pass(s); });
     if (isToday && !state.past) list = list.filter(function (s) { return s.start >= now.time; });
-    document.getElementById("count").textContent = list.length + " SHOWS";
 
     // 진행 중인 특별전 (선택한 날에 열리고, 상영 목록에 있는 극장이거나 극장 필터와 맞는 것)
     var shownTheaters = uniq(list.map(function (s) { return s.theater; }));

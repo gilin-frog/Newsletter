@@ -13,7 +13,7 @@
   --line: #111111;
   --soft: #D9D7CF;
   --sans: "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --mono: "IBM Plex Mono", "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -29,7 +29,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn.dark { background: var(--black); color: var(--yellow); }
 .btn.yellow { background: var(--yellow); }
 .field { display: grid; gap: 6px; }
-.field > label, .field > legend { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
+.field > label, .field > legend { font-family: var(--sans); font-size: 13px; font-weight: 700; }
 .input { min-height: 48px; border: 2px solid var(--black); padding: 0 12px; font: 400 15px var(--sans); color: var(--black); background: var(--white); width: 100%; border-radius: 0; -webkit-appearance: none; appearance: none; }
 select.input { background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
 .seg { display: flex; border: 2px solid var(--black); }
@@ -41,8 +41,8 @@ select.input { background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='ht
 /* 로그인 안내 */
 .gate { border: 2px solid var(--black); background: var(--white); padding: 24px; display: grid; gap: 12px; justify-items: start; margin: 24px 0; }
 .gate p { color: var(--gray); font-size: 14px; }
-.who { font-family: var(--mono); font-size: 12px; color: var(--gray); }
-.who button { text-decoration: underline; font-family: var(--mono); font-size: 12px; color: var(--gray); }
+.who { font-family: var(--sans); font-size: 12px; color: var(--gray); }
+.who button { text-decoration: underline; font-family: var(--sans); font-size: 12px; color: var(--gray); }
 
 /* 페이지 머리 */
 .head { padding: 28px 0 16px; border-bottom: 2px solid var(--line); }
@@ -59,7 +59,7 @@ select.input { background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='ht
 .chip .n { font-family: var(--mono); font-size: 11px; margin-left: 4px; opacity: .6; }
 
 /* 태그 */
-.tag { display: inline-block; font-family: var(--mono); font-size: 11px; line-height: 1; padding: 3px 5px; border: 1px solid var(--line); margin-right: 4px; vertical-align: 1px; white-space: nowrap; }
+.tag { display: inline-block; font-family: var(--sans); font-weight: 700; font-size: 11px; line-height: 1; padding: 3px 5px; border: 1px solid var(--line); margin-right: 4px; vertical-align: 1px; white-space: nowrap; }
 .tag.y { background: var(--yellow); border-color: var(--yellow); font-weight: 600; }
 .tag.k { background: var(--black); color: var(--white); }
 
