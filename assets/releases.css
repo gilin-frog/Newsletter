@@ -1,0 +1,131 @@
+/* 개봉 일정(releases.html)을 디자인 가이드(아카이브 · 각진 모서리 · 흑백 + 노랑 · Spoqa/IBM Plex Mono)에 맞추는 덮어쓰기.
+   원래 스타일은 releases.html 안에 그대로 있고, 이 파일이 뒤에서 바꾼다. 되돌리려면 releases.html에서 이 파일 링크 한 줄만 지우면 된다. */
+@import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css");
+
+:root {
+  --bg: #FFFFFF; --bg2: #F5F4EF; --bg3: #EDEBE4;
+  --border: #D9D7CF; --border2: #111111;
+  --text: #111111; --text2: #555555; --text3: #6B6B6B;
+  --gold: #111111; --gold-bg: #FFD60A;
+  --dark: #111111; --radius: 0; --radius-lg: 0;
+  --y: #FFD60A;
+  --sans-k: "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono-k: "IBM Plex Mono", "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+}
+body { background: var(--bg2); font-family: var(--sans-k); }
+.container, .container * { font-family: var(--sans-k) !important; border-radius: 0 !important; }
+.container { border: 2px solid #111; box-shadow: none; max-width: 1200px; }
+
+/* 숫자·영문 라벨은 IBM Plex Mono */
+.container th, .container .dtcell, .container .c-rt, .container .atab, .container .arch-more-btn,
+.container .arch-dd-item, .container .mast-date, .container .cal-day-num, .container .cal-dow,
+.container .mtab-cnt, .container .scope-lbl span { font-family: var(--mono-k) !important; }
+
+/* 머리: 어두운 상자 → 흰 바탕 + 검은 굵은 제목 */
+.mast { background: #FFFFFF; padding: 28px 36px 0; border-bottom: 2px solid #111; }
+.mast-ko { color: #111; font-weight: 700; font-size: 30px; letter-spacing: -.03em; }
+.mast-note { color: var(--text2); }
+.mast-date { color: var(--text3); }
+.mtab { color: #111; font-size: 14px; border-bottom: 0; padding: 10px 16px; }
+.mtab:hover { color: #111; background: var(--bg2); }
+.mtab.on { color: var(--y); background: #111; font-weight: 700; border-bottom: 0; }
+.mtab-cnt { background: transparent; color: inherit; opacity: .6; }
+.mtab.on .mtab-cnt { background: transparent; color: var(--y); opacity: 1; }
+.cal-icon { opacity: .7; }
+
+/* 월 바 */
+.arch-wrap { background: #FFFFFF; border-bottom: 1px solid #111; }
+.atab, .arch-more-btn { color: var(--text3); font-size: 12px; border-bottom: 3px solid transparent; }
+.atab:hover, .arch-more-btn:hover { color: #111; }
+.atab.on, .arch-more-btn.on { color: #111; font-weight: 600; border-bottom-color: var(--y); }
+.arch-dropdown { background: #FFFFFF; border: 2px solid #111; }
+.arch-dd-item { color: var(--text2); }
+.arch-dd-item:hover, .arch-dd-item.on { color: #111; background: var(--y); }
+
+/* 로그인 */
+.auth-btn { border: 2px solid #111; color: #111; background: #FFFFFF; font-weight: 700; }
+.auth-btn:hover { background: var(--y); color: #111; border-color: #111; }
+.auth-btn.signed-in { border-color: #111; color: #111; }
+.auth-btn.signed-in:hover { background: var(--y); }
+.auth-avatar { border: 2px solid #111; }
+.auth-name { color: var(--text2); }
+
+/* 검색·버튼 */
+.sbar, .fest-toolbar { background: var(--bg2); border-bottom: 1px solid #111; }
+.sbar input, .fest-toolbar input { border: 2px solid #111; padding: 9px 12px; }
+.sbar input:focus, .fest-toolbar input:focus { border-color: #111; outline: 3px solid var(--y); }
+.scope-lbl span { color: #111; background: var(--y); padding: 0 4px; }
+.cbtn { border: 2px solid #111; font-weight: 700; }
+.cbtn-g { background: var(--y); color: #111; }
+.cbtn-g:hover { background: #111; color: var(--y); }
+.cbtn-o { background: #FFFFFF; color: #111; border: 2px solid #111; }
+.cbtn-o:hover { background: var(--y); color: #111; border-color: #111; }
+
+/* 표 */
+thead tr.hdr { border-bottom: 2px solid #111; }
+th { color: #111; font-size: 11px; letter-spacing: .08em; }
+th.srt .si { color: #111; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr:hover td { background: var(--bg2); }
+tbody tr.epick td { background: #FFF8D6; }
+tbody tr.mpick td { background: #F1F0EA; }
+tbody tr.bothpick td { background: #FFF8D6; }
+tr.frow td { background: var(--bg2); border-bottom: 1px solid #111; }
+tr.frow select { border: 1px solid #111; }
+.tm { font-weight: 700; }
+.ts, .dko, .fest-film-title-ko { color: var(--text2); }
+.tc { font-style: normal; }
+.pbadge { background: var(--y); color: #111; font-weight: 700; padding: 3px 6px; }
+.badge { font-weight: 700; padding: 3px 7px; }
+.bnew { background: #111; color: var(--y); }
+.bre { background: #FFFFFF; color: #111; border: 1px solid #111; }
+.tpill, .kpill { border: 1px solid #111; color: #111; }
+.mypick-btn.on, .card-mypick.on { color: #111; }
+.mypick-btn.off, .card-mypick.off { color: #BDBBB3; }
+.poster-thumb { border: 1px solid #111; }
+.foot { border-top: 1px solid #111; }
+
+/* 달력 */
+.cal-title { color: #111; font-weight: 700; }
+.cal-nav button { border: 2px solid #111; color: #111; font-weight: 700; }
+.cal-nav button:hover { background: var(--y); color: #111; border-color: #111; }
+.cal-grid { background: #111; border: 2px solid #111; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-dow { background: #111; color: #FFFFFF; }
+.cal-day.other-month { background: var(--bg2); }
+.cal-day.today { background: #FFF8D6; }
+.cal-day.today .cal-day-num { color: #111; background: var(--y); display: inline-block; padding: 0 4px; }
+.cal-film.is-pick { background: #111; color: var(--y); }
+.cal-film.not-pick { background: var(--bg2); color: #111; border: 1px solid var(--border); }
+.cal-legend-dot { border: 1px solid #111; }
+
+/* 영화제 */
+.fest-legend-chip { border: 1px solid #111; color: #111; }
+.fest-legend-chip:hover { background: var(--y); color: #111; border-color: #111; }
+.fest-legend-chip.on { background: #111; color: var(--y); border-color: #111; }
+.fest-festival { border: 2px solid #111; }
+.fest-fest-header { background: #111; }
+.fest-fest-header:hover { background: #222; }
+.fest-fest-name { font-weight: 700; }
+.fest-section { border-top: 1px solid #111; }
+.fest-sec-name { color: #111; letter-spacing: .04em; }
+.fest-sec-badge { border: 1px solid #111; color: #111; background: #FFFFFF; }
+.fest-film { border: 1px solid #111; }
+.fest-film:hover { border-color: #111; outline: 3px solid var(--y); }
+.fest-film-title a:hover { color: #111; text-decoration: underline; }
+.fest-film-country { border: 1px solid #111; color: #111; }
+
+@media (max-width: 900px) {
+  .container { border-left: 0; border-right: 0; }
+  .mast { padding: 22px 20px 0; }
+  .mast-ko { font-size: 26px; }
+}
+@media (max-width: 640px) {
+  .mast { padding: 18px 16px 0; }
+  .mast-ko { font-size: 24px; }
+  .film-card { border: 2px solid #111; }
+  .film-card.epick, .film-card.bothpick { background: #FFF8D6; border-color: #111; }
+  .film-card.mpick { background: #F1F0EA; border-color: #111; }
+  .card-badges { border-top: 1px solid var(--border); }
+}

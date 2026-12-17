@@ -296,6 +296,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
 }
 </style>
 <link rel="stylesheet" href="assets/topbar.css">
+<link rel="stylesheet" href="assets/releases.css">
 <style>#top{margin:-24px -16px 24px}@media (max-width:900px){#top{margin:0 0 0}}</style>
 </head>
 <body>
@@ -305,7 +306,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
 <div class="mast">
   <div class="mast-top">
     <div>
-      <div class="mast-ko">이번 주에 뭐볼까...</div>
+      <div class="mast-ko">개봉 일정</div>
       <div class="mast-note">매주 개봉작을 정리합니다. 극장에서 좋은 영화 많이 보세요.</div>
     </div>
     <div class="mast-right">
@@ -332,7 +333,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   </div>
   <div class="sbar">
     <button class="cbtn cbtn-o" id="backBtn" onclick="clearSearch()" style="display:none;">← 달력으로</button>
-    <input id="srch" placeholder="Search across ALL months — title, director, cast, country, keywords…" oninput="onSrchInput()">
+    <input id="srch" placeholder="전체 기간에서 제목, 감독, 배우, 국가, 키워드 검색" oninput="onSrchInput()">
     <span class="scope-lbl" id="scopeLabel"></span>
     <button class="cbtn cbtn-g" onclick="exportXL()">↓ Excel</button>
   </div>
