@@ -93,12 +93,6 @@
    ]
   },
   {
-   "film": "메릴 스트립 프로젝트",
-   "missing": [
-    "director"
-   ]
-  },
-  {
    "film": "모탈 컴뱃 2",
    "missing": [
     "director"
@@ -178,12 +172,6 @@
    ]
   },
   {
-   "film": "우리는 외계인",
-   "missing": [
-    "release_kr"
-   ]
-  },
-  {
    "film": "우리에게는 아직 내일이 있다",
    "missing": [
     "director"
@@ -238,7 +226,7 @@
    ]
   }
  ],
- "generated_at": "2026-12-16T08:17:38+00:00",
+ "generated_at": "2026-12-17T01:45:27+00:00",
  "counts": {
   "films": 272,
   "theaters": 14,
