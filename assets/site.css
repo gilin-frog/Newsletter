@@ -2,6 +2,7 @@
 @import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css");
 @import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css");
 @import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css");
+@import url("topbar.css");
 
 :root {
   --yellow: #FFD60A;
@@ -22,25 +23,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
 .mono { font-family: var(--mono); }
 .label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
-
-/* 상단 (모든 페이지 공통) */
-.topbar { background: var(--black); color: var(--white); border-bottom: 6px solid var(--yellow); }
-.topbar .wrap { display: flex; align-items: stretch; gap: 0; max-width: 1200px; }
-.brand { background: var(--yellow); color: var(--black); text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 16px; display: flex; align-items: center; white-space: nowrap; }
-.nav { display: flex; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; padding-left: 8px; }
-.nav::-webkit-scrollbar { display: none; }
-.nav a { color: var(--white); text-decoration: none; font-size: 14px; padding: 16px 12px; white-space: nowrap; }
-.nav a.on { color: var(--yellow); font-weight: 700; }
-.nav a:hover { color: var(--yellow); }
-.checkbtn { align-self: center; flex: none; margin-left: 8px; border: 2px solid var(--white); color: var(--white); text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 12px; white-space: nowrap; }
-.checkbtn.on, .checkbtn:hover { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
-@media (max-width: 640px) {
-  .topbar .wrap { flex-wrap: wrap; padding: 0; }
-  .brand { font-size: 14px; padding: 10px 12px; }
-  .checkbtn { margin: 0 12px 0 auto; }
-  .nav { order: 3; flex-basis: 100%; padding: 0 4px; border-top: 1px solid #333; }
-  .nav a { padding: 10px 10px; font-size: 13px; }
-}
 
 /* 버튼·입력 */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--black); background: var(--white); font-weight: 700; font-size: 14px; text-decoration: none; }

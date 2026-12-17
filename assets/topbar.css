@@ -1,0 +1,23 @@
+/* 상단 메뉴 (모든 페이지 공통). 개봉 일정 페이지는 이 파일만 따로 불러 쓴다. */
+@import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css");
+.topbar { --yellow: #FFD60A; --black: #111111; --white: #FFFFFF; font-family: "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.5; }
+.topbar * { box-sizing: border-box; margin: 0; }
+.topbar .wrap { margin: 0 auto; padding: 0 16px; }
+.topbar { background: var(--black); color: var(--white); border-bottom: 6px solid var(--yellow); }
+.topbar .wrap { display: flex; align-items: stretch; gap: 0; max-width: 1200px; }
+.brand { background: var(--yellow); color: var(--black); text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 16px; display: flex; align-items: center; white-space: nowrap; }
+.nav { display: flex; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; padding-left: 8px; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--white); text-decoration: none; font-size: 14px; padding: 16px 12px; white-space: nowrap; }
+.nav a.on { color: var(--yellow); font-weight: 700; }
+.nav a:hover { color: var(--yellow); }
+.checkbtn { align-self: center; flex: none; margin-left: 8px; border: 2px solid var(--white); color: var(--white); text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 12px; white-space: nowrap; }
+.checkbtn.on, .checkbtn:hover { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+@media (max-width: 640px) {
+  .topbar .wrap { flex-wrap: wrap; padding: 0; }
+  .brand { font-size: 14px; padding: 10px 12px; }
+  .checkbtn { margin: 0 12px 0 auto; }
+  .nav { order: 3; flex-basis: 100%; padding: 0 4px; border-top: 1px solid #333; }
+  .nav a { padding: 10px 10px; font-size: 13px; }
+}
+

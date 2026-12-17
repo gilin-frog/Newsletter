@@ -295,16 +295,12 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   .cal-wrap { padding:12px 16px 20px; }
 }
 </style>
+<link rel="stylesheet" href="assets/topbar.css">
+<style>#top{margin:-24px -16px 24px}@media (max-width:900px){#top{margin:0 0 0}}</style>
 </head>
 <body>
+<header id="top"></header>
 <div class="container">
-<!-- 새 페이지로 가는 링크 (오늘 극장에서, 카드 보관함, Passport, 관람 체크) -->
-<nav aria-label="사이트 메뉴" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:13px;">
-  <a href="today.html" style="background:#111;color:#fff;text-decoration:none;padding:7px 12px;">오늘 극장에서</a>
-  <a href="cards.html" style="background:#111;color:#fff;text-decoration:none;padding:7px 12px;">카드 보관함</a>
-  <a href="passport.html" style="background:#111;color:#fff;text-decoration:none;padding:7px 12px;">내 Passport</a>
-  <a href="checkin.html" style="background:#FFD60A;color:#111;text-decoration:none;padding:7px 12px;font-weight:700;">관람 체크</a>
-</nav>
 
 <div class="mast">
   <div class="mast-top">
@@ -1060,5 +1056,7 @@ window.addEventListener('resize', function(){ render(); });
   // Firebase SDKs already loaded in <head> — call initFirebase directly
   initFirebase();
 </script>
+<script src="assets/site.js"></script>
+<script>Site.header("index.html");</script>
 </body>
 </html>
