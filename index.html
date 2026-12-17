@@ -17,7 +17,26 @@
 .day.sun .nm { color: #C2410C; } .day.on.sun .nm { color: var(--white); }
 .filters { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .frow { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 8px; }
-.opts { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 13px; }
+.frow > span { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--black); }
+.opt-r { display: flex; align-items: center; gap: 14px; }
+.viewsw { display: flex; border: 2px solid var(--black); }
+.viewsw button { min-height: 34px; padding: 0 14px; font-size: 13px; background: var(--white); }
+.viewsw button + button { border-left: 2px solid var(--black); }
+.viewsw button.on { background: var(--black); color: var(--yellow); font-weight: 700; }
+.film { border: 2px solid var(--black); background: var(--white); margin-top: 14px; }
+.film .fh { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; padding: 12px; border-bottom: 2px solid var(--black); }
+.film .ps { width: 40px; height: 58px; background: var(--soft) center/cover no-repeat; }
+.film .ti { font-weight: 700; font-size: 17px; line-height: 1.35; }
+.film .wh { font-size: 13px; color: var(--gray); margin-top: 2px; }
+.film .wh b { color: var(--black); font-weight: 500; }
+.fr { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; border-top: 1px solid var(--soft); }
+.fr:first-of-type { border-top: 0; }
+.fr.past { opacity: .38; }
+.fr .tm { font-family: var(--mono); font-size: 16px; font-weight: 600; }
+.fr .wh { margin: 0; }
+.fr .bk { font-family: var(--mono); font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); padding: 4px 7px; white-space: nowrap; }
+.fr .bk:hover { background: var(--yellow); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 13px; }
 .opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .opts input { accent-color: var(--black); width: 15px; height: 15px; }
 
@@ -59,20 +78,19 @@
 
 <main class="wrap">
   <section class="head">
-    <div class="label">Today at the cinema · Seoul</div>
     <h1>오늘 극장에서</h1>
     <p class="sub" id="sub">불러오는 중…</p>
   </section>
 
   <div class="days" id="days"></div>
   <div class="filters">
-    <div class="frow"><span class="label">지역</span><div class="chips" id="f-area"></div></div>
     <div class="frow"><span class="label">극장</span><div class="chips" id="f-theater"></div></div>
     <div class="frow"><span class="label">특별</span><div class="chips" id="f-tag"></div></div>
   </div>
   <div class="opts">
-    <span class="label" id="count"></span>
-    <label id="past-wrap"><input type="checkbox" id="past"> 지난 회차도 보기</label>
+    <div class="viewsw" id="viewsw" role="group" aria-label="보기 방식"><button type="button" data-view="time" class="on">시간순</button><button type="button" data-view="film">영화별</button></div>
+    <div class="opt-r"><span class="label" id="count"></span>
+    <label id="past-wrap"><input type="checkbox" id="past"> 지난 회차도 보기</label></div>
   </div>
 
   <div class="progs" id="progs"></div>
@@ -98,7 +116,7 @@
   ];
   // 태그로 이미 잡힌 표시는 형식 칸에서 빼고, 나머지(기획전, 영화제, 애트머스 등)만 보여 준다
   var COVERED = /GV|토크|무대인사|강연|굿즈|특전|패키지|프리미어|시사회|가치봄|배리어/i;
-  var state = { day: null, area: "", theater: "", tag: "", past: false };
+  var state = { day: null, theater: "", tag: "", past: false, view: "time" };
   var D = { shows: [], theaters: {}, programs: [], posters: {}, fetched: "" };
   var now = Site.nowKST();
 
@@ -166,6 +184,33 @@
     }).join("");
   }
 
+  // 영화별 보기: 같은 영화의 회차를 한데 모은다 (회차 많은 영화부터)
+  function filmView(list, isToday, progOf) {
+    var groups = {}, order = [];
+    list.forEach(function (s) {
+      var k = Site.norm(s.name);
+      if (!groups[k]) { groups[k] = { name: s.name, shows: [] }; order.push(k); }
+      groups[k].shows.push(s);
+    });
+    order.sort(function (a, b) { return groups[b].shows.length - groups[a].shows.length || groups[a].name.localeCompare(groups[b].name); });
+    return order.map(function (k) {
+      var g = groups[k];
+      var ths = uniq(g.shows.map(function (s) { return s.theater; }));
+      var poster = D.posters[k];
+      return '<section class="film"><div class="fh"><div class="ps"' + (poster ? ' style="background-image:url(\'' + Site.esc(poster) + '\')"' : "") + "></div>" +
+        '<div><div class="ti">' + Site.esc(g.name) + '</div><div class="wh">' + g.shows.length + "회 · " + Site.esc(ths.join(", ")) + "</div></div></div>" +
+        g.shows.map(function (s) {
+          var past = isToday && s.start < now.time;
+          var tags = s.tags.map(function (t) { return '<span class="tag y">' + t + "</span>"; }).join("") +
+            showFormat(s).map(function (x) { return '<span class="tag">' + Site.esc(x) + "</span>"; }).join("") +
+            (progOf(s) ? '<span class="tag k">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
+          return '<div class="fr' + (past ? " past" : "") + '"><span class="tm">' + Site.esc(s.start) + "</span>" +
+            '<span class="wh"><b>' + Site.esc(s.theater) + "</b>" + (s.screen ? " · " + Site.esc(s.screen) : "") + (tags ? " " + tags : "") + "</span>" +
+            (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매 →</a>' : "<span></span>") + "</div>";
+        }).join("") + "</section>";
+    }).join("");
+  }
+
   function render() {
     var isToday = state.day === now.date;
     var ofDay = D.shows.filter(function (s) { return s.date === state.day; });
@@ -173,10 +218,7 @@
 
     // 머리글
     var lab = Site.dayLabel(state.day, now.date);
-    var theaters = uniq(ofDay.map(function (s) { return s.theater; }));
-    document.getElementById("sub").innerHTML = isToday
-      ? lab.md + " (" + lab.dow + ") · 지금부터 <strong>" + upcoming.length + "</strong>회차 · 극장 " + theaters.length + "곳"
-      : lab.md + " (" + lab.dow + ") · <strong>" + ofDay.length + "</strong>회차 · 극장 " + theaters.length + "곳";
+    document.getElementById("sub").textContent = lab.md + " (" + lab.dow + ")";
 
     // 날짜 탭
     document.getElementById("days").innerHTML = D.dates.map(function (d) {
@@ -188,11 +230,9 @@
     // 필터 (각 필터의 숫자는 다른 필터를 적용한 결과 기준)
     var base = (isToday && !state.past) ? upcoming : ofDay;
     function pass(s, skip) {
-      return (skip === "area" || !state.area || s.area === state.area) &&
-        (skip === "theater" || !state.theater || s.theater === state.theater) &&
+      return (skip === "theater" || !state.theater || s.theater === state.theater) &&
         (skip === "tag" || !state.tag || s.tags.indexOf(state.tag) >= 0);
     }
-    chips("f-area", countBy(base.filter(function (s) { return pass(s, "area"); }), "area"), state.area, "area");
     chips("f-theater", countBy(base.filter(function (s) { return pass(s, "theater"); }), "theater"), state.theater, "theater");
     chips("f-tag", countBy(base.filter(function (s) { return pass(s, "tag"); }), "tags"), state.tag, "tag", true);
     document.getElementById("past-wrap").style.visibility = isToday ? "visible" : "hidden";
@@ -206,7 +246,7 @@
     var progs = D.programs.filter(function (p) {
       var on = p.start && p.start <= state.day && (!p.end || p.end >= state.day);
       var th = p.theaters || [];
-      var match = state.theater ? th.indexOf(state.theater) >= 0 : (state.area ? th.some(function (t) { return (D.theaters[t] || {}).area === state.area; }) : true);
+      var match = state.theater ? th.indexOf(state.theater) >= 0 : true;
       return on && match;
     });
     document.getElementById("progs").innerHTML = progs.map(function (p) {
@@ -227,11 +267,15 @@
       return null;
     }
 
+    document.querySelectorAll("#viewsw button").forEach(function (x) { x.classList.toggle("on", x.dataset.view === state.view); });
+
     // 목록
     if (!list.length) {
       var msg = D.shows.length ? "조건에 맞는 회차가 없습니다." : "아직 수집된 상영 정보가 없습니다.";
       if (isToday && !state.past && ofDay.length) msg = "오늘 남은 회차가 없습니다. 내일 탭을 눌러 보세요.";
       document.getElementById("list").innerHTML = '<p class="empty">' + msg + "</p>";
+    } else if (state.view === "film") {
+      document.getElementById("list").innerHTML = filmView(list, isToday, progOf);
     } else {
       var html = "", lastH = "", nowDone = !isToday || !state.past;
       list.forEach(function (s) {
@@ -248,7 +292,7 @@
           '<div class="tm">' + Site.esc(s.start) + "<small>~" + Site.esc(s.end) + "</small></div>" +
           '<div class="ps"' + (poster ? ' style="background-image:url(\'' + Site.esc(poster) + '\')"' : "") + "></div>" +
           "<div><div class=\"ti\">" + Site.esc(s.name) + "</div>" +
-          '<div class="wh"><b>' + Site.esc(s.theater) + "</b>" + (s.screen ? " · " + Site.esc(s.screen) : "") + (s.area ? " · " + Site.esc(s.area) : "") + "</div>" +
+          '<div class="wh"><b>' + Site.esc(s.theater) + "</b>" + (s.screen ? " · " + Site.esc(s.screen) : "") + "</div>" +
           (tags ? '<div class="tg">' + tags + "</div>" : "") + "</div>" +
           (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매 →</a>' : "<span></span>") +
           "</article>";
@@ -263,9 +307,10 @@
   }
 
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-day],[data-f]");
+    var b = e.target.closest("[data-day],[data-f],[data-view]");
     if (!b) return;
-    if (b.dataset.day) state.day = b.dataset.day;
+    if (b.dataset.view) state.view = b.dataset.view;
+    else if (b.dataset.day) state.day = b.dataset.day;
     else state[b.dataset.f] = (state[b.dataset.f] === b.dataset.v) ? "" : b.dataset.v;
     render();
   });
