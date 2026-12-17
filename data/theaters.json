@@ -117,7 +117,7 @@
   "address": null,
   "lat": null,
   "lng": null,
-  "booking_url": "https://www.dtryx.com/booking/index.do?CompanyGuID=E2AFD380-1E53-4DC4-919C-16A72BB33ECC&CinemaCd=000160&EngVerYn=N",
+  "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=seoulcc&CinemaCd=000160",
   "booking_platform": "디트릭스",
   "instagram": null,
   "homepage": "https://www.seoulfilmcenter.com",
@@ -164,7 +164,7 @@
   "address": null,
   "lat": null,
   "lng": null,
-  "booking_url": null,
+  "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=cinecube&CinemaCd=000003",
   "booking_platform": "디트릭스",
   "instagram": null,
   "homepage": null,
@@ -208,19 +208,18 @@
   "address": null,
   "lat": null,
   "lng": null,
-  "booking_url": null,
-  "booking_platform": null,
+  "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=etc&CinemaCd=000162",
+  "booking_platform": "디트릭스",
   "instagram": null,
   "homepage": null,
   "screens": null,
   "stamp": null,
   "tags": [
-   "예술영화관",
-   "확인 필요"
+   "예술영화관"
   ],
   "id": "아트나인",
   "sections": {
-   "극장 소개": "[운영 상태와 예매처 확인 필요]"
+   "극장 소개": "이수역 근처 예술영화관. 디트릭스로 예매한다."
   },
   "programs": []
  },
@@ -231,7 +230,7 @@
   "address": null,
   "lat": null,
   "lng": null,
-  "booking_url": null,
+  "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=indieart&CinemaCd=000067",
   "booking_platform": "디트릭스",
   "instagram": null,
   "homepage": null,
@@ -255,8 +254,8 @@
   "address": null,
   "lat": null,
   "lng": null,
-  "booking_url": null,
-  "booking_platform": null,
+  "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=indieart&CinemaCd=000069",
+  "booking_platform": "디트릭스",
   "instagram": null,
   "homepage": null,
   "screens": null,
