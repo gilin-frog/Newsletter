@@ -1961,8 +1961,8 @@
   "editor_pick": false,
   "approved": true,
   "kobis_code": "20218415",
-  "tmdb_id": null,
-  "poster": null,
+  "tmdb_id": 758866,
+  "poster": "https://image.tmdb.org/t/p/w185/orsuYI7Fiynj6wcwh95t2dZyi4l.jpg",
   "link": null,
   "tags": [
    "자동/상영작"
@@ -7917,7 +7917,7 @@
   ],
   "film_type": "Live Action",
   "release_status": "신작",
-  "release_kr": null,
+  "release_kr": "2027-01-13",
   "release_month": "2027-01",
   "editor_pick": true,
   "approved": true,
