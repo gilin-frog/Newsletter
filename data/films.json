@@ -847,7 +847,9 @@
   "link": null,
   "tags": [],
   "id": "꿈꾸던 모험",
-  "programs": []
+  "programs": [
+   "2026 사사로운 영화리스트 파트 1"
+  ]
  },
  {
   "title_ko": "나니아: 마법사의 조카",
@@ -1954,12 +1956,12 @@
   "release_status": null,
   "release_kr": "2021-12-23",
   "release_month": null,
-  "year": null,
+  "year": 2021,
   "in_releases": false,
   "editor_pick": false,
   "approved": true,
   "kobis_code": "20218415",
-  "tmdb_id": 1236214,
+  "tmdb_id": null,
   "poster": null,
   "link": null,
   "tags": [
@@ -2086,7 +2088,9 @@
   "link": null,
   "tags": [],
   "id": "디거",
-  "programs": []
+  "programs": [
+   "2026 사사로운 영화리스트 파트 1"
+  ]
  },
  {
   "title_ko": "디스클로저 데이",
@@ -4635,7 +4639,9 @@
   "link": null,
   "tags": [],
   "id": "산양들",
-  "programs": []
+  "programs": [
+   "소녀들의 생존기술"
+  ]
  },
  {
   "title_ko": "살목지",
@@ -5709,7 +5715,9 @@
   "link": null,
   "tags": [],
   "id": "아가미",
-  "programs": []
+  "programs": [
+   "매일매일 안재훈 - 치유의 힘이 있는 그림, 감동이 있는 빛깔"
+  ]
  },
  {
   "title_ko": "아더 마미",
@@ -8061,7 +8069,9 @@
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 라이카시네마)"
   },
-  "programs": []
+  "programs": [
+   "소녀들의 생존기술"
+  ]
  },
  {
   "title_ko": "지우러 가는 길",
