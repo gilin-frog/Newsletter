@@ -88,12 +88,19 @@
 <script>
 (function () {
   var TAGS = [
-    ["GV", /GV|관객과의\s*대화|시네토크|씨네토크|인디토크|라이브톡|토크/i],
+    ["GV", /GV|관객과의\s*대화|토크/i],
+    ["무대인사", /무대인사/],
     ["강연", /강연|렉처|lecture/i],
     ["35mm", /35\s*mm/i],
     ["16mm", /16\s*mm/i],
-    ["4K", /4\s*K\b/i]
+    ["4K", /4\s*K\b/i],
+    ["특전", /굿즈|특전|패키지/],
+    ["프리미어", /프리미어|시사회/],
+    ["배리어프리", /가치봄|배리어\s*프리/],
+    ["영어자막", /영문자막|영어자막|English/i]
   ];
+  // 태그로 이미 잡힌 표시는 형식 칸에서 빼고, 나머지(기획전, 영화제, 애트머스 등)만 보여 준다
+  var COVERED = /GV|토크|무대인사|강연|굿즈|특전|패키지|프리미어|시사회|가치봄|배리어/i;
   var state = { day: null, area: "", theater: "", tag: "", past: false };
   var D = { shows: [], theaters: {}, programs: [], posters: {}, fetched: "" };
   var now = Site.nowKST();
@@ -108,8 +115,10 @@
     return String(t || "").replace(/\s*\[[^\]]*\]\s*/g, " ").replace(/\s+/g, " ").trim() || t;
   }
   function showFormat(s) {
-    var f = (s.format || "").trim();
-    return (!f || /^(디지털|2D|DCP|digital)$/i.test(f)) ? "" : f;
+    var f = (s.format || "").replace(/#/g, "").trim();
+    var label = (String(s.title || "").match(/^\s*\[([^\]]+)\]/) || [])[1];
+    if (!f || /^(디지털|2D|DCP|digital)$/i.test(f) || COVERED.test(f)) f = "";
+    return [label, f].filter(Boolean);
   }
 
   Promise.all([
@@ -209,8 +218,17 @@
         '<span><span class="t">' + Site.esc(p.title || p.id) + '</span> <span class="w">' + Site.esc((p.theaters || []).join(", ")) + "</span></span>" +
         '<span class="d">' + (p.end ? "~ " + Site.esc(p.end.slice(5).replace("-", ".")) : "진행 중") + "</span></a>";
     }).join("");
-    var progTheaters = {};
-    progs.forEach(function (p) { (p.theaters || []).forEach(function (t) { progTheaters[t] = p; }); });
+    // 회차가 특별전 상영작인지: 같은 극장 + 특별전 제목·상영작·메모에 영화 제목이 들어 있을 때만
+    function progOf(s) {
+      for (var i = 0; i < progs.length; i++) {
+        var p = progs[i];
+        if ((p.theaters || []).indexOf(s.theater) < 0) continue;
+        var hay = Site.norm([p.title, (p.films || []).join(" "), (p.sections || {})["상영작 메모"]].join(" "));
+        var key = Site.norm(s.name);
+        if (key.length > 1 && hay.indexOf(key) >= 0) return p;
+      }
+      return null;
+    }
 
     // 목록
     if (!list.length) {
@@ -227,8 +245,8 @@
         var poster = D.posters[Site.norm(s.name)];
         var fmt = showFormat(s);
         var tags = s.tags.map(function (t) { return '<span class="tag y">' + t + "</span>"; }).join("") +
-          (fmt && s.tags.indexOf(fmt) < 0 ? '<span class="tag">' + Site.esc(fmt) + "</span>" : "") +
-          (progTheaters[s.theater] ? '<span class="tag k">' + Site.esc(progTheaters[s.theater].kind || "특별전") + "</span>" : "");
+          fmt.map(function (x) { return '<span class="tag">' + Site.esc(x) + "</span>"; }).join("") +
+          (progOf(s) ? '<span class="tag k">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
         html += '<article class="show' + (past ? " past" : "") + '">' +
           '<div class="tm">' + Site.esc(s.start) + "<small>~" + Site.esc(s.end) + "</small></div>" +
           '<div class="ps"' + (poster ? ' style="background-image:url(\'' + Site.esc(poster) + '\')"' : "") + "></div>" +
