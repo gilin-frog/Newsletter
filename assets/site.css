@@ -1,0 +1,55 @@
+/* 공통 디자인: 아카이브 · 각진 모서리 · 흑백 + 노랑 */
+@import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css");
+
+:root {
+  --yellow: #FFD60A;
+  --black: #111111;
+  --white: #FFFFFF;
+  --paper: #F5F4EF;
+  --gray: #6B6B6B;
+  --line: #111111;
+  --soft: #D9D7CF;
+  --sans: "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--sans); background: var(--paper); color: var(--black); font-size: 15px; line-height: 1.5; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.mono { font-family: var(--mono); }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
+
+/* 상단 */
+.topbar { background: var(--black); color: var(--white); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px; gap: 12px; }
+.brand { font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.brand b { background: var(--yellow); color: var(--black); padding: 0 4px; margin-right: 6px; font-family: var(--mono); font-size: 12px; }
+.nav { display: flex; gap: 2px; overflow-x: auto; }
+.nav a { font-size: 13px; text-decoration: none; padding: 6px 10px; color: #BDBDBD; white-space: nowrap; }
+.nav a.on { color: var(--black); background: var(--yellow); font-weight: 700; }
+
+/* 페이지 머리 */
+.head { padding: 28px 0 16px; border-bottom: 2px solid var(--line); }
+.head h1 { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+.head .sub { margin-top: 6px; color: var(--gray); font-size: 14px; }
+.head .sub strong { color: var(--black); background: var(--yellow); padding: 0 4px; font-family: var(--mono); }
+
+/* 칩 (필터) */
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); background: var(--white); white-space: nowrap; }
+.chip.on { background: var(--black); color: var(--white); }
+.chip.y.on { background: var(--yellow); color: var(--black); }
+.chip .n { font-family: var(--mono); font-size: 11px; margin-left: 4px; opacity: .6; }
+
+/* 태그 */
+.tag { display: inline-block; font-family: var(--mono); font-size: 11px; line-height: 1; padding: 3px 5px; border: 1px solid var(--line); margin-right: 4px; vertical-align: 1px; white-space: nowrap; }
+.tag.y { background: var(--yellow); border-color: var(--yellow); font-weight: 600; }
+.tag.k { background: var(--black); color: var(--white); }
+
+.foot { padding: 32px 0 48px; color: var(--gray); font-size: 12px; line-height: 1.7; }
+.empty { padding: 48px 0; text-align: center; color: var(--gray); }
