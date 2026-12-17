@@ -91,7 +91,7 @@ body { background: var(--white); }
 
   Records.onUser(function (u) {
     user = u;
-    if (!u) { app.innerHTML = '<div class="intro"><div class="label">Cinema archive · passport</div><h1>영화로 어디까지 가셨나요?</h1></div>' + Records.GATE; return; }
+    if (!u) { app.innerHTML = '<div class="intro"><div class="label">Passport</div><h1>영화로 어디까지 가셨나요?</h1></div>' + Records.GATE; return; }
     Promise.all([Records.list(), films]).then(function (r) { visits = r[0]; render(); })
       .catch(function (e) { app.innerHTML = '<p class="empty">' + Site.esc(Records.explain(e)) + "</p>"; });
   });
@@ -121,14 +121,14 @@ body { background: var(--white); }
 
     var html =
       '<section class="hero">' +
-        '<div class="pcard"><div class="top"><div class="k">CINEMA ARCHIVE · PASSPORT</div><div class="q">영화로 어디까지 가셨나요?</div></div>' +
+        '<div class="pcard"><div class="top"><div class="k">PASSPORT</div><div class="q">영화로 어디까지 가셨나요?</div></div>' +
         '<div class="info"><div>소지인<b>' + Site.esc(name) + '</b></div><div>발급일<b class="mono">' + issued + '</b></div><div>등급<b>' + grade + '</b></div><div>관람 누적<b class="mono">' + visits.length + "편</b></div></div>" +
         '<div class="mrz"><span>P&lt;KOR&lt;&lt;' + Site.esc(mrzName.slice(0, 12)) + "&lt;&lt;&lt;&lt;&lt;&lt;</span><span>" + year + "</span></div></div>" +
         '<div class="intro"><div><div class="badge">' + years.map(function (y) {
           return '<button type="button" data-year="' + y + '" class="' + (y === year ? "on" : "") + '">' + y + " 여행기록</button>";
         }).join("") + "</div>" +
         "<h1>" + (year === now.date.slice(0, 4) ? "올해" : year + "년") + " 극장에서 보낸 시간</h1>" +
-        "<p>본 영화마다 극장의 도장이 찍히고, 한 편 한 편이 카드로 보관됩니다.</p></div>" +
+        "</div>" +
         '<div class="stats"><div><div class="l">관람 편수</div><div class="v">' + vs.length + '</div></div>' +
         '<div><div class="l">방문 극장</div><div class="v">' + theaters.length + "<small>곳</small></div></div>" +
         '<div><div class="l">영화 국적</div><div class="v">' + Object.keys(countries).length + "</div></div>" +

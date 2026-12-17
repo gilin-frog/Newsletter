@@ -129,3 +129,14 @@ tr.frow select { border: 1px solid #111; }
   .film-card.mpick { background: #F1F0EA; border-color: #111; }
   .card-badges { border-top: 1px solid var(--border); }
 }
+
+/* 2026-12-17 수정 */
+#tab-f, #v-f { display: none !important; }          /* 영화제 숨김 (다시 켜려면 이 줄 삭제) */
+.mast-date { display: none; }                       /* 오른쪽 오늘 날짜 숨김 */
+.mast-note { max-width: none; white-space: nowrap; }/* 두 줄 고정 */
+.auth-bar { margin-top: 0; }
+.container .card-meta-item, .container .c-rel, .container .week-src, .container #rcnt { font-family: var(--mono-k) !important; }
+.container td.c-rt { font-size: 13px; color: var(--text2); }
+#archMoreSlot { background: #FFFFFF; border-left: 1px solid #111; flex: none; }
+.ts { font-family: var(--sans-k) !important; color: var(--text2); }
+.den { font-weight: 500; }

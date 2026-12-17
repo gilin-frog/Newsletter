@@ -307,7 +307,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   <div class="mast-top">
     <div>
       <div class="mast-ko">개봉 일정</div>
-      <div class="mast-note">매주 개봉작을 정리합니다. 극장에서 좋은 영화 많이 보세요.</div>
+      <div class="mast-note">매주 개봉작을 정리합니다.<br>극장에서 좋은 영화 많이 보세요.</div>
     </div>
     <div class="mast-right">
       <div class="mast-date" id="mDate"></div>
@@ -371,7 +371,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   </div>
   <div class="foot">
     <span id="rcnt"></span>
-    <span>Source: KOBIS · kobis.or.kr — Updated every Monday</span>
+    <span>Source: KOBIS · kobis.or.kr</span>
   </div>
 </div>
 
@@ -671,8 +671,8 @@ function isMobile(){ return window.innerWidth<=640; }
 
 function titleHtml(m){
   var inner=m.link
-    ?'<a class="title-link" href="'+m.link+'" target="_blank" rel="noopener"><div class="tm">'+m.title+' <span class="title-link-icon">↗</span></div><div class="ts">'+m.titleKo+'</div></a>'
-    :'<div class="tm">'+m.title+'</div><div class="ts">'+m.titleKo+'</div>';
+    ?'<a class="title-link" href="'+m.link+'" target="_blank" rel="noopener"><div class="tm">'+(m.titleKo||m.title)+' <span class="title-link-icon">↗</span></div><div class="ts">'+(m.titleKo?m.title:'')+'</div></a>'
+    :'<div class="tm">'+(m.titleKo||m.title)+'</div><div class="ts">'+(m.titleKo?m.title:'')+'</div>';
   if(m.comment) inner+='<div class="tc">'+m.comment+'</div>';
   return inner;
 }
@@ -691,7 +691,7 @@ function filmRow(m,wk,idx,searching){
     +'<td class="c-rel dtcell">'+m.date+(searching?'<div class="week-src">'+wLabel(wk)+'</div>':'')+'</td>'
     +'<td class="c-title">'+titleHtml(m)+'</td>'
     +'<td class="c-cast" style="font-size:13px;color:var(--text2);">'+m.cast+'</td>'
-    +'<td class="c-dir"><div class="den">'+m.dirEn+'</div><div class="dko">'+m.dirKo+'</div></td>'
+    +'<td class="c-dir"><div class="den">'+(m.dirKo||m.dirEn)+'</div><div class="dko">'+(m.dirKo?m.dirEn:'')+'</div></td>'
     +'<td class="c-rt" style="font-size:13px;color:var(--text2);">'+rt+'</td>'
     +'<td class="c-cntry cntry-cell">'+m.country+'</td>'
     +'<td class="c-type"><span class="tpill">'+m.type+'</span></td>'
@@ -704,8 +704,8 @@ function filmCard(m,wk,idx,searching){
   var rk=wk+'-'+idx, isMy=!!myPicks[rk], rt=m.runtime>0?m.runtime+'분':'—';
   var rc=m.pick&&isMy?'bothpick':m.pick?'epick':isMy?'mpick':'';
   var tInner=m.link
-    ?'<a class="title-link" href="'+m.link+'" target="_blank" rel="noopener"><div class="tm">'+m.title+' <span class="title-link-icon">↗</span></div><div class="ts">'+m.titleKo+'</div></a>'
-    :'<div class="tm">'+m.title+'</div><div class="ts">'+m.titleKo+'</div>';
+    ?'<a class="title-link" href="'+m.link+'" target="_blank" rel="noopener"><div class="tm">'+(m.titleKo||m.title)+' <span class="title-link-icon">↗</span></div><div class="ts">'+(m.titleKo?m.title:'')+'</div></a>'
+    :'<div class="tm">'+(m.titleKo||m.title)+'</div><div class="ts">'+(m.titleKo?m.title:'')+'</div>';
   if(m.comment) tInner+='<div class="tc">'+m.comment+'</div>';
   var cardPosterUrl = m.poster ? m.poster.replace(/['"]/g,'').trim() : '';
   var cardPoster = cardPosterUrl
@@ -717,7 +717,7 @@ function filmCard(m,wk,idx,searching){
     +'<div class="card-title-wrap" style="flex:1;min-width:0;">'+tInner+'</div>'
     +'<div class="card-actions">'+(m.pick?'<span class="pbadge">PICK</span>':'')
     +'<span class="card-mypick '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></div></div>'
-    +'<div class="card-dir"><span class="den">'+m.dirEn+'</span>'+(m.dirKo?' <span class="dko">/ '+m.dirKo+'</span>':'')+'</div>'
+    +'<div class="card-dir"><span class="den">'+(m.dirKo||m.dirEn)+'</span>'+(m.dirKo&&m.dirEn?' <span class="dko">/ '+m.dirEn+'</span>':'')+'</div>'
     +'<div class="card-meta">'
     +'<div class="card-meta-item"><span class="card-meta-lbl">Release</span>'+m.date+'</div>'
     +'<div class="card-meta-item"><span class="card-meta-lbl">Country</span>'+m.country+'</div>'
