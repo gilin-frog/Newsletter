@@ -29,6 +29,12 @@
    ]
   },
   {
+   "film": "그래도, 사랑해.",
+   "missing": [
+    "director"
+   ]
+  },
+  {
    "film": "긴긴밤",
    "missing": [
     "release_kr"
@@ -336,9 +342,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-17T23:57:03+00:00",
+ "generated_at": "2026-12-18T00:18:07+00:00",
  "counts": {
-  "films": 328,
+  "films": 331,
   "theaters": 15,
   "programs": 5,
   "curation": 0,
