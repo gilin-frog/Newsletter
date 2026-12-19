@@ -102,6 +102,35 @@
   "programs": []
  },
  {
+  "title_ko": "8월의 크리스마스",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 26935,
+  "poster": "https://image.tmdb.org/t/p/w185/xGrTgHXPy02rCdF2uPdfWqPvPYV.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "8월의 크리스마스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 KT&G 상상마당)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "가능한 사랑",
   "title_en": "Possible Love",
   "director": [
@@ -693,6 +722,44 @@
   "id": "그래도, 사랑해.",
   "sections": {
    "메모": "KOBIS 개봉예정작에서 자동으로 만든 초안입니다. 사이트에 올리려면 approved를 true로 바꾸세요."
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "그린 북",
+  "title_en": "Green Book",
+  "director": [
+   "피터 패럴리"
+  ],
+  "director_en": [
+   "Peter Farrelly"
+  ],
+  "cast": [
+   "비고 모텐슨",
+   "마허샬라 알리"
+  ],
+  "runtime": 130,
+  "country": [
+   "미국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2019-01-09",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20184574",
+  "tmdb_id": 490132,
+  "poster": "https://image.tmdb.org/t/p/w185/dyqQ12gZGwl5Y0R9UsLBDkZWOUA.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "그린 북",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 필름포럼)"
   },
   "programs": []
  },
@@ -2460,6 +2527,46 @@
   "programs": []
  },
  {
+  "title_ko": "레이오버 호텔",
+  "title_en": "Layover Hotel",
+  "director": [
+   "최창환"
+  ],
+  "director_en": [
+   "CHOI Changhwan"
+  ],
+  "cast": [
+   "정연주",
+   "박예린",
+   "안소희",
+   "박정연"
+  ],
+  "runtime": 102,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-11-25",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20257275",
+  "tmdb_id": 1454819,
+  "poster": "https://image.tmdb.org/t/p/w185/6pH7PvYmIEfGglIhfHT62H0D3tN.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "레이오버 호텔",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 KT&G 상상마당)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "레이의 겨울방학",
   "title_en": "Rei's Winter Break",
   "director": [
@@ -3940,6 +4047,43 @@
   "id": "바람이 전하는 말",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-21 아트나인)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "바튼 아카데미",
+  "title_en": "The Holdovers",
+  "director": [
+   "알렉산더 페인"
+  ],
+  "director_en": [
+   "Alexander Payne"
+  ],
+  "cast": [
+   "폴 지아마티"
+  ],
+  "runtime": 133,
+  "country": [
+   "미국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2024-02-21",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20247063",
+  "tmdb_id": 840430,
+  "poster": "https://image.tmdb.org/t/p/w185/8a7TT2IsKZLrbgO85GO1McZyeLD.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "바튼 아카데미",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 필름포럼)"
   },
   "programs": []
  },
@@ -6048,6 +6192,46 @@
   "programs": []
  },
  {
+  "title_ko": "악은 존재하지 않는다",
+  "title_en": "Evil Does Not Exist",
+  "director": [
+   "하마구치 류스케"
+  ],
+  "director_en": [
+   "HAMAGUCHI Ryusuke"
+  ],
+  "cast": [
+   "오미카 히토시",
+   "니시카와 료",
+   "코사카 류지",
+   "시부타니 아야카"
+  ],
+  "runtime": 106,
+  "country": [
+   "일본"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2024-03-27",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20235838",
+  "tmdb_id": 1156125,
+  "poster": "https://image.tmdb.org/t/p/w185/x2nILRm3KRke8srzOZjqEccRMYx.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "악은 존재하지 않는다",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 필름포럼)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "안녕하세요",
   "title_en": "Good Morning",
   "director": [
@@ -6278,6 +6462,45 @@
   "programs": []
  },
  {
+  "title_ko": "어바웃 타임",
+  "title_en": "ABOUT TIME",
+  "director": [
+   "리차드 커티스"
+  ],
+  "director_en": [
+   "Richard Curtis"
+  ],
+  "cast": [
+   "레이첼 맥아담스",
+   "도널 글리슨",
+   "빌 나이"
+  ],
+  "runtime": 123,
+  "country": [
+   "영국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2013-12-05",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20135428",
+  "tmdb_id": 122906,
+  "poster": "https://image.tmdb.org/t/p/w185/moi7AXSaOkIsHAi5h4jdz8ky4h1.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "어바웃 타임",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 KT&G 상상마당)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "어벤져스:둠스데이",
   "title_en": "Avengers: Doomsday",
   "director": [
@@ -6435,6 +6658,45 @@
   "link": null,
   "tags": [],
   "id": "여전히 찬란하게",
+  "programs": []
+ },
+ {
+  "title_ko": "여행과 나날",
+  "title_en": "Two Seasons, Two Strangers",
+  "director": [
+   "미야케 쇼"
+  ],
+  "director_en": [
+   "Sho MIYAKE"
+  ],
+  "cast": [
+   "심은경",
+   "츠츠미 신이치",
+   "카와이 유미"
+  ],
+  "runtime": 89,
+  "country": [
+   "일본"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2025-12-10",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20254054",
+  "tmdb_id": 1462735,
+  "poster": "https://image.tmdb.org/t/p/w185/2cDSPuO0zlZdZRCMfWjbllmGah0.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "여행과 나날",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 KT&G 상상마당)"
+  },
   "programs": []
  },
  {
@@ -6928,6 +7190,43 @@
   "programs": []
  },
  {
+  "title_ko": "왼손 피아니스트",
+  "title_en": "Left Hand Pianist",
+  "director": [
+   "김승주"
+  ],
+  "director_en": [],
+  "cast": [
+   "이석준",
+   "정영숙",
+   "주우"
+  ],
+  "runtime": 112,
+  "country": [
+   "한국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2026-11-30",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20265954",
+  "tmdb_id": 1743604,
+  "poster": "https://image.tmdb.org/t/p/w185/1v8BTkhIjaXwNBLXy32rPku42uv.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "왼손 피아니스트",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 필름포럼)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "우리는 매일매일",
   "title_en": "우리는 매일매일",
   "director": [
@@ -7074,6 +7373,44 @@
   "link": null,
   "tags": [],
   "id": "워페어",
+  "programs": []
+ },
+ {
+  "title_ko": "원스",
+  "title_en": "Once",
+  "director": [
+   "존 카니"
+  ],
+  "director_en": [
+   "John Carney"
+  ],
+  "cast": [
+   "글렌 하사드",
+   "마르케타 이글로바"
+  ],
+  "runtime": 86,
+  "country": [
+   "아일랜드"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2007-09-20",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20070454",
+  "tmdb_id": 5723,
+  "poster": "https://image.tmdb.org/t/p/w185/ebTyrflCZJ10tDsjnRxsc8RXYFC.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "원스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 필름포럼)"
+  },
   "programs": []
  },
  {
@@ -7604,6 +7941,44 @@
   "programs": []
  },
  {
+  "title_ko": "인 디 아일",
+  "title_en": "In The Aisles",
+  "director": [
+   "토마스 스터버"
+  ],
+  "director_en": [
+   "Thomas Stuber"
+  ],
+  "cast": [
+   "프란츠 로고스키",
+   "산드라 휠러"
+  ],
+  "runtime": 125,
+  "country": [
+   "독일"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2018-11-22",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20183505",
+  "tmdb_id": 493483,
+  "poster": "https://image.tmdb.org/t/p/w185/ri1MEk2itUqnIgfn77xaC0QS1PX.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "인 디 아일",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 필름포럼)"
+  },
+  "programs": []
+ },
+ {
   "title_ko": "인-아이 인 모션",
   "title_en": "IN-I IN MOTION",
   "director": [
@@ -7974,6 +8349,44 @@
   "link": null,
   "tags": [],
   "id": "정가네",
+  "programs": []
+ },
+ {
+  "title_ko": "존 오브 인터레스트",
+  "title_en": "The Zone of Interest",
+  "director": [
+   "조나단 글레이저"
+  ],
+  "director_en": [
+   "Jonathan Glazer"
+  ],
+  "cast": [
+   "크리스티안 프리에델",
+   "산드라 휠러"
+  ],
+  "runtime": 104,
+  "country": [
+   "미국"
+  ],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": "2024-06-05",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20247397",
+  "tmdb_id": 467244,
+  "poster": "https://image.tmdb.org/t/p/w185/8xpUyTT6X3W8lxFOB8ZDC21qU8X.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "존 오브 인터레스트",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-19 필름포럼)"
+  },
   "programs": []
  },
  {
@@ -8640,6 +9053,35 @@
   "link": null,
   "tags": [],
   "id": "침묵의 친구",
+  "programs": []
+ },
+ {
+  "title_ko": "캐롤",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 258480,
+  "poster": "https://image.tmdb.org/t/p/w185/qJHCj5lZ25uMlKCtaFgZujs8Zg4.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "캐롤",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 필름포럼)"
+  },
   "programs": []
  },
  {

@@ -2,6 +2,13 @@
  "broken_links": [],
  "incomplete_films": [
   {
+   "film": "8월의 크리스마스",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "거짓말 - 4K 무삭제 완전판",
    "missing": [
     "poster"
@@ -284,6 +291,13 @@
    ]
   },
   {
+   "film": "캐롤",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "콜드 워",
    "missing": [
     "release_kr",
@@ -342,9 +356,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-18T00:18:07+00:00",
+ "generated_at": "2026-12-19T00:00:55+00:00",
  "counts": {
-  "films": 331,
+  "films": 343,
   "theaters": 15,
   "programs": 5,
   "curation": 0,
