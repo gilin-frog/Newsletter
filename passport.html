@@ -21,10 +21,13 @@ body { background: var(--white); }
 .badge button { background: var(--white); border: 2px solid var(--black); border-left-width: 0; font: 700 13px var(--sans); padding: 6px 10px; }
 .badge button:first-child { border-left-width: 2px; }
 .badge button.on { background: var(--black); color: var(--yellow); }
-.intro .tabs-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.rec-link { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--black); background: var(--white); color: var(--black); font: 700 13px var(--sans); padding: 6px 10px; text-decoration: none; }
-.rec-link:hover { background: var(--yellow); }
-.rec-link b { font: 700 11px var(--mono); background: var(--black); color: var(--yellow); padding: 1px 5px; }
+.intro .tabs-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; width: 100%; }
+/* 영화 추천: 연도 탭과 구별되는 노란 실행 버튼 (봉투 아이콘 + 화살표), PC에서는 오른쪽 끝 */
+.rec-link { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 2px solid var(--black); background: var(--yellow); color: var(--black); font: 700 14px var(--sans); text-decoration: none; box-shadow: 3px 3px 0 var(--black); }
+.rec-link:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--black); }
+.rec-link svg { flex: none; }
+.rec-link b { font: 700 11px var(--mono); background: var(--black); color: var(--yellow); padding: 2px 6px; }
+@media (max-width: 640px) { .rec-link { margin-left: 0; } }
 .intro h1 { margin-top: 14px; font-size: 48px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
 .intro p { margin-top: 12px; font-size: 16px; color: #3D3D3D; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
@@ -157,7 +160,8 @@ body { background: var(--white); }
         '<div class="intro"><div><div class="tabs-row"><div class="badge">' + years.map(function (y) {
           return '<button type="button" data-year="' + y + '" class="' + (y === year ? "on" : "") + '">' + y + " 여행기록</button>";
         }).join("") + "</div>" +
-        '<a class="rec-link" href="recs.html">영화 추천' + (unreadRecs ? " <b>" + unreadRecs + "</b>" : "") + "</a></div>" +
+        '<a class="rec-link" href="recs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"></rect><path d="M3 6l9 7 9-7"></path></svg>' +
+        '영화 추천' + (unreadRecs ? ' <b title="새 추천">' + unreadRecs + "</b>" : "") + ' <span aria-hidden="true">→</span></a></div>' +
         "<h1>" + (year === now.date.slice(0, 4) ? "올해" : year + "년") + " 극장에서 보낸 시간</h1>" +
         "</div>" +
         '<div class="stats"><div><div class="l">관람 편수</div><div class="v">' + vs.length + '</div></div>' +
