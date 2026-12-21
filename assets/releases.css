@@ -145,3 +145,6 @@ tr.frow select { border: 1px solid #111; }
 
 /* "Showing December 2026" 표시 숨김 */
 .container .scope-lbl { display: none !important; }
+
+/* 엑셀 다운로드 버튼 숨김 (이번 주 개봉, 내 picks) */
+.container button[onclick^="exportXL"], .container button[onclick^="exportMyXL"] { display: none !important; }
