@@ -142,3 +142,6 @@ tr.frow select { border: 1px solid #111; }
 #archMoreSlot { background: #FFFFFF; border-left: 1px solid #111; flex: none; }
 .ts { font-family: var(--sans-k) !important; color: var(--text2); }
 .den { font-weight: 500; }
+
+/* "Showing December 2026" 표시 숨김 */
+.container .scope-lbl { display: none !important; }
