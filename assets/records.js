@@ -140,6 +140,66 @@ var Records = (function () {
   var GATE = '<div class="gate"><strong>로그인이 필요해요</strong><p>관람 기록은 내 Google 계정에만 저장됩니다. 개봉 일정의 찜 목록과 같은 계정이에요.</p>' +
     '<button type="button" class="btn dark" data-signin>Google로 로그인</button></div>';
 
+  // ---- 익명 추천 (테스트 1단계: 서버 기능 없이) ----
+  // recs_pool/{uid}          = { on }       받기를 켠 사람 목록 (uid만, 이름 없음)
+  // users/{받는 uid}/inbox/{id} = { film, phrase, note, sentAt, read }  보낸 사람 정보는 저장하지 않음
+  // users/{내 uid}/sent/{id}    = { film, phrase, note, sentAt }        하루 3번 제한 확인용
+  var PHRASES = ["극장에서 꼭 보세요", "혼자 보기 좋아요", "마지막 장면이 오래 남아요", "필름 상영이면 더 좋아요"];
+  var SEND_PER_DAY = 3;
+  function ts(t) { return t ? (t.toMillis ? t.toMillis() : (t.seconds || 0) * 1000) : 0; }
+  function recvOn() {
+    return db.collection("recs_pool").doc(user.uid).get().then(function (d) { return d.exists && !!d.data().on; });
+  }
+  function setRecv(on) {
+    var ref = db.collection("recs_pool").doc(user.uid);
+    return on ? ref.set({ on: true }) : ref.delete();
+  }
+  function inbox() {
+    return db.collection("users").doc(user.uid).collection("inbox").get().then(function (snap) {
+      var rows = [];
+      snap.forEach(function (d) { var v = d.data(); v.id = d.id; rows.push(v); });
+      return rows.sort(function (a, b) { return ts(b.sentAt) - ts(a.sentAt); });
+    });
+  }
+  function markRead(id) { return db.collection("users").doc(user.uid).collection("inbox").doc(id).set({ read: true }, { merge: true }); }
+  function dropRec(id) { return db.collection("users").doc(user.uid).collection("inbox").doc(id).delete(); }
+  function sentToday() {
+    var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    return db.collection("users").doc(user.uid).collection("sent").get().then(function (snap) {
+      var n = 0;
+      snap.forEach(function (d) {
+        var t = ts(d.data().sentAt);
+        if (t && new Date(t + 9 * 3600 * 1000).toISOString().slice(0, 10) === today) n++;
+      });
+      return n;
+    });
+  }
+  // 받기를 켠 사람 중 무작위 한 명(나 제외)에게 보낸다. 아무도 없으면 테스트로 나에게 보낸다.
+  function sendRec(film, phrase, note) {
+    note = String(note || "").trim().slice(0, 40);
+    if (!film) return Promise.reject(new Error("보낼 영화를 골라 주세요."));
+    if (PHRASES.indexOf(phrase) < 0) return Promise.reject(new Error("한마디를 골라 주세요."));
+    var sent = 0;
+    return sentToday().then(function (n) {
+      sent = n;
+      if (n >= SEND_PER_DAY) throw new Error("오늘은 " + SEND_PER_DAY + "번 모두 보냈어요. 내일 다시 보낼 수 있어요.");
+      return db.collection("recs_pool").get();
+    }).then(function (snap) {
+      var ids = [];
+      snap.forEach(function (d) { if (d.data().on && d.id !== user.uid) ids.push(d.id); });
+      var to = ids.length ? ids[Math.floor(Math.random() * ids.length)] : user.uid;
+      var now = firebase.firestore.FieldValue.serverTimestamp();
+      var b = db.batch();
+      b.set(db.collection("users").doc(to).collection("inbox").doc(), { film: film, phrase: phrase, note: note, sentAt: now, read: false });
+      b.set(db.collection("users").doc(user.uid).collection("sent").doc(), { film: film, phrase: phrase, note: note, sentAt: now });
+      return b.commit().then(function () { return { toSelf: to === user.uid, left: SEND_PER_DAY - sent - 1 }; });
+    }).catch(function (e) {
+      if (e && e.code === "permission-denied") throw new Error("추천 보내기 권한이 없습니다. Firestore 규칙에 익명 추천 부분을 추가해야 합니다.");
+      throw e;
+    });
+  }
+
   return { onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
+    PHRASES: PHRASES, SEND_PER_DAY: SEND_PER_DAY, recvOn: recvOn, setRecv: setRecv, inbox: inbox, markRead: markRead, dropRec: dropRec, sentToday: sentToday, sendRec: sendRec,
     getProfile: getProfile, setHandle: setHandle, checkHandle: checkHandle, normHandle: normHandle, nextChange: nextChange };
 })();

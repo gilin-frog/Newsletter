@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>익명 추천 · 이번 주에 뭐볼까...</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.page { max-width: 560px; padding-top: 24px; padding-bottom: 56px; }
+.page h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.lead { font-size: 14px; color: #3D3D3D; margin: 6px 0 18px; line-height: 1.5; }
+.tabs { display: flex; border: 2px solid var(--black); margin-bottom: 20px; }
+.tabs button { flex: 1; min-height: 44px; border: 0; background: var(--white); font: 700 14px var(--sans); color: var(--black); cursor: pointer; }
+.tabs button + button { border-left: 2px solid var(--black); }
+.tabs button.on { background: var(--black); color: var(--yellow); }
+.tabs .cnt { font-family: var(--mono); margin-left: 4px; }
+.sec { display: grid; gap: 18px; }
+.lab { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.lab span { font-weight: 400; color: var(--gray); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 12px; border: 2px solid var(--black); background: var(--white); text-align: left; font: 400 14px var(--sans); color: var(--black); cursor: pointer; margin-bottom: 6px; }
+.opt.on { background: var(--yellow); }
+.opt b { font-size: 15px; }
+.opt .mono { font: 500 12px var(--mono); color: #3D3D3D; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 40px; padding: 0 12px; border: 2px solid var(--black); background: var(--white); font: 400 13px var(--sans); color: var(--black); cursor: pointer; }
+.chip.on { background: var(--black); color: var(--yellow); font-weight: 700; }
+.inp { width: 100%; min-height: 48px; border: 2px solid var(--black); padding: 0 12px; font: 400 15px var(--sans); box-sizing: border-box; }
+.big { width: 100%; min-height: 52px; border: 2px solid var(--black); background: var(--black); color: var(--yellow); font: 700 16px var(--sans); cursor: pointer; }
+.big:disabled { opacity: .5; }
+.foot2 { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray); margin-top: 8px; }
+.foot2 .mono { font-family: var(--mono); color: var(--black); }
+.empty { border: 2px dashed #B5B5B5; padding: 18px; font-size: 14px; color: var(--gray); line-height: 1.6; }
+.rec { border: 2px solid var(--black); background: var(--white); padding: 14px; display: grid; gap: 10px; margin-bottom: 12px; }
+.rec.new { background: var(--yellow); }
+.rec .top { display: flex; justify-content: space-between; align-items: center; }
+.rec .tag { font: 700 11px var(--mono); letter-spacing: .1em; background: var(--black); color: var(--yellow); padding: 2px 6px; }
+.rec .tag.old { background: transparent; color: var(--gray); padding: 0; }
+.rec .when { font: 500 12px var(--mono); }
+.rec .film { font-size: 20px; font-weight: 700; }
+.rec .phrase { font-size: 15px; font-weight: 700; }
+.rec .note { font-size: 13px; color: #3D3D3D; }
+.rec .acts { display: flex; gap: 6px; }
+.rec .acts a, .rec .acts button { flex: 1; min-height: 44px; border: 2px solid var(--black); background: var(--white); color: var(--black); font: 700 14px var(--sans); display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.rec .acts .dark { background: var(--black); color: var(--yellow); }
+.switch { display: flex; align-items: center; gap: 12px; border: 2px solid var(--black); background: var(--white); padding: 12px 14px; }
+.switch .t { flex: 1; }
+.switch .t b { display: block; font-size: 15px; }
+.switch .t span { font-size: 12px; color: var(--gray); }
+.tg { flex: 0 0 56px; height: 32px; border: 2px solid var(--black); background: var(--white); padding: 0; display: flex; align-items: center; cursor: pointer; }
+.tg i { width: 24px; height: 24px; margin: 2px; background: #B5B5B5; }
+.tg[aria-checked="true"] { background: var(--black); justify-content: flex-end; }
+.tg[aria-checked="true"] i { background: var(--yellow); }
+.rules { background: #EFEDE6; padding: 14px 16px; font-size: 13px; line-height: 1.7; color: #3D3D3D; }
+.rules b { display: block; color: var(--black); margin-bottom: 4px; }
+.rules ul { margin: 0; padding-left: 18px; }
+.err { border: 2px solid #B42318; color: #B42318; padding: 10px 12px; font-size: 13px; }
+.okbox { border: 2px solid var(--black); background: var(--yellow); padding: 10px 12px; font-size: 14px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap page">
+  <div class="label">Anonymous Picks</div>
+  <h1>익명 추천</h1>
+  <p class="lead">내가 좋았던 영화를 모르는 관객 한 명에게 보내요. 누가 보냈는지는 서로 알 수 없어요.</p>
+  <div id="app"></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/records.js"></script>
+<script>
+(function () {
+  Site.header("recs.html");
+  var app = document.getElementById("app");
+  var st = { tab: "inbox", inbox: [], films: [], on: false, sent: 0, film: "", phrase: "", note: "", msg: "" };
+  var q = new URLSearchParams(location.search);
+  if (q.get("tab")) st.tab = q.get("tab");
+
+  Records.onUser(function (u) {
+    if (!u) { app.innerHTML = Records.GATE; return; }
+    Promise.all([Records.inbox(), Records.list(), Records.recvOn(), Records.sentToday()]).then(function (r) {
+      st.inbox = r[0]; st.on = r[2]; st.sent = r[3];
+      // 보낼 수 있는 영화: 내 관람 기록 중 별점 4점 이상 (같은 영화는 한 번, 별점 높은 순)
+      var best = {};
+      r[1].forEach(function (v) {
+        if ((v.rating || 0) >= 4 && (!best[v.film] || v.rating > best[v.film].rating)) best[v.film] = v;
+      });
+      st.films = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.rating - a.rating; });
+      render();
+    }).catch(function (e) { app.innerHTML = '<p class="err">' + Site.esc((e && e.message) || Records.explain(e)) + "</p>"; });
+  });
+
+  function unread() { return st.inbox.filter(function (x) { return !x.read; }).length; }
+  function day(t) {
+    var ms = t ? (t.toMillis ? t.toMillis() : (t.seconds || 0) * 1000) : 0;
+    return ms ? new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, ".") : "";
+  }
+
+  function render() {
+    var n = unread();
+    var html = '<div class="tabs" role="tablist">' +
+      tabBtn("inbox", "받은 추천" + (n ? '<span class="cnt">' + n + "</span>" : "")) +
+      tabBtn("send", "보내기") + tabBtn("set", "설정") + "</div>";
+    if (st.tab === "send") html += sendView();
+    else if (st.tab === "set") html += setView();
+    else html += inboxView();
+    app.innerHTML = html;
+  }
+  function tabBtn(id, label) {
+    return '<button type="button" role="tab" aria-selected="' + (st.tab === id) + '" class="' + (st.tab === id ? "on" : "") + '" data-tab="' + id + '">' + label + "</button>";
+  }
+
+  function inboxView() {
+    var h = '<div class="sec"><div>';
+    if (!st.inbox.length) {
+      h += '<div class="empty">아직 받은 추천이 없어요.<br>' +
+        (st.on ? "추천 받기가 켜져 있으니, 누군가 보내면 여기에 도착해요." : '<b>설정</b> 탭에서 "추천 받기"를 켜야 추천이 도착해요.') + "</div>";
+    }
+    st.inbox.forEach(function (x) {
+      h += '<article class="rec' + (x.read ? "" : " new") + '">' +
+        '<div class="top"><span class="tag' + (x.read ? " old" : "") + '">' + (x.read ? "READ" : "NEW") + '</span><span class="when">' + day(x.sentAt) + "</span></div>" +
+        '<div style="font-size:13px">누군가 이 영화를 보냈어요</div>' +
+        '<div class="film">' + Site.esc(x.film) + "</div>" +
+        '<div class="phrase">“' + Site.esc(x.phrase) + "”</div>" +
+        (x.note ? '<div class="note">' + Site.esc(x.note) + "</div>" : "") +
+        '<div class="acts">' +
+          '<a class="dark" href="index.html">상영 일정 보기</a>' +
+          (x.read ? "" : '<button type="button" data-read="' + x.id + '">확인했어요</button>') +
+          '<button type="button" data-drop="' + x.id + '" aria-label="지우기" style="flex:0 0 72px">지우기</button>' +
+        "</div></article>";
+    });
+    return h + "</div></div>";
+  }
+
+  function sendView() {
+    var left = Math.max(0, Records.SEND_PER_DAY - st.sent);
+    var h = '<form class="sec" id="sendForm" novalidate>';
+    h += '<div><div class="lab">1. 영화 고르기 <span>내 관람 기록 중 별점 4점 이상</span></div>';
+    if (!st.films.length) {
+      h += '<div class="empty">아직 별점 4점 이상으로 기록한 영화가 없어요. <a href="checkin.html">관람 체크</a>에서 기록하면 여기에 나와요.</div>';
+    }
+    st.films.forEach(function (v) {
+      h += '<button type="button" class="opt' + (st.film === v.film ? " on" : "") + '" data-film="' + Site.esc(v.film) + '">' +
+        '<span style="display:flex;flex-direction:column;gap:2px"><b>' + Site.esc(v.film) + '</b><span class="mono">' + Site.esc(v.theater) + " · " + (+v.rating).toFixed(1) + "</span></span></button>";
+    });
+    h += '</div><div><div class="lab">2. 한마디 고르기</div><div class="chips">' +
+      Records.PHRASES.map(function (p) {
+        return '<button type="button" class="chip' + (st.phrase === p ? " on" : "") + '" data-phrase="' + Site.esc(p) + '">' + Site.esc(p) + "</button>";
+      }).join("") + "</div></div>";
+    h += '<div><label class="lab" for="note">3. 덧붙이는 말 <span>(선택, 40자)</span></label><input id="note" class="inp" maxlength="40" value="' + Site.esc(st.note) + '"></div>';
+    h += st.msg;
+    h += '<div><button type="submit" class="big"' + (left ? "" : " disabled") + '>무작위 관객에게 보내기</button>' +
+      '<div class="foot2"><span>오늘 남은 횟수 <span class="mono">' + left + "/" + Records.SEND_PER_DAY + "</span></span><span>연락처는 적지 말아 주세요</span></div></div></form>";
+    return h;
+  }
+
+  function setView() {
+    return '<div class="sec">' +
+      '<div class="switch"><div class="t"><b>모르는 관객의 추천 받기</b><span>켠 사람에게만 추천이 도착해요</span></div>' +
+      '<button type="button" class="tg" role="switch" aria-checked="' + st.on + '" aria-label="추천 받기" data-toggle><i></i></button></div>' +
+      st.msg +
+      '<div class="rules"><b>이렇게 지켜요</b><ul>' +
+        "<li>보낸 사람 정보는 저장하지 않아서, 서로 누구인지 알 수 없어요.</li>" +
+        "<li>정해진 한마디와 40자 덧붙임만 보낼 수 있어요.</li>" +
+        "<li>하루에 " + Records.SEND_PER_DAY + "번까지 보낼 수 있어요.</li>" +
+        "<li>지금은 테스트 단계예요. 받기를 켠 사람이 아직 없으면 내가 보낸 추천이 나에게 도착해요.</li>" +
+      "</ul></div></div>";
+  }
+
+  document.addEventListener("click", function (e) {
+    var t;
+    if ((t = e.target.closest("[data-tab]"))) { st.tab = t.dataset.tab; st.msg = ""; render(); return; }
+    if ((t = e.target.closest("[data-film]"))) { keepNote(); st.film = t.dataset.film; render(); return; }
+    if ((t = e.target.closest("[data-phrase]"))) { keepNote(); st.phrase = t.dataset.phrase; render(); return; }
+    if ((t = e.target.closest("[data-toggle]"))) {
+      var next = !st.on; t.disabled = true;
+      Records.setRecv(next).then(function () {
+        st.on = next;
+        st.msg = '<p class="okbox">' + (next ? "추천 받기를 켰어요." : "추천 받기를 껐어요.") + "</p>";
+        render();
+      }).catch(function (err) { st.msg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render(); });
+      return;
+    }
+    if ((t = e.target.closest("[data-read]"))) {
+      var id = t.dataset.read;
+      Records.markRead(id).then(function () { st.inbox.forEach(function (x) { if (x.id === id) x.read = true; }); render(); });
+      return;
+    }
+    if ((t = e.target.closest("[data-drop]"))) {
+      var did = t.dataset.drop;
+      if (!confirm("이 추천을 지울까요?")) return;
+      Records.dropRec(did).then(function () { st.inbox = st.inbox.filter(function (x) { return x.id !== did; }); render(); });
+    }
+  });
+  function keepNote() { var n = document.getElementById("note"); if (n) st.note = n.value; }
+  function permMsg(err) {
+    if (err && err.code === "permission-denied") return "권한이 없습니다. Firestore 규칙에 익명 추천 부분을 추가해야 합니다.";
+    return (err && err.message) || String(err);
+  }
+
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "sendForm") return;
+    e.preventDefault(); keepNote();
+    var btn = e.target.querySelector(".big"); btn.disabled = true;
+    Records.sendRec(st.film, st.phrase, st.note).then(function (r) {
+      st.sent += 1;
+      st.msg = '<p class="okbox">' + (r.toSelf
+        ? "받기를 켠 사람이 아직 없어서, 테스트로 나에게 보냈어요. 받은 추천 탭에서 확인해 보세요."
+        : "모르는 관객 한 명에게 보냈어요.") + "</p>";
+      st.film = ""; st.phrase = ""; st.note = "";
+      return Records.inbox().then(function (list) { st.inbox = list; render(); });
+    }).catch(function (err) {
+      st.msg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render();
+    });
+  });
+})();
+</script>
+</body>
+</html>

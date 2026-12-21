@@ -34,7 +34,8 @@ var Site = (function () {
     ["index.html", "오늘 극장에서"],
     ["releases.html", "개봉 일정"],
     ["cards.html", "카드 보관함"],
-    ["passport.html", "내 Passport"]
+    ["passport.html", "내 Passport"],
+    ["recs.html", "익명 추천"]
   ];
   function header(current) {
     var el = document.getElementById("top");
@@ -45,6 +46,9 @@ var Site = (function () {
         return '<a href="' + m[0] + '"' + (m[0] === current ? ' class="on" aria-current="page"' : "") + ">" + m[1] + "</a>";
       }).join("") + "</nav>" +
       '<a class="checkbtn' + (current === "checkin.html" ? " on" : "") + '" href="checkin.html">관람 체크</a></div>';
+    // 휴대폰에서 메뉴가 옆으로 넘칠 때, 지금 페이지 메뉴가 보이도록 옆으로 밀어 둔다
+    var nav = el.querySelector(".nav"), on = el.querySelector(".nav a.on");
+    if (nav && on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - 16);
   }
 
   // 모든 페이지 맨 아래 데이터 출처 (TMDB 약관상 출처 문구 필수)
