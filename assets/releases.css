@@ -154,3 +154,29 @@ tr.frow select { border: 1px solid #111; }
 
 /* 월 탭: 한글 표기("2027년 2월")에 맞춰 Spoqa로 */
 .container .atab, .container .arch-more-btn, .container .arch-dd-item, .container .week-src, .container .week-src-card { font-family: var(--sans-k) !important; letter-spacing: 0 !important; }
+
+/* ---- 리뷰 링크 ---- */
+.container .rv-btn { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; min-height: 28px; padding: 0 9px; border: 2px solid #111 !important; background: #fff; font-family: var(--sans-k) !important; font-size: 12px; font-weight: 700; color: #111; cursor: pointer; }
+.container .rv-btn[aria-expanded="true"] { background: #FFD60A; }
+.container .rv-btn .rv-n { font-family: var(--mono-k) !important; }
+.container tr.rv-row td { padding: 0 !important; background: #F5F4EF; border-top: 2px solid #111; border-bottom: 2px solid #111; }
+.container .rv-panel { padding: 14px 16px 16px; }
+.container .rv-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; font-size: 14px; }
+.container .rv-head span { font-size: 12px; color: #5C5C5C; }
+.container .rv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.container .rv-card { display: flex; flex-direction: column; gap: 10px; min-height: 120px; padding: 14px; border: 2px solid #111; background: #fff; color: #111; text-decoration: none; }
+.container .rv-card:hover { background: #FFD60A; }
+.container .rv-site { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono-k) !important; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.container .rv-lang { color: #5C5C5C; }
+.container .rv-title { font-size: 15px; font-weight: 700; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.container .rv-go { margin-top: auto; font-size: 13px; }
+.container .rv-m { margin-top: 12px; border-top: 2px solid #111; padding-top: 8px; }
+.container .rv-m summary { display: flex; align-items: baseline; gap: 6px; min-height: 32px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+.container .rv-m summary::-webkit-details-marker { display: none; }
+.container .rv-m .rv-n { font-family: var(--mono-k) !important; }
+.container .rv-m .rv-note { margin-left: auto; font-size: 11px; font-weight: 400; color: #5C5C5C; }
+.container .rv-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 0; border-top: 1px solid #D8D6CE; color: #111; text-decoration: none; }
+.container .rv-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.container .rv-item .rv-site { font-size: 10px; color: #3D3D3D; display: block; }
+.container .rv-item .rv-title { font-size: 14px; }
+.container .rv-arrow { font-size: 16px; }

@@ -680,8 +680,25 @@ function titleHtml(m){
   return inner;
 }
 
+// ---- 리뷰 링크 (vault의 reviews 칸) ----
+function escH(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function rvCard(r){
+  return '<a class="rv-card" href="'+escH(r.url)+'" target="_blank" rel="noopener">'
+    +'<span class="rv-site"><span>'+escH(r.site)+'</span><span class="rv-lang">'+escH(r.lang)+'</span></span>'
+    +'<span class="rv-title">'+escH(r.title||r.site)+'</span><span class="rv-go">글 읽기 →</span></a>';
+}
+function rvItem(r){
+  return '<a class="rv-item" href="'+escH(r.url)+'" target="_blank" rel="noopener"><span class="rv-txt">'
+    +'<span class="rv-site">'+escH(r.site)+(r.lang?' · '+escH(r.lang):'')+'</span>'
+    +'<span class="rv-title">'+escH(r.title||r.site)+'</span></span><span class="rv-arrow" aria-hidden="true">→</span></a>';
+}
+function toggleRv(btn){
+  var row=btn.closest('tr').nextElementSibling, open=row.hidden;
+  row.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false');
+  btn.querySelector('.rv-ar').textContent=open?'▴':'▾';
+}
 function filmRow(m,wk,idx,searching){
-  var rk=pickId(m), rt=m.runtime>0?m.runtime:'—', isMy=!!myPicks[rk];
+  var rk=pickId(m), rt=m.runtime>0?m.runtime:'—', isMy=!!myPicks[rk], rv=m.reviews||[];
   var rc=m.pick&&isMy?'bothpick':m.pick?'epick':isMy?'mpick':'';
   var posterUrl = m.poster ? m.poster.replace(/['"[\]]/g,'').trim() : '';
   var poster = posterUrl
@@ -692,7 +709,7 @@ function filmRow(m,wk,idx,searching){
     +'<td class="c-pick">'+(m.pick?'<span class="pbadge" title="추천">💛</span>':'')+'</td>'
     +'<td class="c-mypick"><span class="mypick-btn '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></td>'
     +'<td class="c-rel dtcell">'+m.date+(searching?'<div class="week-src">'+wLabel(wk)+'</div>':'')+'</td>'
-    +'<td class="c-title">'+titleHtml(m)+'</td>'
+    +'<td class="c-title">'+titleHtml(m)+(rv.length?'<button type="button" class="rv-btn" aria-expanded="false" onclick="toggleRv(this)">리뷰 <span class="rv-n">'+rv.length+'</span> <span class="rv-ar">▾</span></button>':'')+'</td>'
     +'<td class="c-cast" style="font-size:13px;color:var(--text2);">'+m.cast+'</td>'
     +'<td class="c-dir"><div class="den">'+(m.dirKo||m.dirEn)+'</div><div class="dko">'+(m.dirKo?m.dirEn:'')+'</div></td>'
     +'<td class="c-rt" style="font-size:13px;color:var(--text2);">'+rt+'</td>'
@@ -700,7 +717,8 @@ function filmRow(m,wk,idx,searching){
     +'<td class="c-type">'+(m.type?'<span class="tpill">'+typeKo(m.type)+'</span>':'')+'</td>'
     +'<td class="c-kw"><div class="kwrap">'+m.keywords.map(function(k){return'<span class="kpill">'+k+'</span>';}).join('')+'</div></td>'
     +'<td class="c-st"><span class="badge '+(m.status==='new'?'bnew':'bre')+'">'+(m.status==='new'?'신작':'재개봉')+'</span></td>'
-    +'</tr>';
+    +'</tr>'
+    +(rv.length?'<tr class="rv-row" hidden><td colspan="12"><div class="rv-panel"><div class="rv-head"><b>리뷰</b><span>누르면 리뷰 사이트로 이동해요</span></div><div class="rv-grid">'+rv.map(rvCard).join('')+'</div></div></td></tr>':'');
 }
 
 function filmCard(m,wk,idx,searching){
@@ -730,6 +748,7 @@ function filmCard(m,wk,idx,searching){
     +'<div class="card-kw">'+m.keywords.map(function(k){return'<span class="kpill">'+k+'</span>';}).join('')+'</div>'
     +'<div class="card-badges"><span class="badge '+(m.status==='new'?'bnew':'bre')+'">'+(m.status==='new'?'신작':'재개봉')+'</span>'
     +(searching?'<span class="week-src-card">'+wLabel(wk)+'</span>':'')+'</div>'
+    +((m.reviews||[]).length?'<details class="rv-m"'+(m.reviews.length<=3?' open':'')+'><summary>리뷰 <span class="rv-n">'+m.reviews.length+'</span><span class="rv-note">외부 사이트로 이동</span></summary>'+m.reviews.map(rvItem).join('')+'</details>':'')
     +'</div>';
 }
 
