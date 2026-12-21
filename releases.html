@@ -858,7 +858,7 @@ function initFirebase(){
         document.getElementById('authBtn').classList.remove('signed-in');
         document.getElementById('authAvatar').style.display='none';
         document.getElementById('authName').textContent='';
-        myPicks={}; savePicksLocal(); updateMyTab(); render();
+        myPicks={}; savePicksLocal(); invalidateCache(); updateMyTab(); render();
       }
     });
   } catch(e){ console.warn('Firebase init failed:', e); myPicks=loadPicksLocal(); }
@@ -870,8 +870,8 @@ function authAction(){
 }
 function loadPicksFromFirebase(uid){
   _db.collection('users').doc(uid).collection('picks').doc('mypicks').get()
-    .then(function(doc){ myPicks=(doc.exists&&doc.data().picks)?doc.data().picks:{}; updateMyTab(); render(); })
-    .catch(function(){ myPicks=loadPicksLocal(); updateMyTab(); render(); });
+    .then(function(doc){ myPicks=(doc.exists&&doc.data().picks)?doc.data().picks:{}; invalidateCache(); updateMyTab(); render(); })
+    .catch(function(){ myPicks=loadPicksLocal(); invalidateCache(); updateMyTab(); render(); });
 }
 function savePicksToFirebase(){
   savePicksLocal();
@@ -883,7 +883,7 @@ function savePicksToFirebase(){
 function savePicksLocal(){ try{ localStorage.setItem('mwb_picks',JSON.stringify(myPicks)); }catch(e){} }
 function loadPicksLocal(){ try{ return JSON.parse(localStorage.getItem('mwb_picks')||'{}'); }catch(e){ return {}; } }
 
-function toggleMy(rk){ myPicks[rk]=!myPicks[rk]; if(!myPicks[rk]) delete myPicks[rk]; updateMyTab(); render(); savePicksToFirebase(); }
+function toggleMy(rk){ myPicks[rk]=!myPicks[rk]; if(!myPicks[rk]) delete myPicks[rk]; invalidateCache(); updateMyTab(); render(); savePicksToFirebase(); }
 function updateMyTab(){ document.getElementById('cnt-m').textContent=Object.keys(myPicks).length; }
 
 function renderMyPicks(){
