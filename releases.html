@@ -344,15 +344,15 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
           <th class="c-poster"></th>
           <th class="c-pick">추천</th>
           <th class="c-mypick">내 Pick</th>
-          <th class="c-rel sortable" onclick="srt('date')">Release <i class="si" id="s-date">↕</i></th>
-          <th class="c-title sortable" onclick="srt('title')">Title <i class="si" id="s-title">↕</i></th>
-          <th class="c-cast">Cast</th>
-          <th class="c-dir sortable" onclick="srt('dirEn')">Director <i class="si" id="s-dirEn">↕</i></th>
+          <th class="c-rel sortable" onclick="srt('date')">개봉일자 <i class="si" id="s-date">↕</i></th>
+          <th class="c-title sortable" onclick="srt('title')">제목 <i class="si" id="s-title">↕</i></th>
+          <th class="c-cast">주연</th>
+          <th class="c-dir sortable" onclick="srt('dirEn')">감독 <i class="si" id="s-dirEn">↕</i></th>
           <th class="c-rt sortable" onclick="srt('runtime')">Min <i class="si" id="s-runtime">↕</i></th>
-          <th class="c-cntry sortable" onclick="srt('country')">Country <i class="si" id="s-country">↕</i></th>
+          <th class="c-cntry sortable" onclick="srt('country')">국가 <i class="si" id="s-country">↕</i></th>
           <th class="c-type">Type</th>
-          <th class="c-kw">Keywords</th>
-          <th class="c-st">Status</th>
+          <th class="c-kw">장르</th>
+          <th class="c-st">구분</th>
         </tr>
         <tr class="frow">
           <td class="c-poster"></td>
@@ -360,7 +360,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
           <td class="c-title"></td><td class="c-cast"></td><td class="c-dir"></td><td class="c-rt"></td>
           <td class="c-cntry"><select id="fCountry" onchange="render()"><option value="">All</option></select></td>
           <td class="c-type"><select id="fType"    onchange="render()"><option value="">All</option></select></td>
-          <td class="c-kw"><select id="fKeyword"  onchange="render()"><option value="">— All keywords —</option></select></td>
+          <td class="c-kw"><select id="fKeyword"  onchange="render()"><option value="">— 전체 장르 —</option></select></td>
           <td class="c-st"><select id="fStatus"   onchange="render()"><option value="">All</option><option value="new">New</option><option value="re">Re-release</option></select></td>
         </tr>
       </thead>
@@ -414,11 +414,11 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
       <thead>
         <tr class="hdr">
           <th class="c-pick">추천</th><th class="c-mypick">내 Pick</th>
-          <th class="c-rel">Release</th><th class="c-title">Title</th>
-          <th class="c-cast">Cast</th><th class="c-dir">Director</th>
-          <th class="c-rt">Min</th><th class="c-cntry">Country</th>
-          <th class="c-type">Type</th><th class="c-kw">Keywords</th>
-          <th class="c-st">Status</th>
+          <th class="c-rel">개봉일자</th><th class="c-title">제목</th>
+          <th class="c-cast">주연</th><th class="c-dir">감독</th>
+          <th class="c-rt">Min</th><th class="c-cntry">국가</th>
+          <th class="c-type">Type</th><th class="c-kw">장르</th>
+          <th class="c-st">구분</th>
         </tr>
       </thead>
       <tbody id="mybody"></tbody>
@@ -648,7 +648,7 @@ function buildFilters(){
   var ks=[...new Set(pool.reduce(function(a,m){return a.concat(m.keywords);},[])) ].sort(function(a,b){return a.localeCompare(b,'ko');});
   document.getElementById('fCountry').innerHTML='<option value="">All</option>'+cs.map(function(c){return'<option value="'+c+'">'+c+'</option>';}).join('');
   document.getElementById('fType').innerHTML='<option value="">All</option>'+ts.map(function(t){return'<option value="'+t+'">'+t+'</option>';}).join('');
-  document.getElementById('fKeyword').innerHTML='<option value="">— All keywords —</option>'+ks.map(function(k){return'<option value="'+k+'">'+k+'</option>';}).join('');
+  document.getElementById('fKeyword').innerHTML='<option value="">— 전체 장르 —</option>'+ks.map(function(k){return'<option value="'+k+'">'+k+'</option>';}).join('');
 }
 
 function getFilt(){
@@ -719,8 +719,8 @@ function filmCard(m,wk,idx,searching){
     +'<span class="card-mypick '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></div></div>'
     +'<div class="card-dir"><span class="den">'+(m.dirKo||m.dirEn)+'</span>'+(m.dirKo&&m.dirEn?' <span class="dko">/ '+m.dirEn+'</span>':'')+'</div>'
     +'<div class="card-meta">'
-    +'<div class="card-meta-item"><span class="card-meta-lbl">Release</span>'+m.date+'</div>'
-    +'<div class="card-meta-item"><span class="card-meta-lbl">Country</span>'+m.country+'</div>'
+    +'<div class="card-meta-item"><span class="card-meta-lbl">개봉일자</span>'+m.date+'</div>'
+    +'<div class="card-meta-item"><span class="card-meta-lbl">국가</span>'+m.country+'</div>'
     +'<div class="card-meta-item"><span class="card-meta-lbl">Runtime</span>'+rt+'</div>'
     +'<div class="card-meta-item"><span class="card-meta-lbl">Type</span>'+m.type+'</div>'
     +'</div>'
