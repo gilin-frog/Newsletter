@@ -146,7 +146,7 @@ body { background: var(--white); }
     visits.forEach(function (v) {
       var c = add({ id: v.no, kind: "관람 기록", title: v.film,
         meta: [v.date.replace(/-/g, "."), v.theater, v.format === "35mm" ? "35mm" : "", v.gv ? "with GV" : ""].filter(Boolean).join(" · "),
-        note: v.note || "", tags: v.rating ? "★ " + v.rating + ".0" : "", visit: v });
+        note: v.note || "", tags: v.rating ? "★ " + (+v.rating).toFixed(1) : "", visit: v });
       link(c, theaterCards[v.theater]);
       link(c, filmCards[Site.norm(v.film)]);
     });

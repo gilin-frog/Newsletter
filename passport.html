@@ -160,7 +160,7 @@ body { background: var(--white); }
           var fmt = (v.format === "35mm" ? '<span class="fmt film">35MM</span>' : '<span class="fmt dg">DIGITAL</span>') + (v.gv ? '<span class="fmt gv">with GV</span>' : "");
           return '<tr data-id="' + v.id + '" title="눌러서 고치기"><td class="mono">' + v.no + '</td><td class="mono">' + dot(v.date) + "</td><td>" + Site.esc(v.theater) +
             "</td><td><strong>" + Site.esc(v.film) + "</strong>" + (sub ? '<div class="hint">' + Site.esc(sub) + "</div>" : "") + "</td><td>" + fmt +
-            '</td><td class="mono">' + (v.rating ? v.rating + ".0" : "-") + '</td><td class="q">' + Site.esc(v.note || "") + "</td></tr>";
+            '</td><td class="mono">' + (v.rating ? (+v.rating).toFixed(1) : "-") + '</td><td class="q">' + Site.esc(v.note || "") + "</td></tr>";
         }).join("") + "</tbody></table></div>";
     }
     html += '</section><p class="who">' + Records.whoHTML(user) + "</p>";

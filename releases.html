@@ -342,7 +342,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
       <thead>
         <tr class="hdr">
           <th class="c-poster"></th>
-          <th class="c-pick">Editor</th>
+          <th class="c-pick">추천</th>
           <th class="c-mypick">Mine</th>
           <th class="c-rel sortable" onclick="srt('date')">Release <i class="si" id="s-date">↕</i></th>
           <th class="c-title sortable" onclick="srt('title')">Title <i class="si" id="s-title">↕</i></th>
@@ -413,7 +413,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
     <table>
       <thead>
         <tr class="hdr">
-          <th class="c-pick">Editor</th><th class="c-mypick">Mine</th>
+          <th class="c-pick">추천</th><th class="c-mypick">Mine</th>
           <th class="c-rel">Release</th><th class="c-title">Title</th>
           <th class="c-cast">Cast</th><th class="c-dir">Director</th>
           <th class="c-rt">Min</th><th class="c-cntry">Country</th>
@@ -686,7 +686,7 @@ function filmRow(m,wk,idx,searching){
     : '<div class="poster-thumb"></div>';
   return '<tr class="'+rc+'">'
     +'<td class="poster-cell">'+poster+'</td>'
-    +'<td class="c-pick">'+(m.pick?'<span class="pbadge">PICK</span>':'')+'</td>'
+    +'<td class="c-pick">'+(m.pick?'<span class="pbadge">추천</span>':'')+'</td>'
     +'<td class="c-mypick"><span class="mypick-btn '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></td>'
     +'<td class="c-rel dtcell">'+m.date+(searching?'<div class="week-src">'+wLabel(wk)+'</div>':'')+'</td>'
     +'<td class="c-title">'+titleHtml(m)+'</td>'
@@ -715,7 +715,7 @@ function filmCard(m,wk,idx,searching){
     +'<div class="card-top" style="align-items:flex-start;">'
     + cardPoster
     +'<div class="card-title-wrap" style="flex:1;min-width:0;">'+tInner+'</div>'
-    +'<div class="card-actions">'+(m.pick?'<span class="pbadge">PICK</span>':'')
+    +'<div class="card-actions">'+(m.pick?'<span class="pbadge">추천</span>':'')
     +'<span class="card-mypick '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></div></div>'
     +'<div class="card-dir"><span class="den">'+(m.dirKo||m.dirEn)+'</span>'+(m.dirKo&&m.dirEn?' <span class="dko">/ '+m.dirEn+'</span>':'')+'</div>'
     +'<div class="card-meta">'
@@ -1024,7 +1024,7 @@ function srt(k){
 }
 function mkXLrow(m,wk,rk){ return [m.pick?'PICK':'',myPicks[rk]?'★':'',m.date,m.title,m.titleKo,m.cast,m.dirEn,m.dirKo,m.runtime||'',m.country,m.type,m.keywords.join(' | '),m.comment||'',m.status==='new'?'New':'Re-release',wLabel(wk),m.link||'']; }
 function exportXL(){
-  var data=getFilt(); var rows=[['Editor','My Pick','Release','Title (EN)','Title (KO)','Cast','Director (EN)','Director (KO)','Min','Country','Type','Keywords','Comment','Status','Month','Link']];
+  var data=getFilt(); var rows=[['추천','My Pick','Release','Title (EN)','Title (KO)','Cast','Director (EN)','Director (KO)','Min','Country','Type','Keywords','Comment','Status','Month','Link']];
   data.forEach(function(m){ var wk=m._week||activeWeek,idx=m._idx!==undefined?m._idx:0; rows.push(mkXLrow(m,wk,wk+'-'+idx)); });
   var ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=[8,6,12,20,18,22,18,16,6,10,12,28,24,10,14,30].map(function(w){return{wch:w};}); var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Films'); XLSX.writeFile(wb,'이번주뭐볼까.xlsx');
 }
