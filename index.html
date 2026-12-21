@@ -321,7 +321,7 @@
 
     var names = uniq(D.shows.map(function (s) { return s.theater; }));
     document.getElementById("foot").innerHTML =
-      "상영 정보 출처: 디트릭스 (" + Site.esc(names.join(", ")) + ")<br>" +
+      "상영 정보 출처: 디트릭스·무비이 (" + Site.esc(names.join(", ")) + ")<br>" +
       "마지막 수집: " + Site.esc((D.fetched || "").replace("T", " ").slice(0, 16)) + " · 회차와 시간은 극장 사정으로 바뀔 수 있으니 예매 전 극장에서 확인하세요.";
   }
 

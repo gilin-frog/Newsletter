@@ -33,3 +33,7 @@
   .topbar .auth-bar { margin: 0 12px 0 10px; }
   .topbar .auth-name { display: none; }
 }
+/* 페이지 맨 아래 데이터 출처 */
+.credits { display: flex; align-items: center; gap: 12px; max-width: 1180px; margin: 40px auto 0; padding: 16px 24px 28px; border-top: 1px solid #D8D6CE; font-family: "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 11px; line-height: 1.6; color: #6B6B6B; box-sizing: border-box; }
+.credits img { height: 14px; width: auto; flex: none; }
+.credits a { color: inherit; }
