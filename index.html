@@ -37,6 +37,8 @@
 .fr .wh { margin: 0; }
 .fr .bk { font-family: var(--sans); font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); padding: 4px 7px; white-space: nowrap; }
 .fr .bk:hover { background: var(--yellow); }
+.bk.ck, .show .bk.ck { background: var(--black); color: var(--yellow); border-color: var(--black); }
+.bk.ck:hover, .show .bk.ck:hover { background: var(--yellow); color: var(--black); }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 13px; }
 .opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .opts input { accent-color: var(--black); width: 15px; height: 15px; }
@@ -130,6 +132,15 @@
   function cleanTitle(t) {
     return String(t || "").replace(/\s*\[[^\]]*\]\s*/g, " ").replace(/\s+/g, " ").trim() || t;
   }
+  // 이미 시작한 회차 → 관람 체크 페이지를 날짜·극장·영화·회차·상영 형태가 채워진 채로 연다
+  function checkUrl(s) {
+    var q = new URLSearchParams({ date: s.date, theater: s.theater, film: s.title || s.name, time: s.start });
+    var all = [s.format, s.info, s.title].concat(s.tags || []).join(" ");
+    if (/35\s*mm/i.test(all)) q.set("format", "35mm");
+    if (/GV/i.test(all)) q.set("gv", "1");
+    return "checkin.html?" + q.toString();
+  }
+
   function showFormat(s) {
     var f = (s.format || "").replace(/#/g, "").trim();
     var label = (String(s.title || "").match(/^\s*\[([^\]]+)\]/) || [])[1];
@@ -210,9 +221,9 @@
           var tags = s.tags.map(function (t) { return '<span class="tag y">' + t + "</span>"; }).join("") +
             showFormat(s).map(function (x) { return '<span class="tag">' + Site.esc(x) + "</span>"; }).join("") +
             (progOf(s) ? '<span class="tag k">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
-          return '<div class="fr' + (past ? " past" : "") + '"><span class="tm">' + Site.esc(s.start) + "</span>" +
+          return '<div class="fr' + (past && !notOver(s) ? " past" : "") + '"><span class="tm">' + Site.esc(s.start) + "</span>" +
             '<span class="wh"><b>' + Site.esc(s.theater) + "</b>" + (s.screen ? " · " + Site.esc(s.screen) : "") + (tags ? " " + tags : "") + "</span>" +
-            (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매 →</a>' : "<span></span>") + "</div>";
+            (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매 →</a>' : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크 →</a>' : "<span></span>") + "</div>";
         }).join("") + "</section>";
     }).join("");
   }
@@ -220,7 +231,9 @@
   function render() {
     var isToday = state.day === now.date;
     var ofDay = D.shows.filter(function (s) { return s.date === state.day; });
-    var upcoming = ofDay.filter(function (s) { return !isToday || s.start >= now.time; });
+    // 아직 시작 전이거나 지금 상영 중인 회차 (상영 중인 회차에는 관람 체크 버튼이 붙는다)
+    function notOver(s) { return s.start >= now.time || (s.end && (s.end > now.time || s.end < s.start)); }
+    var upcoming = ofDay.filter(function (s) { return !isToday || notOver(s); });
 
     // 머리글
     var lab = Site.dayLabel(state.day, now.date);
@@ -244,7 +257,7 @@
     document.getElementById("past-wrap").style.visibility = isToday ? "visible" : "hidden";
 
     var list = ofDay.filter(function (s) { return pass(s); });
-    if (isToday && !state.past) list = list.filter(function (s) { return s.start >= now.time; });
+    if (isToday && !state.past) list = list.filter(notOver);
 
     // 진행 중인 특별전 (선택한 날에 열리고, 상영 목록에 있는 극장이거나 극장 필터와 맞는 것)
     var shownTheaters = uniq(list.map(function (s) { return s.theater; }));
@@ -294,13 +307,13 @@
         var tags = s.tags.map(function (t) { return '<span class="tag y">' + t + "</span>"; }).join("") +
           fmt.map(function (x) { return '<span class="tag">' + Site.esc(x) + "</span>"; }).join("") +
           (progOf(s) ? '<span class="tag k">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
-        html += '<article class="show' + (past ? " past" : "") + '">' +
+        html += '<article class="show' + (past && !notOver(s) ? " past" : "") + '">' +
           '<div class="tm">' + Site.esc(s.start) + "<small>~" + Site.esc(s.end) + "</small></div>" +
           '<div class="ps"' + (poster ? ' style="background-image:url(\'' + Site.esc(poster) + '\')"' : "") + "></div>" +
           "<div><div class=\"ti\">" + Site.esc(s.name) + "</div>" +
           '<div class="wh"><b>' + Site.esc(s.theater) + "</b>" + (s.screen ? " · " + Site.esc(s.screen) : "") + "</div>" +
           (tags ? '<div class="tg">' + tags + "</div>" : "") + "</div>" +
-          (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매 →</a>' : "<span></span>") +
+          (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매 →</a>' : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크 →</a>' : "<span></span>") +
           "</article>";
       });
       document.getElementById("list").innerHTML = html;

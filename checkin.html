@@ -60,7 +60,8 @@ form { display: grid; gap: 18px; }
   var now = Site.nowKST();
   var NEW = "__new__";
   var data = { theaters: [], shows: [], films: [], visits: [] };
-  var f = { date: q.get("date") || now.date, theater: q.get("theater") || "", film: q.get("film") || "", format: "디지털", gv: false, rating: 0, note: "" };
+  var f = { date: q.get("date") || now.date, theater: q.get("theater") || "", film: q.get("film") || "", time: q.get("time") || "",
+            format: q.get("format") === "35mm" ? "35mm" : "디지털", gv: q.get("gv") === "1", rating: 0, note: "" };
 
   var pub = Promise.all([
     Site.load("theaters").catch(function () { return []; }),
@@ -109,7 +110,7 @@ form { display: grid; gap: 18px; }
         '<span class="hint">목록에 없으면 \'새 극장 추가\'로 직접 입력하세요</span></div>' +
       '<div class="field"><label for="film">영화</label>' +
         (shows.length ? '<div class="picks">' + shows.map(function (s) {
-          return '<button type="button" class="pick' + (s.title === f.film ? " on" : "") + '" data-film="' + Site.esc(s.title) + '"><b>' + Site.esc(s.start) + "</b>" + Site.esc(s.title) + "</button>";
+          return '<button type="button" class="pick' + (s.title === f.film && (!f.time || s.start === f.time) ? " on" : "") + '" data-film="' + Site.esc(s.title) + '" data-time="' + Site.esc(s.start) + '"><b>' + Site.esc(s.start) + "</b>" + Site.esc(s.title) + "</button>";
         }).join("") + "</div>" : "") +
         '<input class="input" id="film" list="filmlist" placeholder="영화 제목" value="' + Site.esc(f.film) + '">' +
         '<datalist id="filmlist">' + titles.map(function (t) { return '<option value="' + Site.esc(t) + '">'; }).join("") + "</datalist>" +
@@ -132,7 +133,9 @@ form { display: grid; gap: 18px; }
   function sync() {
     var g = function (id) { var el = document.getElementById(id); return el ? el.value : ""; };
     f.date = g("date") || f.date;
-    f.film = g("film").trim();
+    var film = g("film").trim();
+    if (film !== f.film) f.time = "";  // 영화를 직접 바꾸면 회차 선택은 풀린다
+    f.film = film;
     f.note = g("note").trim();
   }
 
@@ -145,7 +148,7 @@ form { display: grid; gap: 18px; }
     if (!b) return;
     var nt = document.getElementById("newTheater"); var keepNew = nt ? nt.value : "";
     sync();
-    if (b.dataset.film) f.film = b.dataset.film;
+    if (b.dataset.film) { f.film = b.dataset.film; f.time = b.dataset.time || ""; }
     if (b.dataset.format) f.format = b.dataset.format;
     if (b.hasAttribute("data-gv")) f.gv = !f.gv;
     if (b.dataset.rate) { var n = +b.dataset.rate; if (n === 5) f.rating = f.rating === 5 ? 4.5 : f.rating === 4.5 ? 0 : 5;  // 마지막 칸: 5점 → 4.5 → 지움
@@ -179,7 +182,7 @@ form { display: grid; gap: 18px; }
         (firstHere ? "새 도장을 받았어요" : Site.esc(theater) + " " + visitsHere + "번째 방문") + '</div><div class="m">' +
         theaterCount + "번째 극장 · " + (before.length + 1) + '번째 관람</div><div class="m"><a href="passport.html">Passport 보기 →</a></div></div></div>';
       data.visits = before.concat([Object.assign({ id: "new" }, rec)]);
-      f = { date: f.date, theater: theater, film: "", format: "디지털", gv: false, rating: 0, note: "" };
+      f = { date: f.date, theater: theater, film: "", time: "", format: "디지털", gv: false, rating: 0, note: "" };
       render();
       window.scrollTo(0, 0);
     }).catch(function (err) { msg.innerHTML = '<p class="err">' + Site.esc(Records.explain(err)) + "</p>"; });
