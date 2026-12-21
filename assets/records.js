@@ -19,6 +19,7 @@ var Records = (function () {
     db = firebase.firestore();
     auth.onAuthStateChanged(function (u) {
       user = u;
+      topAuth(u);
       listeners.forEach(function (fn) { fn(u); });
     });
   }
@@ -60,10 +61,20 @@ var Records = (function () {
   }
   function remove(id) { return col().doc(id).delete(); }
 
-  // 로그인 상태 줄: "Jin · 로그아웃"
-  function whoHTML(u) {
-    return u ? Site.esc(u.displayName || u.email) + ' · <button type="button" data-signout>로그아웃</button>' : "";
+  // 상단 메뉴의 관람 체크 오른쪽에 로그인/로그아웃 표시 (모양은 topbar.css의 .auth-bar)
+  function topAuth(u) {
+    var w = document.querySelector("#top .wrap");
+    if (!w) return;
+    var el = w.querySelector(".auth-bar");
+    if (!el) { el = document.createElement("div"); el.className = "auth-bar"; w.appendChild(el); }
+    el.innerHTML = u
+      ? (u.photoURL ? '<img class="auth-avatar" src="' + Site.esc(u.photoURL) + '" alt="">' : "") +
+        '<span class="auth-name">' + Site.esc(u.displayName || u.email) + "</span>" +
+        '<button type="button" class="auth-btn signed-in" data-signout>로그아웃</button>'
+      : '<button type="button" class="auth-btn" data-signin>로그인</button>';
   }
+  // 예전에 페이지 안에 보이던 로그인 상태 줄. 이제 상단 메뉴에 있으므로 비워 둔다.
+  function whoHTML(u) { return ""; }
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-signin]")) signIn().catch(function (err) { alert(explain(err)); });
     if (e.target.closest("[data-signout]")) signOut();
