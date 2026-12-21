@@ -314,7 +314,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
       <div class="auth-bar">
         <img class="auth-avatar" id="authAvatar" src="" alt="" style="display:none;">
         <span class="auth-name" id="authName"></span>
-        <button class="auth-btn" id="authBtn" onclick="authAction()">Sign in with Google</button>
+        <button class="auth-btn" id="authBtn" onclick="authAction()">로그인</button>
       </div>
     </div>
   </div>
@@ -847,14 +847,14 @@ function initFirebase(){
     _auth.onAuthStateChanged(function(user){
       currentUser=user;
       if(user){
-        document.getElementById('authBtn').textContent='Sign out';
+        document.getElementById('authBtn').textContent='로그아웃';
         document.getElementById('authBtn').classList.add('signed-in');
         var av=document.getElementById('authAvatar');
         if(user.photoURL){ av.src=user.photoURL; av.style.display='block'; }
         document.getElementById('authName').textContent=user.displayName||user.email;
         loadPicksFromFirebase(user.uid);
       } else {
-        document.getElementById('authBtn').textContent='Sign in with Google';
+        document.getElementById('authBtn').textContent='로그인';
         document.getElementById('authBtn').classList.remove('signed-in');
         document.getElementById('authAvatar').style.display='none';
         document.getElementById('authName').textContent='';
@@ -1058,6 +1058,10 @@ window.addEventListener('resize', function(){ render(); });
   initFirebase();
 </script>
 <script src="assets/site.js"></script>
-<script>Site.header("releases.html");</script>
+<script>
+Site.header("releases.html");
+// 로그인 영역을 상단 메뉴의 관람 체크 오른쪽으로 옮긴다
+(function(){ var ab=document.querySelector('.auth-bar'), w=document.querySelector('#top .wrap'); if(ab&&w) w.appendChild(ab); })();
+</script>
 </body>
 </html>

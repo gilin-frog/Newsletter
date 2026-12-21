@@ -21,3 +21,15 @@
   .nav a { padding: 10px 10px; font-size: 13px; }
 }
 
+/* 로그인 영역 (개봉 일정 페이지에서 관람 체크 오른쪽에 붙음) */
+.topbar .auth-bar { display: flex; align-items: center; gap: 8px; flex: none; margin: 0 0 0 12px; }
+.topbar .auth-avatar { width: 24px; height: 24px; border-radius: 0; border: 1px solid var(--white); }
+.topbar .auth-name { font-size: 12px; color: #BDBBB3; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar .auth-btn { font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--white); background: transparent; border: 0; border-radius: 0; padding: 7px 2px; cursor: pointer; white-space: nowrap; }
+.topbar .auth-btn:hover, .topbar .auth-btn.signed-in:hover { background: transparent; color: var(--yellow); }
+.topbar .auth-btn.signed-in { color: #BDBBB3; border: 0; }
+@media (max-width: 640px) {
+  .topbar .checkbtn { margin-right: 0; }
+  .topbar .auth-bar { margin: 0 12px 0 10px; }
+  .topbar .auth-name { display: none; }
+}
