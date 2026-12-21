@@ -11,7 +11,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Documentary",
   "release_status": null,
   "release_kr": "2025-10-29",
   "release_month": null,
@@ -85,7 +85,7 @@
   "country": [
    "이탈리아"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2025-07-23",
   "release_month": null,
@@ -117,7 +117,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -253,7 +253,7 @@
   "country": [
    "독일"
   ],
-  "film_type": null,
+  "film_type": "Documentary",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -292,7 +292,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": "신작",
   "release_kr": "2026-12-30",
   "release_month": null,
@@ -462,7 +462,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Documentary",
   "release_status": null,
   "release_kr": "2026-12-02",
   "release_month": null,
@@ -741,7 +741,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-05-06",
   "editor_pick": false,
@@ -766,7 +766,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": "신작",
   "release_kr": "2026-12-30",
   "release_month": null,
@@ -803,7 +803,7 @@
   "country": [
    "미국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2019-01-09",
   "release_month": null,
@@ -1257,7 +1257,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-04-15",
   "editor_pick": false,
@@ -1289,7 +1289,7 @@
   "country": [
    "프랑스"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-12-09",
   "release_month": null,
@@ -1866,7 +1866,7 @@
    "네덜란드",
    "프랑스"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2015-10-29",
   "release_month": null,
@@ -1906,7 +1906,7 @@
   "country": [
    "영국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2024-12-25",
   "release_month": null,
@@ -2041,7 +2041,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "1996-05-15",
   "release_month": null,
@@ -2287,7 +2287,7 @@
   "country": [
    "일본"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2021-12-23",
   "release_month": null,
@@ -2524,7 +2524,7 @@
   "country": [
    "미국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2016-12-07",
   "release_month": null,
@@ -2555,7 +2555,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -2617,7 +2617,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -2648,7 +2648,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -2795,7 +2795,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-11-25",
   "release_month": null,
@@ -2999,7 +2999,7 @@
   "country": [
    "프랑스"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2019-08-22",
   "release_month": null,
@@ -3136,7 +3136,7 @@
   "country": [
    "일본"
   ],
-  "film_type": null,
+  "film_type": "Documentary",
   "release_status": null,
   "release_kr": "2023-12-27",
   "release_month": null,
@@ -3179,7 +3179,7 @@
    "일본",
    "프랑스"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-04-22",
   "editor_pick": false,
@@ -3213,7 +3213,7 @@
   "country": [
    "미국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-04-22",
   "editor_pick": false,
@@ -3638,7 +3638,7 @@
   "country": [
    "캐나다"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2020-07-23",
   "release_month": null,
@@ -3782,7 +3782,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-10-28",
   "release_month": null,
@@ -4178,7 +4178,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -4250,7 +4250,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-12-23",
   "release_month": null,
@@ -4311,7 +4311,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -4432,7 +4432,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Documentary",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -4471,7 +4471,7 @@
   "country": [
    "미국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2024-02-21",
   "release_month": null,
@@ -4544,7 +4544,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-12-16",
   "release_month": null,
@@ -4747,7 +4747,7 @@
   "country": [
    "프랑스"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "1993-05-15",
   "release_month": null,
@@ -4920,7 +4920,7 @@
   "country": [
    "이탈리아"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2023-07-26",
   "release_month": null,
@@ -4999,7 +4999,7 @@
   "country": [
    "미국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "1992-10-17",
   "release_month": null,
@@ -5040,7 +5040,7 @@
   "country": [
    "일본"
   ],
-  "film_type": null,
+  "film_type": "Animation",
   "release_status": null,
   "release_kr": "2023-10-18",
   "release_month": null,
@@ -5239,7 +5239,7 @@
    "독일",
    "스위스"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -5446,7 +5446,7 @@
   "country": [
    "소련"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2025-11-26",
   "release_month": null,
@@ -5490,7 +5490,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2025-10-22",
   "release_month": null,
@@ -5760,7 +5760,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Documentary",
   "release_status": null,
   "release_kr": "2026-11-25",
   "release_month": null,
@@ -5865,7 +5865,7 @@
    "프랑스",
    "독일"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2016-01-28",
   "release_month": null,
@@ -5932,7 +5932,7 @@
    "프랑스",
    "독일"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "1992-09-26",
   "release_month": null,
@@ -5973,7 +5973,7 @@
   "country": [
    "미국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-04-15",
   "editor_pick": false,
@@ -6083,7 +6083,7 @@
   "country": [
    "일본"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2006-03-23",
   "release_month": null,
@@ -6328,7 +6328,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": "신작",
   "release_kr": "2026-12-30",
   "release_month": null,
@@ -6678,7 +6678,7 @@
   "country": [
    "일본"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2019-03-14",
   "release_month": null,
@@ -6821,7 +6821,7 @@
   "country": [
    "일본"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2024-03-27",
   "release_month": null,
@@ -6986,7 +6986,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -7116,7 +7116,7 @@
   "country": [
    "영국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2013-12-05",
   "release_month": null,
@@ -7332,7 +7332,7 @@
   "country": [
    "일본"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2025-12-10",
   "release_month": null,
@@ -7916,7 +7916,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-11-30",
   "release_month": null,
@@ -8048,7 +8048,7 @@
   "country": [
    "이탈리아"
   ],
-  "film_type": null,
+  "film_type": "Documentary",
   "release_status": null,
   "release_kr": "2024-12-11",
   "release_month": null,
@@ -8123,7 +8123,7 @@
   "country": [
    "아일랜드"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2007-09-20",
   "release_month": null,
@@ -8400,7 +8400,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "1975-07-26",
   "release_month": null,
@@ -8443,7 +8443,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2019-11-14",
   "release_month": null,
@@ -8485,7 +8485,7 @@
    "폴란드",
    "덴마크"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2015-02-18",
   "release_month": null,
@@ -8526,7 +8526,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-06-10",
   "editor_pick": false,
@@ -8636,7 +8636,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -8746,7 +8746,7 @@
   "country": [
    "독일"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2018-11-22",
   "release_month": null,
@@ -8822,7 +8822,7 @@
    "미국",
    "프랑스"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2014-01-29",
   "release_month": null,
@@ -9031,7 +9031,7 @@
   "country": [
    "독일"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "1989-06-03",
   "release_month": null,
@@ -9074,7 +9074,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2003-06-13",
   "release_month": null,
@@ -9115,7 +9115,7 @@
   "country": [
    "영국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2024-11-20",
   "release_month": null,
@@ -9190,7 +9190,7 @@
   "country": [
    "미국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2024-06-05",
   "release_month": null,
@@ -9331,7 +9331,7 @@
    "프랑스",
    "이탈리아"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -9409,7 +9409,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2023-08-16",
   "release_month": null,
@@ -9453,7 +9453,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-12-23",
   "release_month": null,
@@ -9527,7 +9527,7 @@
   "country": [
    "미국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-01-28",
   "editor_pick": false,
@@ -9928,7 +9928,7 @@
   "country": [
    "독일"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-04-15",
   "editor_pick": true,
@@ -9953,7 +9953,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -10051,7 +10051,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -10120,7 +10120,7 @@
   "country": [
    "일본"
   ],
-  "film_type": null,
+  "film_type": "Animation",
   "release_status": null,
   "release_kr": "2007-12-12",
   "release_month": null,
@@ -10360,7 +10360,7 @@
   "country": [
    "영국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "1997-02-22",
   "release_month": null,
@@ -10475,7 +10475,7 @@
   "country": [
    "독일"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "1987-08-29",
   "release_month": null,
@@ -10991,7 +10991,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -11051,7 +11051,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -11252,7 +11252,7 @@
   "cast": [],
   "runtime": null,
   "country": [],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": null,
   "release_month": null,
@@ -11438,7 +11438,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-06-17",
   "editor_pick": false,
@@ -11702,7 +11702,7 @@
   "country": [
    "한국"
   ],
-  "film_type": null,
+  "film_type": "Live Action",
   "release_status": null,
   "release_kr": "2026-11-11",
   "release_month": null,
