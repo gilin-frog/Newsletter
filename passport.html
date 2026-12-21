@@ -21,6 +21,10 @@ body { background: var(--white); }
 .badge button { background: var(--white); border: 2px solid var(--black); border-left-width: 0; font: 700 13px var(--sans); padding: 6px 10px; }
 .badge button:first-child { border-left-width: 2px; }
 .badge button.on { background: var(--black); color: var(--yellow); }
+.intro .tabs-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rec-link { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--black); background: var(--white); color: var(--black); font: 700 13px var(--sans); padding: 6px 10px; text-decoration: none; }
+.rec-link:hover { background: var(--yellow); }
+.rec-link b { font: 700 11px var(--mono); background: var(--black); color: var(--yellow); padding: 1px 5px; }
 .intro h1 { margin-top: 14px; font-size: 48px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
 .intro p { margin-top: 12px; font-size: 16px; color: #3D3D3D; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
@@ -100,11 +104,12 @@ body { background: var(--white); }
     rows.forEach(function (r) { filmInfo[Site.norm(r.title_ko || r.id)] = r; });
   }).catch(function () {});
 
-  var prof = {};
+  var prof = {}, unreadRecs = 0;
   Records.onUser(function (u) {
     user = u;
     if (!u) { app.innerHTML = '<div class="intro"><div class="label">Passport</div><h1>영화로 어디까지 가셨나요?</h1></div>' + Records.GATE; return; }
-    Promise.all([Records.list(), films, Records.getProfile().catch(function () { return {}; })]).then(function (r) { visits = r[0]; prof = r[2] || {}; render(); })
+    Promise.all([Records.list(), films, Records.getProfile().catch(function () { return {}; }), Records.inbox().catch(function () { return []; })]).then(function (r) {
+      visits = r[0]; prof = r[2] || {}; unreadRecs = r[3].filter(function (x) { return !x.read; }).length; render(); })
       .catch(function (e) { app.innerHTML = '<p class="empty">' + Site.esc(Records.explain(e)) + "</p>"; });
   });
 
@@ -149,9 +154,10 @@ body { background: var(--white); }
         '<div class="pcard"><div class="top"><div class="k">PASSPORT</div><div class="q">영화로 어디까지 가셨나요?</div></div>' +
         '<div class="info"><div>소지인<b>' + Site.esc(name) + '</b></div><div>발급일<b class="mono">' + issued + '</b></div><div>등급<b>' + grade + '</b></div><div>관람 누적<b class="mono">' + visits.length + "편</b></div></div>" +
         '<div class="mrz"><span>P&lt;KOR&lt;&lt;' + Site.esc(mrzName.slice(0, 12)) + "&lt;&lt;&lt;&lt;&lt;&lt;</span><span>" + year + "</span></div></div>" +
-        '<div class="intro"><div><div class="badge">' + years.map(function (y) {
+        '<div class="intro"><div><div class="tabs-row"><div class="badge">' + years.map(function (y) {
           return '<button type="button" data-year="' + y + '" class="' + (y === year ? "on" : "") + '">' + y + " 여행기록</button>";
         }).join("") + "</div>" +
+        '<a class="rec-link" href="recs.html">영화 추천' + (unreadRecs ? " <b>" + unreadRecs + "</b>" : "") + "</a></div>" +
         "<h1>" + (year === now.date.slice(0, 4) ? "올해" : year + "년") + " 극장에서 보낸 시간</h1>" +
         "</div>" +
         '<div class="stats"><div><div class="l">관람 편수</div><div class="v">' + vs.length + '</div></div>' +

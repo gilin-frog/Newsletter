@@ -34,8 +34,7 @@ var Site = (function () {
     ["index.html", "오늘 극장에서"],
     ["releases.html", "개봉 일정"],
     ["cards.html", "카드 보관함"],
-    ["passport.html", "내 Passport"],
-    ["recs.html", "익명 추천"]
+    ["passport.html", "내 Passport"]
   ];
   function header(current) {
     var el = document.getElementById("top");

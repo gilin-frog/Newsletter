@@ -140,7 +140,7 @@ var Records = (function () {
   var GATE = '<div class="gate"><strong>로그인이 필요해요</strong><p>관람 기록은 내 Google 계정에만 저장됩니다. 개봉 일정의 찜 목록과 같은 계정이에요.</p>' +
     '<button type="button" class="btn dark" data-signin>Google로 로그인</button></div>';
 
-  // ---- 익명 추천 (테스트 1단계: 서버 기능 없이) ----
+  // ---- 영화 추천 (익명, 테스트 1단계: 서버 기능 없이) ----
   // recs_pool/{uid}          = { on }       받기를 켠 사람 목록 (uid만, 이름 없음)
   // users/{받는 uid}/inbox/{id} = { film, phrase, note, sentAt, read }  보낸 사람 정보는 저장하지 않음
   // users/{내 uid}/sent/{id}    = { film, phrase, note, sentAt }        하루 3번 제한 확인용
@@ -194,7 +194,7 @@ var Records = (function () {
       b.set(db.collection("users").doc(user.uid).collection("sent").doc(), { film: film, phrase: phrase, note: note, sentAt: now });
       return b.commit().then(function () { return { toSelf: to === user.uid, left: SEND_PER_DAY - sent - 1 }; });
     }).catch(function (e) {
-      if (e && e.code === "permission-denied") throw new Error("추천 보내기 권한이 없습니다. Firestore 규칙에 익명 추천 부분을 추가해야 합니다.");
+      if (e && e.code === "permission-denied") throw new Error("추천 보내기 권한이 없습니다. Firestore 규칙에 영화 추천 부분을 추가해야 합니다.");
       throw e;
     });
   }
