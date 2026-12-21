@@ -350,7 +350,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
           <th class="c-dir sortable" onclick="srt('dirEn')">감독 <i class="si" id="s-dirEn">↕</i></th>
           <th class="c-rt sortable" onclick="srt('runtime')">Min <i class="si" id="s-runtime">↕</i></th>
           <th class="c-cntry sortable" onclick="srt('country')">국가 <i class="si" id="s-country">↕</i></th>
-          <th class="c-type">Type</th>
+          <th class="c-type">형식</th>
           <th class="c-kw">장르</th>
           <th class="c-st">구분</th>
         </tr>
@@ -358,10 +358,10 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
           <td class="c-poster"></td>
           <td class="c-pick"></td><td class="c-mypick"></td><td class="c-rel"></td>
           <td class="c-title"></td><td class="c-cast"></td><td class="c-dir"></td><td class="c-rt"></td>
-          <td class="c-cntry"><select id="fCountry" onchange="render()"><option value="">All</option></select></td>
-          <td class="c-type"><select id="fType"    onchange="render()"><option value="">All</option></select></td>
+          <td class="c-cntry"><select id="fCountry" onchange="render()"><option value="">전체</option></select></td>
+          <td class="c-type"><select id="fType"    onchange="render()"><option value="">전체</option></select></td>
           <td class="c-kw"><select id="fKeyword"  onchange="render()"><option value="">— 전체 장르 —</option></select></td>
-          <td class="c-st"><select id="fStatus"   onchange="render()"><option value="">All</option><option value="new">신작</option><option value="re">재개봉</option></select></td>
+          <td class="c-st"><select id="fStatus"   onchange="render()"><option value="">전체</option><option value="new">신작</option><option value="re">재개봉</option></select></td>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -417,7 +417,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
           <th class="c-rel">개봉일자</th><th class="c-title">제목</th>
           <th class="c-cast">주연</th><th class="c-dir">감독</th>
           <th class="c-rt">Min</th><th class="c-cntry">국가</th>
-          <th class="c-type">Type</th><th class="c-kw">장르</th>
+          <th class="c-type">형식</th><th class="c-kw">장르</th>
           <th class="c-st">구분</th>
         </tr>
       </thead>
@@ -531,6 +531,9 @@ var _renderCache = {};  // 월별 렌더링 캐시
 
 function invalidateCache(){ _renderCache = {}; }  // 필터/정렬 변경 시 캐시 초기화
 
+// 형식(film_type) 값은 영어로 저장하고 화면에만 한글로 보여 준다
+var TYPE_KO={'Live Action':'실사','Animation':'애니메이션','Documentary':'다큐멘터리'};
+function typeKo(t){ return TYPE_KO[t]||t||''; }
 function wLabel(k){ return WEEKS[k] ? WEEKS[k].label : monthLabel(k); }
 
 function init(){
@@ -646,8 +649,8 @@ function buildFilters(){
   var cs=[...new Set(pool.map(function(m){return m.country;}).filter(Boolean))].sort();
   var ts=[...new Set(pool.map(function(m){return m.type;}).filter(Boolean))].sort();
   var ks=[...new Set(pool.reduce(function(a,m){return a.concat(m.keywords);},[])) ].sort(function(a,b){return a.localeCompare(b,'ko');});
-  document.getElementById('fCountry').innerHTML='<option value="">All</option>'+cs.map(function(c){return'<option value="'+c+'">'+c+'</option>';}).join('');
-  document.getElementById('fType').innerHTML='<option value="">All</option>'+ts.map(function(t){return'<option value="'+t+'">'+t+'</option>';}).join('');
+  document.getElementById('fCountry').innerHTML='<option value="">전체</option>'+cs.map(function(c){return'<option value="'+c+'">'+c+'</option>';}).join('');
+  document.getElementById('fType').innerHTML='<option value="">전체</option>'+ts.map(function(t){return'<option value="'+t+'">'+typeKo(t)+'</option>';}).join('');
   document.getElementById('fKeyword').innerHTML='<option value="">— 전체 장르 —</option>'+ks.map(function(k){return'<option value="'+k+'">'+k+'</option>';}).join('');
 }
 
@@ -658,7 +661,7 @@ function getFilt(){
   if(!WEEKS[activeWeek]) return [];
   var pool=q?allMovies():WEEKS[activeWeek].movies.map(function(m,i){return Object.assign({},m,{_week:activeWeek,_idx:i});});
   return pool.filter(function(m){
-    var mq=!q||[m.title,m.titleKo,m.dirEn,m.dirKo,m.cast,m.country,m.type,m.comment||''].concat(m.keywords).some(function(f){return f&&f.toLowerCase().includes(q);});
+    var mq=!q||[m.title,m.titleKo,m.dirEn,m.dirKo,m.cast,m.country,m.type,typeKo(m.type),m.comment||''].concat(m.keywords).some(function(f){return f&&f.toLowerCase().includes(q);});
     return mq&&(!gc||m.country===gc)&&(!gt||m.type===gt)&&(!gk||m.keywords.indexOf(gk)>-1)&&(!gs||m.status===gs);
   }).sort(function(a,b){
     var av=a[sortKey]||'',bv=b[sortKey]||'';
@@ -694,7 +697,7 @@ function filmRow(m,wk,idx,searching){
     +'<td class="c-dir"><div class="den">'+(m.dirKo||m.dirEn)+'</div><div class="dko">'+(m.dirKo?m.dirEn:'')+'</div></td>'
     +'<td class="c-rt" style="font-size:13px;color:var(--text2);">'+rt+'</td>'
     +'<td class="c-cntry cntry-cell">'+m.country+'</td>'
-    +'<td class="c-type"><span class="tpill">'+m.type+'</span></td>'
+    +'<td class="c-type">'+(m.type?'<span class="tpill">'+typeKo(m.type)+'</span>':'')+'</td>'
     +'<td class="c-kw"><div class="kwrap">'+m.keywords.map(function(k){return'<span class="kpill">'+k+'</span>';}).join('')+'</div></td>'
     +'<td class="c-st"><span class="badge '+(m.status==='new'?'bnew':'bre')+'">'+(m.status==='new'?'신작':'재개봉')+'</span></td>'
     +'</tr>';
@@ -721,8 +724,8 @@ function filmCard(m,wk,idx,searching){
     +'<div class="card-meta">'
     +'<div class="card-meta-item"><span class="card-meta-lbl">개봉일자</span>'+m.date+'</div>'
     +'<div class="card-meta-item"><span class="card-meta-lbl">국가</span>'+m.country+'</div>'
-    +'<div class="card-meta-item"><span class="card-meta-lbl">Runtime</span>'+rt+'</div>'
-    +'<div class="card-meta-item"><span class="card-meta-lbl">Type</span>'+m.type+'</div>'
+    +'<div class="card-meta-item"><span class="card-meta-lbl">상영시간</span>'+rt+'</div>'
+    +'<div class="card-meta-item"><span class="card-meta-lbl">형식</span>'+typeKo(m.type)+'</div>'
     +'</div>'
     +'<div class="card-kw">'+m.keywords.map(function(k){return'<span class="kpill">'+k+'</span>';}).join('')+'</div>'
     +'<div class="card-badges"><span class="badge '+(m.status==='new'?'bnew':'bre')+'">'+(m.status==='new'?'신작':'재개봉')+'</span>'
