@@ -449,6 +449,46 @@
   "programs": []
  },
  {
+  "title_ko": "고딩형사",
+  "title_en": "Teen Cop",
+  "director": [
+   "양준호"
+  ],
+  "director_en": [
+   "YANG Joon-ho"
+  ],
+  "cast": [
+   "윤경호",
+   "김혜윤",
+   "이서환",
+   "유수빈"
+  ],
+  "runtime": 106,
+  "country": [
+   "한국"
+  ],
+  "film_type": "Live Action",
+  "release_status": "신작",
+  "release_kr": "2027-01-13",
+  "release_month": null,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20250824",
+  "tmdb_id": 1603413,
+  "poster": "https://image.tmdb.org/t/p/w185/wUoLzYeVZBjipCek2uiOCT0UuN6.jpg",
+  "link": null,
+  "tags": [
+   "자동/개봉예정",
+   "액션",
+   "코미디"
+  ],
+  "id": "고딩형사",
+  "sections": {
+   "메모": "KOBIS 개봉예정작에서 자동으로 만든 초안입니다. 사이트에 올리려면 approved를 true로 바꾸세요."
+  },
+  "programs": []
+ },
+ {
   "title_ko": "고래의 바다",
   "title_en": "Sea of Whales",
   "director": [
@@ -956,16 +996,14 @@
   "film_type": "Live Action",
   "release_status": "신작",
   "release_kr": "2026-12-30",
+  "year": 2024,
   "editor_pick": false,
   "approved": true,
   "kobis_code": "20245776",
-  "tmdb_id": 10889,
-  "poster": "https://image.tmdb.org/t/p/w185/mrYZInXp0JEoZYXs0Z108l2jN0C.jpg",
+  "tmdb_id": null,
+  "poster": null,
   "link": null,
-  "tags": [
-   "범죄",
-   "드라마"
-  ],
+  "tags": [],
   "id": "글로리아!",
   "programs": []
  },
@@ -7010,6 +7048,46 @@
   "programs": []
  },
  {
+  "title_ko": "앵그리버드 3: 버드 아일랜드를 지켜라!",
+  "title_en": "The Angry Birds Movie 3",
+  "director": [
+   "존 라이스"
+  ],
+  "director_en": [
+   "Jon Reiss"
+  ],
+  "cast": [
+   "제이슨 서디키스",
+   "조시 게드",
+   "에마 마이어스",
+   "레이첼 블룸"
+  ],
+  "runtime": 97,
+  "country": [
+   "미국"
+  ],
+  "film_type": "Animation",
+  "release_status": "신작",
+  "release_kr": "2026-12-24",
+  "release_month": null,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20264944",
+  "tmdb_id": 1300926,
+  "poster": "https://image.tmdb.org/t/p/w185/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
+  "link": null,
+  "tags": [
+   "자동/개봉예정",
+   "모험",
+   "애니메이션"
+  ],
+  "id": "앵그리버드 3 - 버드 아일랜드를 지켜라!",
+  "sections": {
+   "메모": "KOBIS 개봉예정작에서 자동으로 만든 초안입니다. 사이트에 올리려면 approved를 true로 바꾸세요."
+  },
+  "programs": []
+ },
+ {
   "title_ko": "어느 파리 택배기사의 48시간",
   "title_en": "Souleymane's Story",
   "director": [
@@ -8143,6 +8221,45 @@
   "id": "원스",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 필름포럼)"
+  },
+  "programs": []
+ },
+ {
+  "title_ko": "웨어울프",
+  "title_en": "Werwulf",
+  "director": [
+   "로버트 에거스"
+  ],
+  "director_en": [
+   "Robert Eggers"
+  ],
+  "cast": [
+   "애론 테일러 존슨",
+   "릴리 로즈 멜로디 뎁",
+   "윌렘 데포"
+  ],
+  "runtime": 120,
+  "country": [
+   "미국"
+  ],
+  "film_type": "Live Action",
+  "release_status": "신작",
+  "release_kr": "2027-01-13",
+  "release_month": null,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20269426",
+  "tmdb_id": 1421903,
+  "poster": "https://image.tmdb.org/t/p/w185/165v56ggJzWLuJlIOMUhFoFo2kK.jpg",
+  "link": null,
+  "tags": [
+   "자동/개봉예정",
+   "호러",
+   "판타지"
+  ],
+  "id": "웨어울프",
+  "sections": {
+   "메모": "KOBIS 개봉예정작에서 자동으로 만든 초안입니다. 사이트에 올리려면 approved를 true로 바꾸세요."
   },
   "programs": []
  },

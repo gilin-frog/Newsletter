@@ -42,6 +42,12 @@
    ]
   },
   {
+   "film": "글로리아!",
+   "missing": [
+    "poster"
+   ]
+  },
+  {
    "film": "긴긴밤",
    "missing": [
     "release_kr"
@@ -356,9 +362,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-21T04:38:01+00:00",
+ "generated_at": "2026-12-21T05:00:40+00:00",
  "counts": {
-  "films": 343,
+  "films": 346,
   "theaters": 15,
   "programs": 5,
   "curation": 0,
