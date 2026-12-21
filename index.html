@@ -278,7 +278,7 @@
     if (!list.length) {
       var msg = D.shows.length ? "조건에 맞는 회차가 없습니다." : "아직 수집된 상영 정보가 없습니다.";
       if (isToday && !state.past && ofDay.length) msg = "오늘 남은 회차가 없습니다. 내일 탭을 눌러 보세요.";
-      if (D.shows.length && !ofDay.length) msg = "이날 시간표는 아직 올라오지 않았어요.<br>극장들은 보통 일주일 단위로 시간표를 공개합니다.";
+      if (D.shows.length && !ofDay.length) msg = "시간표 추후 업데이트";
       document.getElementById("list").innerHTML = '<p class="empty">' + msg + "</p>";
     } else if (state.view === "film") {
       document.getElementById("list").innerHTML = filmView(list, isToday, progOf);
