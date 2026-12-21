@@ -7,7 +7,7 @@
 <meta name="description" content="서울 독립·예술영화관의 오늘 상영 회차를 한눈에.">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.days { display: grid; grid-template-columns: repeat(8, 1fr); border: 1px solid var(--line); margin: 16px 0 12px; background: var(--white); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); margin: 16px 0 12px; background: var(--white); }
 .day { padding: 8px 0; text-align: center; border-left: 1px solid var(--line); }
 .day:first-child { border-left: 0; }
 .day .nm { display: block; font-size: 13px; font-weight: 700; }
@@ -15,6 +15,7 @@
 .day.on { background: var(--black); color: var(--white); }
 .day.on .md { color: var(--yellow); }
 .day.sun .nm { color: #C2410C; } .day.on.sun .nm { color: var(--white); }
+.day.none:not(.on) .nm, .day.none:not(.on) .md { color: #B5B5B5; }
 .filters { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .frow { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 8px; }
 .frow > span { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--black); }
@@ -158,9 +159,14 @@
     D.shows.sort(function (a, b) {
       return (a.date + a.start).localeCompare(b.date + b.start) || a.theater.localeCompare(b.theater);
     });
-    var dates = uniq(D.shows.map(function (s) { return s.date; })).filter(function (d) { return d >= now.date; });
-    state.day = dates.indexOf(now.date) >= 0 ? now.date : (dates[0] || now.date);
-    D.dates = dates.slice(0, 8);
+    // 날짜 탭은 데이터와 상관없이 오늘부터 7일. 시간표가 아직 없는 날은 흐리게 표시
+    D.has = {};
+    D.shows.forEach(function (s) { D.has[s.date] = true; });
+    D.dates = [];
+    for (var i = 0; i < 7; i++) {
+      D.dates.push(new Date(Date.parse(now.date + "T00:00:00Z") + i * 86400000).toISOString().slice(0, 10));
+    }
+    state.day = now.date;
     render();
   }).catch(function (e) {
     document.getElementById("sub").textContent = "상영 정보를 불러오지 못했습니다.";
@@ -223,7 +229,7 @@
     // 날짜 탭
     document.getElementById("days").innerHTML = D.dates.map(function (d) {
       var l = Site.dayLabel(d, now.date);
-      return '<button class="day' + (d === state.day ? " on" : "") + (l.dow === "일" ? " sun" : "") + '" data-day="' + d + '">' +
+      return '<button class="day' + (d === state.day ? " on" : "") + (l.dow === "일" ? " sun" : "") + (D.has[d] ? "" : " none") + '" data-day="' + d + '">' +
         '<span class="nm">' + l.name + '</span><span class="md">' + l.md + "</span></button>";
     }).join("");
 
@@ -272,6 +278,7 @@
     if (!list.length) {
       var msg = D.shows.length ? "조건에 맞는 회차가 없습니다." : "아직 수집된 상영 정보가 없습니다.";
       if (isToday && !state.past && ofDay.length) msg = "오늘 남은 회차가 없습니다. 내일 탭을 눌러 보세요.";
+      if (D.shows.length && !ofDay.length) msg = "이날 시간표는 아직 올라오지 않았어요.<br>극장들은 보통 일주일 단위로 시간표를 공개합니다.";
       document.getElementById("list").innerHTML = '<p class="empty">' + msg + "</p>";
     } else if (state.view === "film") {
       document.getElementById("list").innerHTML = filmView(list, isToday, progOf);
