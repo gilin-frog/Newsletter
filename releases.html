@@ -855,6 +855,11 @@ function initFirebase(){
         var av=document.getElementById('authAvatar');
         if(user.photoURL){ av.src=user.photoURL; av.style.display='block'; }
         document.getElementById('authName').textContent=user.displayName||user.email;
+        // 내 ID가 있으면 이름 대신 @ID, 없으면 'ID 정하기' (내 ID 페이지로 연결)
+        _db.collection('users').doc(user.uid).collection('profile').doc('main').get().then(function(d){
+          var h=d.exists&&d.data().handle, el=document.getElementById('authName');
+          el.innerHTML=h?'<a class="auth-id" href="me.html">@'+h+'</a>':'<a class="auth-setid" href="me.html">ID 정하기</a>';
+        }).catch(function(){});
         loadPicksFromFirebase(user.uid);
       } else {
         document.getElementById('authBtn').textContent='로그인';

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 ID · 이번 주에 뭐볼까...</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.page { max-width: 560px; padding-top: 24px; padding-bottom: 56px; }
+.page h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 20px; }
+.now { border: 2px solid var(--black); background: var(--white); padding: 16px; margin-bottom: 20px; }
+.now .k { font: 600 11px var(--mono); letter-spacing: .1em; color: var(--gray); }
+.now .v { font-size: 26px; font-weight: 700; margin-top: 4px; word-break: break-all; }
+.now .v.none { font-size: 16px; font-weight: 400; color: var(--gray); }
+form { display: grid; gap: 10px; }
+.idrow { display: flex; border: 2px solid var(--black); background: var(--white); }
+.idrow span { display: flex; align-items: center; padding: 0 4px 0 12px; font: 600 18px var(--sans); }
+.idrow input { flex: 1; min-width: 0; border: 0; padding: 12px 12px 12px 0; font: 400 17px var(--sans); background: transparent; outline: none; }
+.hint { font-size: 13px; color: var(--gray); min-height: 20px; }
+.hint.bad { color: #B42318; }
+.hint.ok { color: #1A7F37; }
+.submit { min-height: 52px; font-size: 16px; }
+.rules { margin-top: 24px; background: #EFEDE6; padding: 14px 16px; font-size: 13px; line-height: 1.7; color: #3D3D3D; }
+.rules b { display: block; font-size: 13px; color: var(--black); margin-bottom: 4px; }
+.rules ul { margin: 0; padding-left: 18px; }
+.err { border: 2px solid #B42318; color: #B42318; padding: 10px 12px; font-size: 13px; }
+.okbox { border: 2px solid var(--black); background: var(--yellow); padding: 10px 12px; font-size: 14px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap page">
+  <div class="label">My ID</div>
+  <h1>내 ID</h1>
+  <div id="app"></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/records.js"></script>
+<script>
+(function () {
+  Site.header("me.html");
+  var app = document.getElementById("app");
+  var prof = {};
+
+  Records.onUser(function (u) {
+    if (!u) { app.innerHTML = Records.GATE; return; }
+    Records.getProfile().then(function (p) { prof = p || {}; render(""); })
+      .catch(function (e) { app.innerHTML = '<p class="err">' + Site.esc(Records.explain(e)) + "</p>"; });
+  });
+
+  function render(msg) {
+    var next = Records.nextChange(prof);
+    app.innerHTML =
+      '<div class="now"><div class="k">NOW</div>' +
+        (prof.handle ? '<div class="v">@' + Site.esc(prof.handle) + "</div>" : '<div class="v none">아직 ID를 정하지 않았어요.</div>') +
+      "</div>" +
+      (next
+        ? '<p class="hint">ID는 30일에 한 번 바꿀 수 있어요. <b>' + next.toISOString().slice(0, 10) + "</b>부터 다시 바꿀 수 있습니다.</p>"
+        : '<form id="form" autocomplete="off" novalidate>' +
+            '<label for="handle">' + (prof.handle ? "새 ID" : "쓰고 싶은 ID") + "</label>" +
+            '<div class="idrow"><span aria-hidden="true">@</span><input id="handle" maxlength="15" placeholder="예: cinephile_jin" value=""></div>' +
+            '<p class="hint" id="hint"></p>' +
+            '<button type="submit" class="btn dark submit">' + (prof.handle ? "ID 바꾸기" : "이 ID로 정하기") + "</button>" +
+          "</form>") +
+      (msg || "") +
+      '<div class="rules"><b>ID 규칙</b><ul>' +
+        "<li>3~15자, 한글·영문·숫자·밑줄(_)만 쓸 수 있어요. 영문은 소문자로 저장돼요.</li>" +
+        "<li>admin, 관리자처럼 사이트에서 쓰는 이름은 쓸 수 없어요.</li>" +
+        "<li>다른 사람이 쓰는 ID는 쓸 수 없어요.</li>" +
+        "<li>한 번 정하면 30일 동안 바꿀 수 없어요.</li>" +
+        "<li>나중에 공개 Passport 주소와 커뮤니티 기능에 쓰입니다. 지금은 나만 볼 수 있어요.</li>" +
+      "</ul></div>";
+  }
+
+  document.addEventListener("input", function (e) {
+    if (e.target.id !== "handle") return;
+    var h = Records.normHandle(e.target.value), hint = document.getElementById("hint");
+    var err = h ? Records.checkHandle(h) : "";
+    hint.className = "hint" + (err ? " bad" : h ? " ok" : "");
+    hint.textContent = err || (h ? "@" + h + " 형식은 괜찮아요. 저장할 때 다른 사람이 쓰는지 확인합니다." : "");
+  });
+
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "form") return;
+    e.preventDefault();
+    var btn = e.target.querySelector("button"); btn.disabled = true;
+    var raw = document.getElementById("handle").value;
+    Records.setHandle(raw).then(function (h) {
+      return Records.getProfile().then(function (p) {
+        prof = p || {};
+        render('<p class="okbox">@' + Site.esc(h) + " 로 정했어요.</p>");
+      });
+    }).catch(function (err) {
+      btn.disabled = false;
+      var hint = document.getElementById("hint");
+      hint.className = "hint bad";
+      hint.textContent = (err && err.message) || String(err);
+    });
+  });
+})();
+</script>
+</body>
+</html>

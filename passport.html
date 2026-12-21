@@ -89,10 +89,11 @@ body { background: var(--white); }
     rows.forEach(function (r) { filmInfo[Site.norm(r.title_ko || r.id)] = r; });
   }).catch(function () {});
 
+  var prof = {};
   Records.onUser(function (u) {
     user = u;
     if (!u) { app.innerHTML = '<div class="intro"><div class="label">Passport</div><h1>영화로 어디까지 가셨나요?</h1></div>' + Records.GATE; return; }
-    Promise.all([Records.list(), films]).then(function (r) { visits = r[0]; render(); })
+    Promise.all([Records.list(), films, Records.getProfile().catch(function () { return {}; })]).then(function (r) { visits = r[0]; prof = r[2] || {}; render(); })
       .catch(function (e) { app.innerHTML = '<p class="empty">' + Site.esc(Records.explain(e)) + "</p>"; });
   });
 
@@ -115,7 +116,7 @@ body { background: var(--white); }
     });
     var filmCount = vs.filter(function (v) { return v.format === "35mm"; }).length;
     var grade = GRADES.filter(function (g) { return vs.length >= g[0]; })[0][1];
-    var name = user.displayName || user.email || "";
+    var name = prof.handle ? "@" + prof.handle : (user.displayName || user.email || "");
     var issued = visits.length ? visits[0].date.replace(/-/g, ".") : now.date.replace(/-/g, ".");
     var mrzName = name.toUpperCase().replace(/[^A-Z0-9]/g, "") || "CINEPHILE";
 

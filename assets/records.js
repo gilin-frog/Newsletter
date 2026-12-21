@@ -1,6 +1,8 @@
 /* 관람 기록: Google 로그인 + Firebase(Firestore)에 저장
    저장 위치: users/{내 uid}/visits/{기록 id}  (기존 개봉 일정의 '찜'과 같은 프로젝트, 같은 로그인)
-   기록 하나: { date, theater, film, format, gv, rating, note, createdAt, updatedAt } */
+   기록 하나: { date, theater, film, time, format, gv, rating, note, createdAt, updatedAt }
+   내 ID: users/{uid}/profile/main = { handle, handleChangedAt }
+          handles/{ID} = { uid }  (같은 ID를 두 사람이 못 쓰게 하는 목록) */
 var Records = (function () {
   var CONFIG = {
     apiKey: "AIzaSyAhD8xXRMNNXArGyKF2SeJJ1eStztXa-CQ",
@@ -10,7 +12,7 @@ var Records = (function () {
     messagingSenderId: "1059041455640",
     appId: "1:1059041455640:web:e993ff709bee140827dd6d"
   };
-  var auth = null, db = null, user = null, listeners = [];
+  var auth = null, db = null, user = null, listeners = [], profile = null;
 
   function init() {
     if (auth) return;
@@ -19,7 +21,9 @@ var Records = (function () {
     db = firebase.firestore();
     auth.onAuthStateChanged(function (u) {
       user = u;
+      profile = null;
       topAuth(u);
+      if (u) getProfile().then(function () { topAuth(u); }).catch(function () {});
       listeners.forEach(function (fn) { fn(u); });
     });
   }
@@ -53,13 +57,64 @@ var Records = (function () {
     var now = firebase.firestore.FieldValue.serverTimestamp();
     var data = {
       date: rec.date, theater: rec.theater, film: rec.film, format: rec.format || "디지털",
-      gv: !!rec.gv, rating: rec.rating || null, note: rec.note || "", updatedAt: now
+      time: rec.time || "", gv: !!rec.gv, rating: rec.rating || null, note: rec.note || "", updatedAt: now
     };
     if (id) return col().doc(id).set(data, { merge: true }).then(function () { return id; });
     data.createdAt = now;
     return col().add(data).then(function (ref) { return ref.id; });
   }
   function remove(id) { return col().doc(id).delete(); }
+
+  // ---- 내 ID ----
+  var HANDLE_RE = /^[a-z0-9_\uac00-\ud7a3]{3,15}$/;
+  var RESERVED = ["admin", "administrator", "root", "system", "official", "support", "help", "staff", "moderator",
+    "claude", "tmdb", "kobis", "newsletter", "passport", "cinephile", "null", "undefined", "me",
+    "관리자", "운영자", "운영진", "시네필", "뭐볼까", "이번주에뭐볼까", "공식"];
+  var CHANGE_DAYS = 30;
+  function profileRef() { return db.collection("users").doc(user.uid).collection("profile").doc("main"); }
+  function getProfile() {
+    return profileRef().get().then(function (d) { profile = d.exists ? d.data() : {}; return profile; });
+  }
+  function normHandle(h) { return String(h || "").trim().replace(/^@/, "").toLowerCase(); }
+  // 형식 검사: 문제가 있으면 이유를, 없으면 ""를 돌려준다
+  function checkHandle(h) {
+    if (h.length < 3 || h.length > 15) return "ID는 3~15자로 정해 주세요.";
+    if (!HANDLE_RE.test(h)) return "한글, 영문, 숫자, 밑줄(_)만 쓸 수 있어요.";
+    if (RESERVED.indexOf(h) >= 0) return "사이트에서 쓰는 이름이라 ID로 쓸 수 없어요.";
+    return "";
+  }
+  function changedMs(p) {
+    var t = p && p.handleChangedAt;
+    return t ? (t.toMillis ? t.toMillis() : (t.seconds ? t.seconds * 1000 : 0)) : 0;
+  }
+  // 다음에 ID를 바꿀 수 있는 날 (지금 바꿀 수 있으면 null)
+  function nextChange(p) {
+    var ms = changedMs(p);
+    if (!p || !p.handle || !ms) return null;
+    var next = ms + CHANGE_DAYS * 86400000;
+    return next > Date.now() ? new Date(next) : null;
+  }
+  function setHandle(raw) {
+    var h = normHandle(raw), err = checkHandle(h);
+    if (err) return Promise.reject(new Error(err));
+    return getProfile().then(function (p) {
+      if (p.handle === h) return h;
+      var next = nextChange(p);
+      if (next) throw new Error("ID는 30일에 한 번 바꿀 수 있어요. " + next.toISOString().slice(0, 10) + "부터 바꿀 수 있습니다.");
+      var ref = db.collection("handles").doc(h);
+      return ref.get().then(function (d) {
+        if (d.exists && d.data().uid !== user.uid) throw new Error("이미 누군가 쓰고 있는 ID예요.");
+        var b = db.batch();
+        b.set(profileRef(), { handle: h, handleChangedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        b.set(ref, { uid: user.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+        if (p.handle) b.delete(db.collection("handles").doc(p.handle));
+        return b.commit().then(function () { return getProfile(); }).then(function () { topAuth(user); return h; });
+      });
+    }).catch(function (e) {
+      if (e && e.code === "permission-denied") throw new Error("ID 저장 권한이 없습니다. Firestore 규칙에 handles 부분을 추가해야 합니다.");
+      throw e;
+    });
+  }
 
   // 상단 메뉴의 관람 체크 오른쪽에 로그인/로그아웃 표시 (모양은 topbar.css의 .auth-bar)
   function topAuth(u) {
@@ -69,7 +124,10 @@ var Records = (function () {
     if (!el) { el = document.createElement("div"); el.className = "auth-bar"; w.appendChild(el); }
     el.innerHTML = u
       ? (u.photoURL ? '<img class="auth-avatar" src="' + Site.esc(u.photoURL) + '" alt="">' : "") +
-        '<span class="auth-name">' + Site.esc(u.displayName || u.email) + "</span>" +
+        (profile && profile.handle
+          ? '<a class="auth-name auth-id" href="me.html">@' + Site.esc(profile.handle) + "</a>"
+          : profile ? '<a class="auth-name auth-setid" href="me.html">ID 정하기</a>'
+          : '<span class="auth-name">' + Site.esc(u.displayName || u.email) + "</span>") +
         '<button type="button" class="auth-btn signed-in" data-signout>로그아웃</button>'
       : '<button type="button" class="auth-btn" data-signin>로그인</button>';
   }
@@ -82,5 +140,6 @@ var Records = (function () {
   var GATE = '<div class="gate"><strong>로그인이 필요해요</strong><p>관람 기록은 내 Google 계정에만 저장됩니다. 개봉 일정의 찜 목록과 같은 계정이에요.</p>' +
     '<button type="button" class="btn dark" data-signin>Google로 로그인</button></div>';
 
-  return { onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE };
+  return { onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
+    getProfile: getProfile, setHandle: setHandle, checkHandle: checkHandle, normHandle: normHandle, nextChange: nextChange };
 })();
