@@ -343,7 +343,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
         <tr class="hdr">
           <th class="c-poster"></th>
           <th class="c-pick">추천</th>
-          <th class="c-mypick">Mine</th>
+          <th class="c-mypick">내 Pick</th>
           <th class="c-rel sortable" onclick="srt('date')">Release <i class="si" id="s-date">↕</i></th>
           <th class="c-title sortable" onclick="srt('title')">Title <i class="si" id="s-title">↕</i></th>
           <th class="c-cast">Cast</th>
@@ -413,7 +413,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
     <table>
       <thead>
         <tr class="hdr">
-          <th class="c-pick">추천</th><th class="c-mypick">Mine</th>
+          <th class="c-pick">추천</th><th class="c-mypick">내 Pick</th>
           <th class="c-rel">Release</th><th class="c-title">Title</th>
           <th class="c-cast">Cast</th><th class="c-dir">Director</th>
           <th class="c-rt">Min</th><th class="c-cntry">Country</th>
@@ -686,7 +686,7 @@ function filmRow(m,wk,idx,searching){
     : '<div class="poster-thumb"></div>';
   return '<tr class="'+rc+'">'
     +'<td class="poster-cell">'+poster+'</td>'
-    +'<td class="c-pick">'+(m.pick?'<span class="pbadge">추천</span>':'')+'</td>'
+    +'<td class="c-pick">'+(m.pick?'<span class="pbadge" title="추천">👍</span>':'')+'</td>'
     +'<td class="c-mypick"><span class="mypick-btn '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></td>'
     +'<td class="c-rel dtcell">'+m.date+(searching?'<div class="week-src">'+wLabel(wk)+'</div>':'')+'</td>'
     +'<td class="c-title">'+titleHtml(m)+'</td>'
@@ -715,7 +715,7 @@ function filmCard(m,wk,idx,searching){
     +'<div class="card-top" style="align-items:flex-start;">'
     + cardPoster
     +'<div class="card-title-wrap" style="flex:1;min-width:0;">'+tInner+'</div>'
-    +'<div class="card-actions">'+(m.pick?'<span class="pbadge">추천</span>':'')
+    +'<div class="card-actions">'+(m.pick?'<span class="pbadge" title="추천">👍</span>':'')
     +'<span class="card-mypick '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></div></div>'
     +'<div class="card-dir"><span class="den">'+(m.dirKo||m.dirEn)+'</span>'+(m.dirKo&&m.dirEn?' <span class="dko">/ '+m.dirEn+'</span>':'')+'</div>'
     +'<div class="card-meta">'

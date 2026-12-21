@@ -79,7 +79,7 @@ tr.frow select { border: 1px solid #111; }
 .tm { font-weight: 700; }
 .ts, .dko, .fest-film-title-ko { color: var(--text2); }
 .tc { font-style: normal; }
-.pbadge { background: var(--y); color: #111; font-weight: 700; padding: 3px 6px; }
+.pbadge { background: transparent; color: #111; font-weight: 400; padding: 0; font-size: 18px; line-height: 1; }
 .badge { font-weight: 700; padding: 3px 7px; }
 .bnew { background: #111; color: var(--y); }
 .bre { background: #FFFFFF; color: #111; border: 1px solid #111; }
@@ -148,3 +148,6 @@ tr.frow select { border: 1px solid #111; }
 
 /* 엑셀 다운로드 버튼 숨김 (이번 주 개봉, 내 picks) */
 .container button[onclick^="exportXL"], .container button[onclick^="exportMyXL"] { display: none !important; }
+.container th.c-mypick { white-space: nowrap; }
+.container .c-pick { width: 4% !important; }
+.container .c-mypick { width: 6% !important; }

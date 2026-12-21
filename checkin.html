@@ -120,7 +120,7 @@ form { display: grid; gap: 18px; }
       '<fieldset class="field" style="border:0"><legend>별점</legend><div class="stars">' +
         [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rate="' + n + '" aria-label="' + n + '점" class="' + (n <= f.rating ? "on" : n - 0.5 === f.rating ? "half" : "") + '">' + n + "</button>"; }).join("") +
         '<span class="rate-val">' + (f.rating ? f.rating.toFixed(1) : "") + "</span>" +
-        '</div><p class="rate-hint">같은 칸을 한 번 더 누르면 0.5점 내려가고, 세 번째에는 지워집니다.</p></fieldset>' +
+        '</div><p class="rate-hint">한 번 누르면 0.5점 낮게, 두 번 누르면 그 점수, 세 번 누르면 지워집니다.</p></fieldset>' +
       '<div class="field"><label for="note">한줄평</label><input class="input" id="note" maxlength="60" placeholder="20자 안팎으로 남겨 보세요" value="' + Site.esc(f.note) + '"></div>' +
       '<div id="msg"></div>' +
       '<button type="submit" class="btn dark submit">' + (editId ? "수정 저장" : "여권에 기록하기") + "</button>" +
@@ -148,7 +148,7 @@ form { display: grid; gap: 18px; }
     if (b.dataset.film) f.film = b.dataset.film;
     if (b.dataset.format) f.format = b.dataset.format;
     if (b.hasAttribute("data-gv")) f.gv = !f.gv;
-    if (b.dataset.rate) { var n = +b.dataset.rate; f.rating = f.rating === n ? n - 0.5 : f.rating === n - 0.5 ? 0 : n; }
+    if (b.dataset.rate) { var n = +b.dataset.rate; f.rating = f.rating === n - 0.5 ? n : f.rating === n ? 0 : n - 0.5; }
     if (b.hasAttribute("data-delete")) {
       if (!confirm("이 관람 기록을 삭제할까요?")) return;
       Records.remove(editId).then(function () { location.href = "passport.html"; })
