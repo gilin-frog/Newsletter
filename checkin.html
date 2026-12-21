@@ -176,15 +176,14 @@ form { display: grid; gap: 18px; }
       if (editId) { location.href = "passport.html"; return; }
       var theaterCount = before.map(function (v) { return v.theater; }).concat(theater).filter(function (x, i, a) { return a.indexOf(x) === i; }).length;
       var visitsHere = before.filter(function (v) { return v.theater === theater; }).length + 1;
-      document.getElementById("done").innerHTML =
-        '<div class="done"><div class="st"><div class="stamp"><div class="a">ADMITTED</div><div class="n">' + Site.esc(theater) + '</div><div class="d">' + rec.date.replace(/-/g, ".") + "</div></div></div>" +
-        '<div class="tx"><div class="k">' + (firstHere ? "NEW STAMP" : "STAMPED") + '</div><div class="h">' +
-        (firstHere ? "새 도장을 받았어요" : Site.esc(theater) + " " + visitsHere + "번째 방문") + '</div><div class="m">' +
-        theaterCount + "번째 극장 · " + (before.length + 1) + '번째 관람</div><div class="m"><a href="passport.html">Passport 보기 →</a></div></div></div>';
-      data.visits = before.concat([Object.assign({ id: "new" }, rec)]);
-      f = { date: f.date, theater: theater, film: "", time: "", format: "디지털", gv: false, rating: 0, note: "" };
-      render();
-      window.scrollTo(0, 0);
+      // 저장하면 내 Passport로 이동하고, 거기 맨 위에 도장 안내를 띄운다
+      try {
+        sessionStorage.setItem("stampBanner", JSON.stringify({
+          theater: theater, date: rec.date, film: rec.film, first: firstHere,
+          visitsHere: visitsHere, theaterCount: theaterCount, total: before.length + 1
+        }));
+      } catch (e) {}
+      location.href = "passport.html";
     }).catch(function (err) { msg.innerHTML = '<p class="err">' + Site.esc(Records.explain(err)) + "</p>"; });
   });
 })();
