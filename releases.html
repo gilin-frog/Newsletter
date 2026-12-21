@@ -361,7 +361,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
           <td class="c-cntry"><select id="fCountry" onchange="render()"><option value="">All</option></select></td>
           <td class="c-type"><select id="fType"    onchange="render()"><option value="">All</option></select></td>
           <td class="c-kw"><select id="fKeyword"  onchange="render()"><option value="">— 전체 장르 —</option></select></td>
-          <td class="c-st"><select id="fStatus"   onchange="render()"><option value="">All</option><option value="new">New</option><option value="re">Re-release</option></select></td>
+          <td class="c-st"><select id="fStatus"   onchange="render()"><option value="">All</option><option value="new">신작</option><option value="re">재개봉</option></select></td>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -461,9 +461,9 @@ function monthLabel(k){
     ? (k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0"))
     : k.toString().trim();
   var parts = str.match(/^(\d{4})-(\d{2})$/);
-  if(parts) return MONTH_NAMES[parseInt(parts[2])-1] + " " + parts[1];
+  if(parts) return parts[1] + "년 " + parseInt(parts[2]) + "월";
   var d = new Date(str);
-  if(!isNaN(d.getTime())) return MONTH_NAMES[d.getMonth()] + " " + d.getFullYear();
+  if(!isNaN(d.getTime())) return d.getFullYear() + "년 " + (d.getMonth()+1) + "월";
   return str;
 }
 
@@ -521,11 +521,11 @@ function loadSheetData(){
       }
     })
     .catch(function(err){ console.warn("Sheet 로드 실패:", err); })
-    .finally(function(){ buildArch(); buildFilters(); render(); });
+    .finally(function(){ _dataReady=true; updateMyTab(); buildArch(); buildFilters(); render(); });
 }
 
 var activeMain='r', activeWeek='2026-08';
-var sortKey='date', sortDir=1, myPicks={};
+var sortKey='date', sortDir=1, myPicks={}, _dataReady=false;
 var calYear, calMonth;
 var _renderCache = {};  // 월별 렌더링 캐시
 
@@ -601,7 +601,7 @@ function buildArch(){
       return '<div class="arch-dd-item'+(k===activeWeek?' on':'')+'" onclick="switchWk(\''+k+'\');closeArchDrop()">'+wLabel(k)+'</div>';
     }).join('');
     slot.innerHTML = '<div class="arch-more">'
-      +'<div class="arch-more-btn'+(activeInOlder?' on':'')+'" onclick="toggleArchDrop(event)">Previous months ▾</div>'
+      +'<div class="arch-more-btn'+(activeInOlder?' on':'')+'" onclick="toggleArchDrop(event)">지난 달 ▾</div>'
       +'<div class="arch-dropdown'+(archDropOpen?' open':'')+'">'+ddItems+'</div>'
       +'</div>';
   } else if(slot){
@@ -678,7 +678,7 @@ function titleHtml(m){
 }
 
 function filmRow(m,wk,idx,searching){
-  var rk=wk+'-'+idx, rt=m.runtime>0?m.runtime:'—', isMy=!!myPicks[rk];
+  var rk=pickId(m), rt=m.runtime>0?m.runtime:'—', isMy=!!myPicks[rk];
   var rc=m.pick&&isMy?'bothpick':m.pick?'epick':isMy?'mpick':'';
   var posterUrl = m.poster ? m.poster.replace(/['"[\]]/g,'').trim() : '';
   var poster = posterUrl
@@ -686,7 +686,7 @@ function filmRow(m,wk,idx,searching){
     : '<div class="poster-thumb"></div>';
   return '<tr class="'+rc+'">'
     +'<td class="poster-cell">'+poster+'</td>'
-    +'<td class="c-pick">'+(m.pick?'<span class="pbadge" title="추천">👍</span>':'')+'</td>'
+    +'<td class="c-pick">'+(m.pick?'<span class="pbadge" title="추천">💛</span>':'')+'</td>'
     +'<td class="c-mypick"><span class="mypick-btn '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></td>'
     +'<td class="c-rel dtcell">'+m.date+(searching?'<div class="week-src">'+wLabel(wk)+'</div>':'')+'</td>'
     +'<td class="c-title">'+titleHtml(m)+'</td>'
@@ -696,12 +696,12 @@ function filmRow(m,wk,idx,searching){
     +'<td class="c-cntry cntry-cell">'+m.country+'</td>'
     +'<td class="c-type"><span class="tpill">'+m.type+'</span></td>'
     +'<td class="c-kw"><div class="kwrap">'+m.keywords.map(function(k){return'<span class="kpill">'+k+'</span>';}).join('')+'</div></td>'
-    +'<td class="c-st"><span class="badge '+(m.status==='new'?'bnew':'bre')+'">'+(m.status==='new'?'NEW':'RE')+'</span></td>'
+    +'<td class="c-st"><span class="badge '+(m.status==='new'?'bnew':'bre')+'">'+(m.status==='new'?'신작':'재개봉')+'</span></td>'
     +'</tr>';
 }
 
 function filmCard(m,wk,idx,searching){
-  var rk=wk+'-'+idx, isMy=!!myPicks[rk], rt=m.runtime>0?m.runtime+'분':'—';
+  var rk=pickId(m), isMy=!!myPicks[rk], rt=m.runtime>0?m.runtime+'분':'—';
   var rc=m.pick&&isMy?'bothpick':m.pick?'epick':isMy?'mpick':'';
   var tInner=m.link
     ?'<a class="title-link" href="'+m.link+'" target="_blank" rel="noopener"><div class="tm">'+(m.titleKo||m.title)+' <span class="title-link-icon">↗</span></div><div class="ts">'+(m.titleKo?m.title:'')+'</div></a>'
@@ -715,7 +715,7 @@ function filmCard(m,wk,idx,searching){
     +'<div class="card-top" style="align-items:flex-start;">'
     + cardPoster
     +'<div class="card-title-wrap" style="flex:1;min-width:0;">'+tInner+'</div>'
-    +'<div class="card-actions">'+(m.pick?'<span class="pbadge" title="추천">👍</span>':'')
+    +'<div class="card-actions">'+(m.pick?'<span class="pbadge" title="추천">💛</span>':'')
     +'<span class="card-mypick '+(isMy?'on':'off')+'" onclick="toggleMy(\''+rk+'\')">'+(isMy?'★':'☆')+'</span></div></div>'
     +'<div class="card-dir"><span class="den">'+(m.dirKo||m.dirEn)+'</span>'+(m.dirKo&&m.dirEn?' <span class="dko">/ '+m.dirEn+'</span>':'')+'</div>'
     +'<div class="card-meta">'
@@ -725,7 +725,7 @@ function filmCard(m,wk,idx,searching){
     +'<div class="card-meta-item"><span class="card-meta-lbl">Type</span>'+m.type+'</div>'
     +'</div>'
     +'<div class="card-kw">'+m.keywords.map(function(k){return'<span class="kpill">'+k+'</span>';}).join('')+'</div>'
-    +'<div class="card-badges"><span class="badge '+(m.status==='new'?'bnew':'bre')+'">'+(m.status==='new'?'NEW':'RE')+'</span>'
+    +'<div class="card-badges"><span class="badge '+(m.status==='new'?'bnew':'bre')+'">'+(m.status==='new'?'신작':'재개봉')+'</span>'
     +(searching?'<span class="week-src-card">'+wLabel(wk)+'</span>':'')+'</div>'
     +'</div>';
 }
@@ -884,14 +884,38 @@ function savePicksLocal(){ try{ localStorage.setItem('mwb_picks',JSON.stringify(
 function loadPicksLocal(){ try{ return JSON.parse(localStorage.getItem('mwb_picks')||'{}'); }catch(e){ return {}; } }
 
 function toggleMy(rk){ myPicks[rk]=!myPicks[rk]; if(!myPicks[rk]) delete myPicks[rk]; invalidateCache(); updateMyTab(); render(); savePicksToFirebase(); }
-function updateMyTab(){ document.getElementById('cnt-m').textContent=Object.keys(myPicks).length; }
+// 내 Pick은 영화마다 바뀌지 않는 값(KOBIS 코드, 없으면 제목+개봉일)으로 저장한다.
+// 예전에는 '월-순서'로 저장해서, 영화가 추가되면 다른 영화를 가리키거나 사라졌다.
+function pickId(m){
+  if(m.movieCd) return 'cd:'+m.movieCd;
+  return 't:'+String(m.titleKo||m.title||'').toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3]/g,'')+'|'+(m.date||'');
+}
+function pickIndex(){
+  var out={};
+  Object.keys(WEEKS).forEach(function(wk){ (WEEKS[wk].movies||[]).forEach(function(m,idx){ out[pickId(m)]={m:m,wk:wk,idx:idx}; }); });
+  return out;
+}
+// 예전 형식('2026-12-3')의 키를 새 형식으로 바꾸고, 더 이상 영화를 찾을 수 없는 키는 지운다.
+function migratePicks(){
+  if(!_dataReady || !Object.keys(WEEKS).length) return;
+  var changed=false, next={};
+  Object.keys(myPicks).forEach(function(rk){
+    if(/^(cd|t):/.test(rk)){ next[rk]=true; return; }
+    var p=rk.split('-'), m=WEEKS[p[0]+'-'+p[1]] && WEEKS[p[0]+'-'+p[1]].movies[parseInt(p[2])];
+    if(m) next[pickId(m)]=true;
+    changed=true;
+  });
+  if(changed){ myPicks=next; savePicksLocal(); savePicksToFirebase(); }
+}
+function updateMyTab(){ migratePicks(); document.getElementById('cnt-m').textContent=Object.keys(myPicks).length; }
 
 function renderMyPicks(){
   var keys=Object.keys(myPicks);
   document.getElementById('mycnt').textContent=keys.length+' film'+(keys.length!==1?'s':'')+' saved';
   if(!keys.length){ document.getElementById('mybody').innerHTML=''; var cl=document.getElementById('mycardList'); if(cl)cl.innerHTML=''; document.getElementById('myEmpty').style.display='block'; return; }
   document.getElementById('myEmpty').style.display='none';
-  var rows=keys.map(function(rk){ var p=rk.split('-'),wk=p[0]+'-'+p[1],idx=parseInt(p[2]); var m=WEEKS[wk]&&WEEKS[wk].movies[idx]; if(!m)return''; return isMobile()?filmCard(m,wk,idx,true):filmRow(m,wk,idx,true); }).join('');
+  var ix=pickIndex();
+  var rows=keys.map(function(rk){ var e=ix[rk]; if(!e)return''; return isMobile()?filmCard(e.m,e.wk,e.idx,true):filmRow(e.m,e.wk,e.idx,true); }).join('');
   if(isMobile()){ document.getElementById('mybody').innerHTML=''; var cl=document.getElementById('mycardList'); if(cl)cl.innerHTML=rows; }
   else { document.getElementById('mybody').innerHTML=rows; var cl=document.getElementById('mycardList'); if(cl)cl.innerHTML=''; }
 }
@@ -1030,7 +1054,7 @@ function exportXL(){
 }
 function exportMyXL(){
   var keys=Object.keys(myPicks); if(!keys.length)return; var rows=[['Editor','Release','Title (EN)','Title (KO)','Cast','Director (EN)','Min','Country','Type','Keywords','Comment','Status','Month','Link']];
-  keys.forEach(function(rk){ var p=rk.split('-'),wk=p[0]+'-'+p[1],idx=parseInt(p[2]),m=WEEKS[wk]&&WEEKS[wk].movies[idx]; if(!m)return; rows.push(mkXLrow(m,wk,rk).slice(1)); });
+  var ix=pickIndex(); keys.forEach(function(rk){ var e=ix[rk]; if(!e)return; rows.push(mkXLrow(e.m,e.wk,rk).slice(1)); });
   var ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=[8,12,20,18,22,18,6,10,12,28,24,10,14,30].map(function(w){return{wch:w};}); var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'My Picks'); XLSX.writeFile(wb,'내picks.xlsx');
 }
 

@@ -151,3 +151,6 @@ tr.frow select { border: 1px solid #111; }
 .container th.c-mypick { white-space: nowrap; }
 .container .c-pick { width: 4% !important; }
 .container .c-mypick { width: 6% !important; }
+
+/* 월 탭: 한글 표기("2027년 2월")에 맞춰 Spoqa로 */
+.container .atab, .container .arch-more-btn, .container .arch-dd-item, .container .week-src, .container .week-src-card { font-family: var(--sans-k) !important; letter-spacing: 0 !important; }
