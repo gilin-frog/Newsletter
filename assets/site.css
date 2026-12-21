@@ -1,8 +1,10 @@
 /* 공통 디자인: 아카이브 · 각진 모서리 · 흑백 + 노랑 */
 @import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css");
+
 @import url("topbar.css");
+/* IBM Plex Mono: 사이트 안에 직접 둔 글꼴 파일 (assets/fonts) */
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600 700; font-display: swap; src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
 
 :root {
   --yellow: #FFD60A;
@@ -13,7 +15,7 @@
   --line: #111111;
   --soft: #D9D7CF;
   --sans: "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --mono: "IBM Plex Mono", "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, monospace;
+  --mono: "IBM Plex Mono", "Spoqa Han Sans Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
 html { -webkit-text-size-adjust: 100%; }
