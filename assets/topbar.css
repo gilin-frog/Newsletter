@@ -46,3 +46,5 @@
 .topbar :focus-visible { outline: 2px solid #FFD60A; outline-offset: 2px; }
 .topbar a.auth-setid, .topbar a.auth-id, .topbar .auth-bar button, .topbar .auth-bar a { display: inline-block; padding: 13px 4px; margin: -13px -4px; }
 .credits a { display: inline-block; padding: 15px 2px; margin: -15px -2px; }
+.credits { justify-content: space-between; }
+.credits .rp-foot { flex: none; background: transparent; border: 0; padding: 14px 0; margin: -14px 0; font: 700 12px "Spoqa Han Sans Neo", sans-serif; color: #0B0B0B; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

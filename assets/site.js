@@ -58,9 +58,30 @@ var Site = (function () {
     f.className = "credits";
     f.innerHTML = '<span>영화 정보: <a href="https://www.kobis.or.kr" target="_blank" rel="noopener">KOBIS</a> · ' +
       '<a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a><br>' +
-      'This product uses the TMDB API but is not endorsed or certified by TMDB.</span>';
+      'This product uses the TMDB API but is not endorsed or certified by TMDB.</span>' +
+      '<button type="button" class="rp-foot" data-report>오류 신고</button>';
     document.body.appendChild(f);
   }
+  // 오류 리포트: [data-report]를 누르면 필요한 파일(Firebase, records.js, report.js)을 불러와 창을 연다
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      if (document.querySelector('script[src="' + src + '"]')) return ok();
+      var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+  }
+  function openReport(el) {
+    var fb = "https://www.gstatic.com/firebasejs/9.23.0/firebase-";
+    var chain = window.firebase ? Promise.resolve() :
+      loadScript(fb + "app-compat.js").then(function () { return loadScript(fb + "auth-compat.js"); }).then(function () { return loadScript(fb + "firestore-compat.js"); });
+    chain.then(function () { return window.Records ? null : loadScript("assets/records.js"); })
+      .then(function () { return window.Report ? null : loadScript("assets/report.js?v=261222"); })
+      .then(function () { var d = el.dataset; Report.open({ film: d.film, theater: d.theater, date: d.date, time: d.time }, el); })
+      .catch(function () { alert("오류 리포트 창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요."); });
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-report]");
+    if (el) { e.preventDefault(); openReport(el); }
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", credits);
   else setTimeout(credits, 0);
   return { load: load, nowKST: nowKST, dayLabel: dayLabel, esc: esc, norm: norm, header: header };

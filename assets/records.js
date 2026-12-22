@@ -63,6 +63,20 @@ var Records = (function () {
     data.createdAt = now;
     return col().add(data).then(function (ref) { return ref.id; });
   }
+  // 오류 리포트: reports/{id} 에 남기고, 하루 개수는 users/{uid}/report_log/{날짜} 로 센다
+  function sendReport(data, day, perDay) {
+    if (!user) return Promise.reject(new Error("로그인이 필요해요."));
+    var log = db.collection("users").doc(user.uid).collection("report_log").doc(day);
+    return log.get().then(function (d) {
+      var n = d.exists ? (d.data().n || 0) : 0;
+      if (n >= perDay) { var e = new Error("limit"); e.code = "limit"; throw e; }
+      var b = db.batch();
+      b.set(db.collection("reports").doc(), Object.assign({ uid: user.uid, status: "새로", createdAt: firebase.firestore.FieldValue.serverTimestamp() }, data));
+      b.set(log, { n: n + 1 }, { merge: true });
+      return b.commit();
+    });
+  }
+  function currentUser() { init(); return user; }
   // 개봉 일정의 내 Pick: users/{uid}/picks/mypicks = { picks: {영화ID: true}, updatedAt }
   function picksRef() { return db.collection("users").doc(user.uid).collection("picks").doc("mypicks"); }
   function getPicks() { return picksRef().get().then(function (d) { return (d.exists && d.data().picks) || {}; }); }
@@ -203,7 +217,7 @@ var Records = (function () {
     });
   }
 
-  return { getPicks: getPicks, savePicks: savePicks, onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
+  return { sendReport: sendReport, currentUser: currentUser, getPicks: getPicks, savePicks: savePicks, onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
     PHRASES: PHRASES, SEND_PER_DAY: SEND_PER_DAY, recvOn: recvOn, setRecv: setRecv, inbox: inbox, markRead: markRead, dropRec: dropRec, sentToday: sentToday, sendRec: sendRec,
     getProfile: getProfile, setHandle: setHandle, checkHandle: checkHandle, normHandle: normHandle, nextChange: nextChange };
 })();
