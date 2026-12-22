@@ -163,6 +163,10 @@
     var q = new URLSearchParams({ date: s.date, theater: s.theater, film: s.title || s.name, time: s.start });
     var all = [s.format, s.info, s.title].concat(s.tags || []).join(" ");
     if (/35\s*mm/i.test(all)) q.set("format", "35mm");
+    else if (/IMAX/i.test(all)) q.set("format", "IMAX");
+    else if (/돌비|Dolby/i.test(all)) q.set("format", "Dolby");
+    else if (/Screen\s*X|스크린\s*X/i.test(all)) q.set("format", "ScreenX");
+    else if (/4DX/i.test(all)) q.set("format", "4DX");
     if (/GV/i.test(all)) q.set("gv", "1");
     return "checkin.html?" + q.toString();
   }

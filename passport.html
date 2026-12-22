@@ -189,7 +189,7 @@ body { background: var(--white); }
           var info = filmInfo[Site.norm(v.film)];
           var sub = info ? (info.director || []).join(", ") : "";
           var re = info && info.release_status === "재개봉";
-          var fmt = '<span class="tag">' + (v.format === "35mm" ? "필름상영" : "디지털") + "</span>" + (v.gv ? '<span class="tag">GV</span>' : "");
+          var fmt = '<span class="tag">' + (v.format === "35mm" ? "필름상영" : (v.format || "디지털")) + "</span>" + (v.gv ? '<span class="tag">GV</span>' : "");
           return '<tr data-id="' + v.id + '" title="눌러서 고치기"><td class="mono">' + v.no + '</td><td class="mono">' + dot(v.date) + "</td><td>" + Site.esc(v.theater) +
             "</td><td><strong>" + Site.esc(v.film) + "</strong>" + (sub || re ? '<div class="hint">' + Site.esc(sub) + (re ? ' <span class="tag">재개봉</span>' : "") + "</div>" : "") + "</td><td>" + fmt +
             '</td><td class="mono">' + (v.rating ? (+v.rating).toFixed(1) : "-") + '</td><td class="q">' + Site.esc(v.note || "") + "</td></tr>";

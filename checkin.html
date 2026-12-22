@@ -35,6 +35,13 @@ form { display: grid; gap: 18px; }
 .done .tx .h { font-size: 18px; font-weight: 700; line-height: 1.3; }
 .done .tx .m { font: 400 13px var(--sans); color: var(--gray); }
 .err { border: 2px solid #B42318; color: #B42318; padding: 10px 12px; font-size: 13px; }
+/* 상영 형태 6가지는 3칸씩 두 줄, GV는 따로 */
+.seg.fmts { display: grid; grid-template-columns: repeat(3, 1fr); }
+.seg.fmts button { border-left: 2px solid var(--black); }
+.seg.fmts button:nth-child(3n+1) { border-left: 0; }
+.seg.fmts button:nth-child(n+4) { border-top: 2px solid var(--black); }
+.seg.gvrow { margin-top: 8px; width: max-content; }
+.seg.gvrow button { padding: 0 18px; }
 </style>
 </head>
 <body>
@@ -61,7 +68,7 @@ form { display: grid; gap: 18px; }
   var NEW = "__new__";
   var data = { theaters: [], shows: [], films: [], visits: [] };
   var f = { date: q.get("date") || now.date, theater: q.get("theater") || "", film: q.get("film") || "", time: q.get("time") || "",
-            format: q.get("format") === "35mm" ? "35mm" : "디지털", gv: q.get("gv") === "1", rating: 0, note: "" };
+            format: ["35mm", "IMAX", "Dolby", "ScreenX", "4DX"].indexOf(q.get("format")) >= 0 ? q.get("format") : "디지털", gv: q.get("gv") === "1", rating: 0, note: "" };
 
   var pub = Promise.all([
     Site.load("theaters").catch(function () { return []; }),
@@ -115,9 +122,9 @@ form { display: grid; gap: 18px; }
         '<input class="input" id="film" list="filmlist" placeholder="영화 제목" value="' + Site.esc(f.film) + '">' +
         '<datalist id="filmlist">' + titles.map(function (t) { return '<option value="' + Site.esc(t) + '">'; }).join("") + "</datalist>" +
         (shows.length ? '<span class="hint">그날 이 극장 상영작이에요. 누르면 바로 채워집니다.</span>' : "") + "</div>" +
-      '<fieldset class="field" style="border:0"><legend>상영 형태</legend><div class="seg">' +
-        ["디지털", "35mm"].map(function (x) { return '<button type="button" data-format="' + x + '" class="' + (f.format === x ? "on" : "") + '">' + x + "</button>"; }).join("") +
-        '<button type="button" data-gv class="' + (f.gv ? "on" : "") + '">with GV</button></div></fieldset>' +
+      '<fieldset class="field" style="border:0"><legend>상영 형태</legend><div class="seg fmts">' +
+        ["디지털", "35mm", "IMAX", "Dolby", "ScreenX", "4DX"].map(function (x) { return '<button type="button" data-format="' + x + '" class="' + (f.format === x ? "on" : "") + '">' + x + "</button>"; }).join("") +
+        '</div><div class="seg gvrow"><button type="button" data-gv class="' + (f.gv ? "on" : "") + '">with GV</button></div></fieldset>' +
       '<fieldset class="field" style="border:0"><legend>별점</legend><div class="stars">' +
         [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rate="' + n + '" aria-label="' + n + '점" class="' + (n <= f.rating ? "on" : n - 0.5 === f.rating ? "half" : "") + '">' + n + "</button>"; }).join("") +
         '<span class="rate-val">' + (f.rating ? f.rating.toFixed(1) : "") + "</span>" +
