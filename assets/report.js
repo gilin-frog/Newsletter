@@ -23,7 +23,7 @@ var Report = (function () {
   var st = null, root = null, listening = false;
 
   function esc(s) { return Site.esc(s); }
-  function thisPage() { return FILE_PAGE[location.pathname.split("/").pop()] || "기타"; }
+  function thisPage() { return FILE_PAGE[location.pathname.split("/").pop() || "index.html"] || "기타"; }
   function device() {
     var u = navigator.userAgent;
     var os = /iPhone|iPad/.test(u) ? "iPhone" : /Android/.test(u) ? "Android" : /Mac OS X/.test(u) ? "Mac" : /Windows/.test(u) ? "Windows" : "기타";

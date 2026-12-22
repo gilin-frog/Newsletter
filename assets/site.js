@@ -74,7 +74,7 @@ var Site = (function () {
     var chain = window.firebase ? Promise.resolve() :
       loadScript(fb + "app-compat.js").then(function () { return loadScript(fb + "auth-compat.js"); }).then(function () { return loadScript(fb + "firestore-compat.js"); });
     chain.then(function () { return window.Records ? null : loadScript("assets/records.js?v=261222d"); })
-      .then(function () { return window.Report ? null : loadScript("assets/report.js?v=261222"); })
+      .then(function () { return window.Report ? null : loadScript("assets/report.js?v=261222b"); })
       .then(function () { var d = el.dataset; Report.open({ film: d.film, theater: d.theater, date: d.date, time: d.time }, el); })
       .catch(function () { alert("오류 리포트 창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요."); });
   }
