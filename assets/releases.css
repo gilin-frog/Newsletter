@@ -23,7 +23,7 @@ body { background: var(--bg2); font-family: var(--sans-k); }
 /* 숫자·영문 라벨은 IBM Plex Mono */
 .container th, .container .dtcell, .container .c-rt, .container .atab, .container .arch-more-btn,
 .container .arch-dd-item, .container .mast-date, .container .cal-day-num, .container .cal-dow,
-.container .mtab-cnt, .container .scope-lbl span { font-family: var(--mono-k) !important; }
+.container .mtab-cnt { font-family: var(--mono-k) !important; }
 
 /* 머리: 어두운 상자 → 흰 바탕 + 검은 굵은 제목 */
 .mast { background: #FFFFFF; padding: 28px 36px 0; border-bottom: 2px solid #111; }
@@ -58,7 +58,6 @@ body { background: var(--bg2); font-family: var(--sans-k); }
 .sbar, .fest-toolbar { background: var(--bg2); border-bottom: 1px solid #111; }
 .sbar input, .fest-toolbar input { border: 2px solid #111; padding: 9px 12px; }
 .sbar input:focus, .fest-toolbar input:focus { border-color: #111; outline: 3px solid var(--y); }
-.scope-lbl span { color: #111; background: var(--y); padding: 0 4px; }
 .cbtn { border: 2px solid #111; font-weight: 700; }
 .cbtn-g { background: var(--y); color: #111; }
 .cbtn-g:hover { background: #111; color: var(--y); }
@@ -143,11 +142,7 @@ tr.frow select { border: 1px solid #111; }
 .ts { font-family: var(--sans-k) !important; color: var(--text2); }
 .den { font-weight: 500; }
 
-/* "Showing December 2026" 표시 숨김 */
-.container .scope-lbl { display: none !important; }
 
-/* 엑셀 다운로드 버튼 숨김 (이번 주 개봉, 내 picks) */
-.container button[onclick^="exportXL"], .container button[onclick^="exportMyXL"] { display: none !important; }
 .container th.c-mypick { white-space: nowrap; }
 .container .c-pick { width: 4% !important; }
 .container .c-mypick { width: 6% !important; }

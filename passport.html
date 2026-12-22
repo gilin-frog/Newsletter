@@ -32,7 +32,6 @@ body { background: var(--white); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
 .stats > div { padding: 14px 14px 16px; border-left: 1px solid var(--black); }
 .stats > div:first-child { border-left: 0; padding-left: 0; }
-.stats > div.y { background: var(--yellow); }
 .stats .l { font: 700 12px var(--sans); }
 .stats .v { font-size: 40px; font-weight: 700; margin-top: 4px; font-family: var(--mono); }
 .stats .v small { font-size: 16px; font-weight: 400; font-family: var(--sans); }
@@ -54,10 +53,6 @@ body { background: var(--white); }
 .ledger tr[data-id]:hover td { background: var(--paper); }
 .ledger .mono { font: 400 13px var(--mono); }
 .ledger .q { color: var(--gray); }
-.fmt { font: 600 11px var(--mono); padding: 3px 6px; white-space: nowrap; display: inline-block; margin: 0 4px 4px 0; }
-.fmt.film { background: var(--yellow); border: 1px solid var(--black); }
-.fmt.gv { background: var(--black); color: var(--white); }
-.fmt.dg { font-weight: 400; padding-left: 0; }
 .empty { border: 2px dashed #8A8A8A; padding: 32px; text-align: center; color: var(--gray); }
 @media (max-width: 640px) {
   .page { padding-top: 24px; gap: 36px; }
@@ -206,8 +201,6 @@ body { background: var(--white); }
 
   document.addEventListener("change", function (e) { if (e.target.id === "yearSel") { year = e.target.value; render(); } });
   document.addEventListener("click", function (e) {
-    var y = e.target.closest("[data-year]");
-    if (y) { year = y.dataset.year; render(); return; }
     var row = e.target.closest("tr[data-id]");
     if (row) location.href = "checkin.html?id=" + encodeURIComponent(row.dataset.id);
   });

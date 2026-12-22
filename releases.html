@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>이번 주에 뭐볼까...</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -65,8 +64,6 @@ body { font-family:Helvetica,Arial,sans-serif; background:var(--bg2); min-height
 .sbar { display:flex; gap:8px; padding:14px 36px; background:var(--bg2); border-bottom:.5px solid var(--border); align-items:center; flex-wrap:wrap; }
 .sbar input { flex:1; min-width:220px; font-size:14px; padding:7px 12px; border:.5px solid var(--border2); border-radius:var(--radius); background:var(--bg); color:var(--text); font-family:Helvetica,Arial,sans-serif; outline:none; }
 .sbar input:focus { border-color:var(--gold); }
-.scope-lbl { font-size:12px; color:var(--text3); white-space:nowrap; }
-.scope-lbl span { color:var(--gold); font-weight:600; }
 .cbtn { font-size:13px; font-weight:600; padding:7px 16px; border:none; border-radius:var(--radius); cursor:pointer; font-family:Helvetica,Arial,sans-serif; letter-spacing:.04em; white-space:nowrap; }
 .cbtn-g { background:var(--gold); color:var(--dark); }
 .cbtn-g:hover { background:#b5953e; }
@@ -261,7 +258,6 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   .atab { font-size:11px; padding:7px 10px; }
   .sbar { padding:10px 16px; flex-direction:column; align-items:stretch; }
   .sbar input { min-width:unset; width:100%; }
-  .scope-lbl { display:none; }
   .twrap { padding:0; overflow-x:unset; }
   .foot { padding:10px 16px 14px; flex-direction:column; align-items:flex-start; gap:6px; }
   table { display:none; }
@@ -334,8 +330,6 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   <div class="sbar">
     <button class="cbtn cbtn-o" id="backBtn" onclick="clearSearch()" style="display:none;">← 달력으로</button>
     <input id="srch" placeholder="검색" oninput="onSrchInput()">
-    <span class="scope-lbl" id="scopeLabel"></span>
-    <button class="cbtn cbtn-g" onclick="exportXL()">↓ Excel</button>
   </div>
   <div class="twrap">
     <table>
@@ -430,7 +424,6 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   </div>
   <div class="foot">
     <span id="mycnt"></span>
-    <button class="cbtn cbtn-g" onclick="exportMyXL()">↓ Export my picks</button>
   </div>
 </div>
 
@@ -445,6 +438,8 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
 <script>
 var WEEKS = {};
 
+// 영화제 탭은 숨겨 둔 상태: 숨긴 동안은 구글 시트를 부르지 않는다 (다시 켜려면 true)
+var FEST_ON = false;
 var SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxU_SAo1iLpB1oBcZQYdzzB0dXYYVed57eq07AtHfmoLsgQvuY3eFQACBV06_Vdv0wmnQ/exec";
 // 영화 목록은 Obsidian vault에서 자동으로 만들어지는 파일을 읽음 (영화제는 아직 구글 시트)
 var VAULT_DATA_URL = "data/newsletter_compat.json";
@@ -473,7 +468,7 @@ function loadSheetData(){
   // 영화: vault 데이터 / 영화제: 구글 시트 (시트가 실패해도 영화 목록은 표시)
   Promise.all([
     fetch(VAULT_DATA_URL + "?t=" + Date.now()).then(function(r){ return r.json(); }),
-    fetch(SHEET_API_URL).then(function(r){ return r.json(); }).catch(function(){ return null; })
+    FEST_ON ? fetch(SHEET_API_URL).then(function(r){ return r.json(); }).catch(function(){ return null; }) : Promise.resolve(null)
   ])
     .then(function(res){
       var data = res[0];
@@ -785,9 +780,6 @@ function render(){
   var cacheKey = activeWeek+'|'+q+'|'+gc+'|'+gt+'|'+gk+'|'+gs+'|'+sortKey+'|'+sortDir+'|'+isMob;
 
   var data=getFilt();
-  document.getElementById('scopeLabel').innerHTML=searching
-    ?'Searching <span>all months</span> · '+data.length+' result'+(data.length!==1?'s':'')
-    :'Showing <span>'+wLabel(activeWeek)+'</span>';
   if(WEEKS[activeWeek]) document.getElementById('cnt-r').textContent=WEEKS[activeWeek].movies.length;
   var noRes=document.getElementById('nores');
   if(!data.length){ document.getElementById('tbody').innerHTML=''; document.getElementById('cardList').innerHTML=''; noRes.style.display='block'; return; }
@@ -1094,19 +1086,6 @@ function srt(k){
   document.querySelectorAll('.si').forEach(function(i){i.textContent='↕';});
   var el=document.getElementById('s-'+k); if(el){el.closest('th').classList.add('srt');el.textContent=sortDir===1?'↑':'↓';} render();
 }
-function mkXLrow(m,wk,rk){ return [m.pick?'PICK':'',myPicks[rk]?'★':'',m.date,m.title,m.titleKo,m.cast,m.dirEn,m.dirKo,m.runtime||'',m.country,m.type,m.keywords.join(' | '),m.comment||'',m.status==='new'?'New':'Re-release',wLabel(wk),m.link||'']; }
-function exportXL(){
-  var data=getFilt(); var rows=[['추천','My Pick','Release','Title (EN)','Title (KO)','Cast','Director (EN)','Director (KO)','Min','Country','Type','Keywords','Comment','Status','Month','Link']];
-  data.forEach(function(m){ var wk=m._week||activeWeek,idx=m._idx!==undefined?m._idx:0; rows.push(mkXLrow(m,wk,wk+'-'+idx)); });
-  var ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=[8,6,12,20,18,22,18,16,6,10,12,28,24,10,14,30].map(function(w){return{wch:w};}); var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Films'); XLSX.writeFile(wb,'이번주뭐볼까.xlsx');
-}
-function exportMyXL(){
-  var keys=Object.keys(myPicks); if(!keys.length)return; var rows=[['Editor','Release','Title (EN)','Title (KO)','Cast','Director (EN)','Min','Country','Type','Keywords','Comment','Status','Month','Link']];
-  var ix=pickIndex(); keys.forEach(function(rk){ var e=ix[rk]; if(!e)return; rows.push(mkXLrow(e.m,e.wk,rk).slice(1)); });
-  var ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=[8,12,20,18,22,18,6,10,12,28,24,10,14,30].map(function(w){return{wch:w};}); var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'My Picks'); XLSX.writeFile(wb,'내picks.xlsx');
-}
-
-/* POSTER LIGHTBOX */
 function openLb(url, title){
   var hiRes = url.replace('/w185/', '/w500/');
   document.getElementById('lbImg').src = hiRes;
