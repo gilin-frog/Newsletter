@@ -51,14 +51,12 @@ var Site = (function () {
   }
 
   // 모든 페이지 맨 아래 데이터 출처 (TMDB 약관상 출처 문구 필수)
-  // 로고는 assets/tmdb-logo.svg 파일이 있으면 보이고, 없으면 숨는다.
   function credits() {
     if (document.getElementById("credits")) return;
     var f = document.createElement("footer");
     f.id = "credits";
     f.className = "credits";
-    f.innerHTML = '<img src="assets/tmdb-logo.svg" alt="TMDB" onerror="this.remove()">' +
-      '<span>영화 정보: <a href="https://www.kobis.or.kr" target="_blank" rel="noopener">KOBIS</a> · ' +
+    f.innerHTML = '<span>영화 정보: <a href="https://www.kobis.or.kr" target="_blank" rel="noopener">KOBIS</a> · ' +
       '<a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a><br>' +
       'This product uses the TMDB API but is not endorsed or certified by TMDB.</span>';
     document.body.appendChild(f);
