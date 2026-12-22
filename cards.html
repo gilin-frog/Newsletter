@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>카드 보관함 · 이번 주에 뭐볼까...</title>
-<link rel="stylesheet" href="assets/site.css?v=261222b">
+<link rel="stylesheet" href="assets/site.css?v=261222c">
 <style>
 body { background: var(--white); }
 .page { max-width: 1200px; padding-top: 40px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -25,6 +25,14 @@ body { background: var(--white); }
 .mini .bd { padding: 12px; display: grid; gap: 4px; }
 .mini .t { font-size: 17px; font-weight: 700; word-break: keep-all; }
 .meta { font: 400 13px var(--sans); color: #3D3D3D; }
+/* 261222: 가운뎃점 대신 줄 나눔과 작은 이름표 */
+.meta .m0 { font: 400 13px var(--mono); color: var(--black); }
+.meta .m1 { font: 700 14px var(--sans); color: var(--black); margin-top: 2px; }
+.meta .m2 { font-size: 13px; color: var(--gray); }
+.meta .mt { margin-top: 8px; }
+.meta .kv { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.meta .kv span { display: block; font-size: 11px; color: var(--gray); }
+.links .lbl { font-size: 12px; color: var(--gray); margin-right: 10px; }
 .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .tabs { display: flex; flex-wrap: wrap; border: 2px solid var(--black); }
 .tabs button { min-height: 42px; padding: 0 16px; border-left: 2px solid var(--black); background: var(--white); font-size: 14px; }
@@ -44,7 +52,7 @@ body { background: var(--white); }
 .links { font: 400 13px var(--sans); line-height: 1.8; }
 .links button { font: 400 13px var(--sans); text-decoration: underline; text-underline-offset: 2px; margin-right: 8px; text-align: left; }
 /* 261222: 작은 링크는 누르는 영역만 넓힘, 빈 아래 칸 숨김 */
-.links button, .links a { padding: 12px 0; margin: -12px 0; }
+.links button, .links a { padding: 12px 0; margin: -12px 12px -12px 0; }
 .links a { display: inline-block; }
 .card .ft:empty { display: none; }
 .links button b { font-weight: 700; font-family: var(--mono); font-size: 12px; }
@@ -101,6 +109,10 @@ body { background: var(--white); }
   });
 
   function pad(n, w) { return String(n).padStart(w || 2, "0"); }
+  function kv(rows) {
+    rows = rows.filter(function (r) { return r[1]; });
+    return '<div class="kv">' + rows.map(function (r) { return '<div><span>' + Site.esc(r[0]) + "</span>" + Site.esc(r[1]) + "</div>"; }).join("") + "</div>";
+  }
   function add(c) { c.links = []; cards.push(c); byId[c.id] = c; return c; }
   function link(a, b) { if (a && b && a.links.indexOf(b.id) < 0) a.links.push(b.id); if (a && b && b.links.indexOf(a.id) < 0) b.links.push(a.id); }
 
@@ -117,7 +129,8 @@ body { background: var(--white); }
     Object.keys(want).sort().forEach(function (k, i) {
       var f = want[k];
       var c = add({ id: "F" + pad(i + 1, 3), kind: "영화", title: f.title_ko || f.id,
-        meta: [f.release_kr ? f.release_kr.replace(/-/g, ".") + (f.release_status === "재개봉" ? " 재개봉" : " 개봉") : (f.release_month || ""), f.runtime ? f.runtime + "MIN" : "", (f.country || []).join("/")].filter(Boolean).join(" · "),
+        meta: [f.release_kr || f.release_month || "", f.runtime ? f.runtime + "분" : "", (f.country || []).join("/")].filter(Boolean).join(" "),
+        mh: kv([[f.release_status === "재개봉" ? "재개봉" : "개봉", f.release_kr ? f.release_kr.replace(/-/g, ".") : (f.release_month || "")], ["상영시간", f.runtime ? f.runtime + "분" : ""], ["국가", (f.country || []).join(", ")]]),
         note: (f.sections || {})["한줄 소개"] || "", tags: (f.tags || []).map(function (t) { return "#" + t; }).join(" "), poster: f.poster, src: f });
       filmCards[Site.norm(c.title)] = c;
       (f.director || []).forEach(function (d) { (people[d] = people[d] || []).push(c); });
@@ -135,13 +148,15 @@ body { background: var(--white); }
     tnames.sort().forEach(function (n, i) {
       var t = pub.theaters.filter(function (x) { return (x.name || x.id) === n; })[0] || {};
       theaterCards[n] = add({ id: "T" + pad(i + 1), kind: "극장", title: n,
-        meta: [t.area, (t.tags || [])[0]].filter(Boolean).join(" · ") || "직접 추가한 극장",
+        meta: [t.area, (t.tags || [])[0]].filter(Boolean).join(" ") || "직접 추가한 극장",
+        mh: t.area ? '<div class="m1">' + Site.esc(t.area) + '</div>' + ((t.tags || [])[0] ? '<div class="m2">' + Site.esc(t.tags[0]) + "</div>" : "") : '<div class="m2">직접 추가한 극장</div>',
         note: (t.sections || {})["극장 소개"] || "", tags: visited[n] ? visited[n] + "회 방문" : "" });
     });
 
     pub.programs.slice().sort(function (a, b) { return (a.start || "").localeCompare(b.start || ""); }).forEach(function (p, i) {
       var c = add({ id: "P" + pad(i + 1), kind: "특별전", title: p.title || p.id,
-        meta: [(p.start || "").slice(5).replace("-", ".") + "–" + (p.end ? p.end.slice(5).replace("-", ".") : ""), (p.theaters || []).join(", ")].join(" · "),
+        meta: [(p.start || "") + " " + (p.end || ""), (p.theaters || []).join(" ")].join(" "),
+        mh: '<div class="m0">' + Site.esc((p.start || "").slice(5).replace("-", ".")) + (p.end ? " – " + Site.esc(p.end.slice(5).replace("-", ".")) : "부터") + '</div><div class="m1">' + Site.esc((p.theaters || []).join(", ")) + "</div>",
         note: (p.sections || {})["소개"] || "", tags: (p.features || []).map(function (t) { return "#" + t; }).join(" ") });
       (p.theaters || []).forEach(function (n) { link(c, theaterCards[n]); });
       (p.films || []).forEach(function (id) { var f = pub.films.filter(function (x) { return x.id === id; })[0]; if (f) link(c, filmCards[Site.norm(f.title_ko || f.id)]); });
@@ -149,7 +164,8 @@ body { background: var(--white); }
 
     visits.forEach(function (v) {
       var c = add({ id: v.no, kind: "관람 기록", title: v.film,
-        meta: [v.date.replace(/-/g, "."), v.theater, v.format === "35mm" ? "35mm" : "", v.gv ? "with GV" : ""].filter(Boolean).join(" · "),
+        meta: [v.date, v.theater, v.format === "35mm" ? "필름상영" : "디지털", v.gv ? "GV" : ""].filter(Boolean).join(" "),
+        mh: '<div class="m0">' + Site.esc(v.date.replace(/-/g, ".")) + '</div><div class="m1">' + Site.esc(v.theater) + '</div><div class="mt"><span class="tag">' + (v.format === "35mm" ? "필름상영" : "디지털") + "</span>" + (v.gv ? '<span class="tag">GV</span>' : "") + "</div>",
         note: v.note || "", tags: v.rating ? "★ " + (+v.rating).toFixed(1) : "", visit: v });
       link(c, theaterCards[v.theater]);
       link(c, filmCards[Site.norm(v.film)]);
@@ -161,7 +177,7 @@ body { background: var(--white); }
 
   function mini(c, first) {
     return '<button type="button" class="mini' + (first ? " y" : "") + '" data-go="' + c.id + '"><div class="hd"><b>' + c.id + '</b><span class="kind">' + c.kind + "</span></div>" +
-      '<div class="bd"><div class="t">' + Site.esc(c.title) + '</div><div class="meta">' + Site.esc(c.meta) + "</div></div></button>";
+      '<div class="bd"><div class="t">' + Site.esc(c.title) + '</div><div class="meta">' + (c.mh || Site.esc(c.meta)) + "</div></div></button>";
   }
   function renderChain() {
     var last = cards.filter(function (c) { return c.kind === "관람 기록"; }).pop();
@@ -173,7 +189,7 @@ body { background: var(--white); }
     if (film) chain.push(film);
     if (film) { var d = film.links.map(function (id) { return byId[id]; }).filter(function (c) { return c.kind === "사람"; })[0]; if (d) chain.push(d); }
     if (th) chain.push(th);
-    el.innerHTML = '<div class="chain-l">최근 관람 줄기 · ' + Site.esc(last.title) + '</div><div class="chain">' +
+    el.innerHTML = '<div class="chain-l">최근 관람 줄기</div><div class="chain">' +
       chain.map(function (c, i) { return '<div class="lk">' + (i ? '<div class="bar" aria-hidden="true"><i></i></div>' : "") + mini(c, i === 0) + "</div>"; }).join("") + "</div>";
   }
 
@@ -201,8 +217,8 @@ body { background: var(--white); }
     var links = c.links.map(function (id) { var o = byId[id]; return '<button type="button" data-go="' + id + '"><b>' + id + "</b> " + Site.esc(o.title) + "</button>"; }).join("");
     return '<article class="card' + (c.kind === "관람 기록" ? " visit" : "") + '" id="card-' + c.id + '"><div class="hd"><b>' + c.id + '</b><span class="kind">' + c.kind + "</span></div>" +
       '<div class="bd">' + (c.poster ? '<div class="poster" style="background-image:url(\'' + Site.esc(c.poster) + '\')"></div>' : "") +
-      "<h2>" + Site.esc(c.title) + '</h2><div class="meta">' + Site.esc(c.meta) + "</div>" + (c.note ? '<p class="note">' + Site.esc(c.note) + "</p>" : "") + "</div>" +
-      '<div class="ft">' + (links ? '<div class="links">→ ' + links + "</div>" : "") + (c.tags ? '<div class="tags">' + Site.esc(c.tags) + "</div>" : "") +
+      "<h2>" + Site.esc(c.title) + '</h2><div class="meta">' + (c.mh || Site.esc(c.meta)) + "</div>" + (c.note ? '<p class="note">' + Site.esc(c.note) + "</p>" : "") + "</div>" +
+      '<div class="ft">' + (links ? '<div class="links"><span class="lbl">연결</span>' + links + "</div>" : "") + (c.tags ? '<div class="tags">' + Site.esc(c.tags) + "</div>" : "") +
       (c.visit ? '<div class="links"><a href="checkin.html?id=' + encodeURIComponent(c.visit.id) + '">고치기</a></div>' : "") + "</div></article>";
   }
 

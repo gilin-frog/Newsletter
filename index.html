@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘 극장에서 · 이번 주에 뭐볼까...</title>
 <meta name="description" content="서울 독립·예술영화관의 오늘 상영 회차를 한눈에.">
-<link rel="stylesheet" href="assets/site.css?v=261222b">
+<link rel="stylesheet" href="assets/site.css?v=261222c">
 <style>
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); margin: 16px 0 12px; background: var(--white); }
 .day { padding: 8px 0; text-align: center; border-left: 1px solid var(--line); }
@@ -37,8 +37,8 @@
 .fr .wh { margin: 0; }
 .fr .bk { font-family: var(--sans); font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); padding: 4px 7px; white-space: nowrap; }
 .fr .bk:hover { background: var(--yellow); }
-.bk.ck, .show .bk.ck { background: var(--black); color: var(--yellow); border-color: var(--black); }
-.bk.ck:hover, .show .bk.ck:hover { background: var(--yellow); color: var(--black); }
+.bk.ck, .show .bk.ck { background: var(--white); color: var(--black); border: 2px solid var(--black); }
+.bk.ck:hover, .show .bk.ck:hover { background: var(--yellow); }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 13px; }
 .opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .opts input { accent-color: var(--black); width: 15px; height: 15px; }
@@ -53,7 +53,21 @@
 .hour { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
 .hour span { font-family: var(--mono); font-size: 12px; font-weight: 600; background: var(--black); color: var(--white); padding: 1px 6px; }
 .hour::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
-.show { display: grid; grid-template-columns: 64px 40px 1fr auto; gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--soft); }
+/* 261222 회차를 종이 티켓처럼: 시각 칸 | 절취선 | 영화 */
+.show { display: grid; grid-template-columns: 84px 40px 1fr auto; column-gap: 14px; align-items: start; background: var(--white); border: 1px solid var(--black); margin-top: 10px; }
+.show .tm { position: relative; align-self: stretch; padding: 12px 0 12px 12px; border-right: 2px dashed var(--black); }
+.show .tm::before, .show .tm::after { content: ""; position: absolute; right: -8px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper, #F5F4EF); border: 1px solid var(--black); }
+.show .tm::before { top: -8px; } .show .tm::after { bottom: -8px; }
+.show .tm em { display: block; font-style: normal; font-family: var(--sans); font-size: 11px; font-weight: 700; margin-top: 6px; }
+.show.playing .tm { background: var(--yellow); }
+.show .ps { margin: 12px 0; }
+.show > div:nth-child(3) { padding: 12px 0; }
+.show .bk { align-self: center; margin-right: 12px; border: 2px solid var(--black) !important; }
+.show .sc { font-size: 12px; color: var(--gray); }
+.prog-sum { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; background: var(--yellow); border: 0; font: 400 14px var(--sans); color: var(--black); text-align: left; cursor: pointer; }
+.prog-sum span span { font-size: 13px; }
+.prog-sum .pt { font-weight: 700; flex: none; }
+.prog-list { display: grid; gap: 8px; margin-top: 8px; }
 .show.past { opacity: .38; }
 .show .tm { font-family: var(--mono); font-size: 20px; font-weight: 600; line-height: 1.1; }
 .show .tm small { display: block; font-size: 11px; font-weight: 400; color: var(--gray); margin-top: 3px; }
@@ -84,7 +98,7 @@
 @media (max-width: 560px) {
   .thinfo { padding-left: 0; }
   .head h1 { font-size: 26px; }
-  .show { grid-template-columns: 52px 1fr auto; }
+  .show { grid-template-columns: 76px 1fr auto; }
   .show .ps { display: none; }
   .show .tm { font-size: 17px; }
   .prog { grid-template-columns: 1fr; gap: 4px; }
@@ -157,6 +171,7 @@
     var f = (s.format || "").replace(/#/g, "").trim();
     var label = (String(s.title || "").match(/^\s*\[([^\]]+)\]/) || [])[1];
     if (!f || /^(디지털|2D|DCP|digital)$/i.test(f) || COVERED.test(f)) f = "";
+    if (/35\s*mm|16\s*mm|필름/i.test(f + " " + (label || ""))) { f = "필름상영"; if (label && /35\s*mm|16\s*mm|필름/i.test(label)) label = ""; }
     return [label, f].filter(Boolean);
   }
 
@@ -251,12 +266,12 @@
         '<div><div class="ti">' + Site.esc(g.name) + '</div><div class="wh">' + g.shows.length + "회 · " + Site.esc(ths.join(", ")) + "</div></div></div>" +
         g.shows.map(function (s) {
           var past = isToday && s.start < now.time;
-          var tags = s.tags.map(function (t) { return '<span class="tag y">' + t + "</span>"; }).join("") +
+          var tags = s.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") +
             showFormat(s).map(function (x) { return '<span class="tag">' + Site.esc(x) + "</span>"; }).join("") +
-            (progOf(s) ? '<span class="tag k">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
+            (progOf(s) ? '<span class="tag">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
           return '<div class="fr' + (past && !notOver(s) ? " past" : "") + '"><span class="tm">' + Site.esc(s.start) + "</span>" +
             '<span class="wh"><b>' + Site.esc(s.theater) + "</b>" + (s.screen ? " · " + Site.esc(s.screen) : "") + (tags ? " " + tags : "") + "</span>" +
-            (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매 →</a>' : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크 →</a>' : "<span></span>") + "</div>";
+            (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매</a>' : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크</a>' : "<span></span>") + "</div>";
         }).join("") + "</section>";
     }).join("");
   }
@@ -300,13 +315,18 @@
       var match = state.theater ? th.indexOf(state.theater) >= 0 : true;
       return on && match;
     });
-    document.getElementById("progs").innerHTML = progs.map(function (p) {
+    var progHTML = progs.map(function (p) {
       var url = progLink(p);
       var href = url ? ' href="' + Site.esc(url) + '" target="_blank" rel="noopener"' : "";
       return "<a class=\"prog\"" + href + '><span class="k">' + Site.esc(p.kind || "특별전") + "</span>" +
         '<span><span class="t">' + Site.esc(p.title || p.id) + '</span> <span class="w">' + Site.esc((p.theaters || []).join(", ")) + "</span></span>" +
         '<span class="d">' + (p.end ? "~ " + Site.esc(p.end.slice(5).replace("-", ".")) : "진행 중") + "</span></a>";
     }).join("");
+    // 특별전은 한 줄로 접어 두고, 누르면 펼친다
+    document.getElementById("progs").innerHTML = !progs.length ? "" :
+      '<button type="button" class="prog-sum" data-progs aria-expanded="' + (state.progOpen ? "true" : "false") + '"><span><b>진행 중인 특별전 ' + progs.length + "개</b> <span>" +
+      Site.esc(progs[0].title || progs[0].id) + (progs.length > 1 ? " 외" : "") + '</span></span><span class="pt">' + (state.progOpen ? "접기" : "펼치기") + "</span></button>" +
+      (state.progOpen ? '<div class="prog-list">' + progHTML + "</div>" : "");
     // 회차가 특별전 상영작인지: 같은 극장 + 특별전 제목·상영작·메모에 영화 제목이 들어 있을 때만
     function progOf(s) {
       for (var i = 0; i < progs.length; i++) {
@@ -338,16 +358,17 @@
         if (h !== lastH) { html += '<div class="hour"><span>' + h + ":00</span></div>"; lastH = h; }
         var poster = D.posters[Site.norm(s.name)];
         var fmt = showFormat(s);
-        var tags = s.tags.map(function (t) { return '<span class="tag y">' + t + "</span>"; }).join("") +
+        var tags = s.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") +
           fmt.map(function (x) { return '<span class="tag">' + Site.esc(x) + "</span>"; }).join("") +
-          (progOf(s) ? '<span class="tag k">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
-        html += '<article class="show' + (past && !notOver(s) ? " past" : "") + '">' +
-          '<div class="tm">' + Site.esc(s.start) + "<small>~" + Site.esc(s.end) + "</small></div>" +
+          (progOf(s) ? '<span class="tag">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
+        var playing = isToday && past && notOver(s) && s.end > now.time;
+        html += '<article class="show' + (past && !notOver(s) ? " past" : "") + (playing ? " playing" : "") + '">' +
+          '<div class="tm">' + Site.esc(s.start) + "<small>~" + Site.esc(s.end) + "</small>" + (playing ? '<em>상영 중</em>' : "") + "</div>" +
           '<div class="ps"' + (poster ? ' style="background-image:url(\'' + Site.esc(poster) + '\')"' : "") + "></div>" +
           "<div><div class=\"ti\">" + Site.esc(s.name) + "</div>" +
-          '<div class="wh"><b>' + Site.esc(s.theater) + "</b>" + (s.screen ? " · " + Site.esc(s.screen) : "") + "</div>" +
+          '<div class="wh"><b>' + Site.esc(s.theater) + "</b></div>" + (s.screen ? '<div class="sc">' + Site.esc(s.screen) + "</div>" : "") +
           (tags ? '<div class="tg">' + tags + "</div>" : "") + "</div>" +
-          (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매 →</a>' : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크 →</a>' : "<span></span>") +
+          (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매</a>' : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크</a>' : "<span></span>") +
           "</article>";
       });
       document.getElementById("list").innerHTML = html;
@@ -364,6 +385,7 @@
   }
 
   document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-progs]")) { state.progOpen = !state.progOpen; render(); return; }
     var b = e.target.closest("[data-day],[data-f],[data-view]");
     if (!b) return;
     if (b.dataset.view) state.view = b.dataset.view;
