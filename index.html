@@ -79,6 +79,8 @@
 .thinfo { display: none; font-size: 13px; padding: 8px 0 0 52px; color: var(--gray); }
 .thinfo a { margin-left: 8px; }
 @media (hover: none) { .thinfo.on { display: block; } }
+.head .tagline { margin: 6px 0 0; font-size: 15px; font-weight: 500; color: var(--black); }
+.head .tagline::before { content: "— "; color: var(--gray); }
 @media (max-width: 560px) {
   .thinfo { padding-left: 0; }
   .head h1 { font-size: 26px; }
@@ -95,6 +97,7 @@
 <main class="wrap">
   <section class="head">
     <h1>오늘 극장에서</h1>
+    <p class="tagline">당신을 기다리는 영화들</p>
     <p class="sub" id="sub">불러오는 중…</p>
   </section>
 
