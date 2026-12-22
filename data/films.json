@@ -4660,13 +4660,21 @@
   "release_kr": "2026-12-23",
   "release_month": null,
   "year": null,
-  "in_releases": false,
+  "in_releases": true,
   "editor_pick": false,
   "approved": true,
   "kobis_code": "20249832",
   "tmdb_id": 1276686,
   "poster": "https://image.tmdb.org/t/p/w185/5Z4n0BOLN0RfyU3t9IZtwvGgYQP.jpg",
   "link": null,
+  "reviews": [
+   {
+    "url": "https://cine21.com/movie/info/?movie_id=62667",
+    "title": "씨네21 전문가 20자평",
+    "site": "씨네21",
+    "lang": "KO"
+   }
+  ],
   "tags": [
    "자동/상영작",
    "드라마",
@@ -4676,8 +4684,7 @@
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 라이카시네마)"
   },
-  "programs": [],
-  "reviews": []
+  "programs": []
  },
  {
   "title_ko": "미명",
@@ -10294,13 +10301,21 @@
   "release_kr": "2026-12-23",
   "release_month": null,
   "year": null,
-  "in_releases": false,
+  "in_releases": true,
   "editor_pick": false,
   "approved": true,
   "kobis_code": "20259280",
   "tmdb_id": 1511292,
   "poster": "https://image.tmdb.org/t/p/w185/AYcXYulGwfrp1uY2zxP7KXwL8q.jpg",
   "link": null,
+  "reviews": [
+   {
+    "url": "https://cine21.com/news/view/?mag_id=108411",
+    "title": "[경쟁] 낙인의 자리, 가족의 의미, <지우러 가는 길> 유재인 감독 인터뷰",
+    "site": "씨네21",
+    "lang": "KO"
+   }
+  ],
   "tags": [
    "자동/상영작",
    "드라마"
@@ -10309,8 +10324,7 @@
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-18 라이카시네마)"
   },
-  "programs": [],
-  "reviews": []
+  "programs": []
  },
  {
   "title_ko": "직사각형, 삼각형",
@@ -11356,6 +11370,12 @@
   "poster": "https://image.tmdb.org/t/p/w185/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
   "link": null,
   "reviews": [
+   {
+    "url": "https://letterboxd.com/journal/pawel-pawlikowski-fatherland-interview/",
+    "title": "Gray Areas: Paweł Pawlikowski on the rich history and simple storytelling of Fatherland",
+    "site": "Letterboxd Journal",
+    "lang": "EN"
+   },
    {
     "url": "https://lwlies.com/cannes-film-festival/fatherland-first-look-review",
     "title": "Fatherland – first-look review",
