@@ -1,7 +1,7 @@
 /* 공통 디자인: 아카이브 · 각진 모서리 · 흑백 + 노랑 */
 @import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css");
 
-@import url("topbar.css");
+@import url("topbar.css?v=261222b");
 /* IBM Plex Mono: 사이트 안에 직접 둔 글꼴 파일 (assets/fonts) */
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600 700; font-display: swap; src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
@@ -68,3 +68,7 @@ select.input { background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='ht
 .foot { padding: 32px 0 48px; color: var(--gray); font-size: 12px; line-height: 1.7; }
 .empty { padding: 48px 0; text-align: center; color: var(--gray); }
 .who:empty { display: none; }
+
+/* 261222 접근성: 키보드 포커스가 잘 보이게, 휴대폰 필터 칩 44px */
+:focus-visible { outline: 2px solid var(--black, #0B0B0B); outline-offset: 2px; }
+@media (max-width: 560px) { .chip { min-height: 44px; } }

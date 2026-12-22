@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘 극장에서 · 이번 주에 뭐볼까...</title>
 <meta name="description" content="서울 독립·예술영화관의 오늘 상영 회차를 한눈에.">
-<link rel="stylesheet" href="assets/site.css?v=261222">
+<link rel="stylesheet" href="assets/site.css?v=261222b">
 <style>
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); margin: 16px 0 12px; background: var(--white); }
 .day { padding: 8px 0; text-align: center; border-left: 1px solid var(--line); }
@@ -88,6 +88,8 @@
   .show .ps { display: none; }
   .show .tm { font-size: 17px; }
   .prog { grid-template-columns: 1fr; gap: 4px; }
+  .show .bk { min-height: 44px; display: inline-flex; align-items: center; } /* 261222 누르는 영역 */
+  #past-wrap { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
 }
 </style>
 </head>

@@ -41,3 +41,8 @@
 .topbar a.auth-id { color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 13px; }
 .topbar a.auth-id:hover { color: var(--yellow, #FFD60A); }
 .topbar a.auth-setid { color: var(--yellow, #FFD60A); font-weight: 700; font-size: 12px; text-decoration: underline; }
+
+/* 261222 접근성: 검은 메뉴 위 포커스는 노랑, 작은 링크는 누르는 영역만 넓힘 */
+.topbar :focus-visible { outline: 2px solid #FFD60A; outline-offset: 2px; }
+.topbar a.auth-setid, .topbar a.auth-id, .topbar .auth-bar button, .topbar .auth-bar a { display: inline-block; padding: 13px 4px; margin: -13px -4px; }
+.credits a { display: inline-block; padding: 15px 2px; margin: -15px -2px; }

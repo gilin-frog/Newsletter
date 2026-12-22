@@ -201,3 +201,9 @@ tr.frow select { border: 1px solid #111; }
 /* 추천 칸: 양쪽 여백을 똑같이 해서 하트가 칸 정가운데에 오게 */
 .container th.c-pick, .container td.c-pick { padding-left: 0 !important; padding-right: 0 !important; }
 .container td.c-pick .pbadge { display: block; width: max-content; padding: 0; }
+/* 261222 접근성: 포커스, 빈 별 대비, 휴대폰 별 누르는 영역 */
+:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.mypick-btn.off, .card-mypick.off { color: #6B6B6B !important; }
+.card-mypick { display: inline-flex !important; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -11px -11px -11px 0; }
+.mypick-btn { padding: 11px 0; }
+.cal-icon { display: inline-block; padding: 13px 10px; margin: -13px -10px; }

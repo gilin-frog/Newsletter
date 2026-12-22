@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>카드 보관함 · 이번 주에 뭐볼까...</title>
-<link rel="stylesheet" href="assets/site.css?v=261222">
+<link rel="stylesheet" href="assets/site.css?v=261222b">
 <style>
 body { background: var(--white); }
 .page { max-width: 1200px; padding-top: 40px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -43,6 +43,10 @@ body { background: var(--white); }
 .card .ft { border-top: 1px solid var(--black); padding: 10px 16px; display: grid; gap: 6px; }
 .links { font: 400 13px var(--sans); line-height: 1.8; }
 .links button { font: 400 13px var(--sans); text-decoration: underline; text-underline-offset: 2px; margin-right: 8px; text-align: left; }
+/* 261222: 작은 링크는 누르는 영역만 넓힘, 빈 아래 칸 숨김 */
+.links button, .links a { padding: 12px 0; margin: -12px 0; }
+.links a { display: inline-block; }
+.card .ft:empty { display: none; }
 .links button b { font-weight: 700; font-family: var(--mono); font-size: 12px; }
 .tags { font: 400 13px var(--sans); color: var(--gray); }
 .poster { width: 54px; height: 78px; background: var(--soft) center/cover no-repeat; float: right; margin: 0 0 6px 12px; border: 1px solid var(--black); }
