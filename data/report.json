@@ -167,6 +167,12 @@
    ]
   },
   {
+   "film": "무현, 두 도시 이야기 - 파이널 컷",
+   "missing": [
+    "poster"
+   ]
+  },
+  {
    "film": "미국인 친구",
    "missing": [
     "release_kr",
@@ -395,9 +401,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-22T00:16:44+00:00",
+ "generated_at": "2026-12-22T02:28:52+00:00",
  "counts": {
-  "films": 358,
+  "films": 359,
   "theaters": 15,
   "programs": 5,
   "curation": 0,
