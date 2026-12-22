@@ -2,6 +2,12 @@
  "broken_links": [],
  "incomplete_films": [
   {
+   "film": "21번가의 살인자",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "8월의 크리스마스",
    "missing": [
     "release_kr",
@@ -42,9 +48,9 @@
    ]
   },
   {
-   "film": "글로리아!",
+   "film": "그림자 군단",
    "missing": [
-    "poster"
+    "release_kr"
    ]
   },
   {
@@ -57,6 +63,13 @@
    "film": "나니아 - 마법사의 조카",
    "missing": [
     "release_kr"
+   ]
+  },
+  {
+   "film": "남과 여",
+   "missing": [
+    "release_kr",
+    "director"
    ]
   },
   {
@@ -207,6 +220,26 @@
   {
    "film": "사토상과 사토상",
    "missing": [
+    "director"
+   ]
+  },
+  {
+   "film": "사형대의 엘리베이터",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
+   "film": "서울의 밤",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
+   "film": "소매치기",
+   "missing": [
+    "release_kr",
     "director"
    ]
   },
@@ -362,9 +395,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-22T00:13:07+00:00",
+ "generated_at": "2026-12-22T00:16:44+00:00",
  "counts": {
-  "films": 346,
+  "films": 358,
   "theaters": 15,
   "programs": 5,
   "curation": 0,

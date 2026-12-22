@@ -35,6 +35,46 @@
   "reviews": []
  },
  {
+  "title_ko": "21번가의 살인자",
+  "title_en": "The Murderer Lives At Number 21",
+  "director": [
+   "앙리 조르주 클루조"
+  ],
+  "director_en": [
+   "Henri-Georges Clouzot"
+  ],
+  "cast": [],
+  "runtime": 85,
+  "country": [
+   "프랑스"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20145063",
+  "tmdb_id": 74402,
+  "poster": "https://image.tmdb.org/t/p/w185/8bEw7Gq2ZNtuM2tKP8Yz3O2cmKv.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "코미디",
+   "미스터리",
+   "고전",
+   "원작"
+  ],
+  "id": "21번가의 살인자",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-25 아트하우스 모모)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "28년 후: 뼈의 사원",
   "title_en": "28 Years Later: The Bone Temple",
   "director": [
@@ -67,6 +107,48 @@
    "여성"
   ],
   "id": "28년 후 - 뼈의 사원",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "3학년 2학기",
+  "title_en": "The Final Semester",
+  "director": [
+   "이란희"
+  ],
+  "director_en": [
+   "LEE Ran-hee"
+  ],
+  "cast": [
+   "유이하",
+   "김성국",
+   "양지운",
+   "김소완"
+  ],
+  "runtime": 104,
+  "country": [
+   "한국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2025-09-03",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20249072",
+  "tmdb_id": 1159813,
+  "poster": "https://image.tmdb.org/t/p/w185/q6esrmLcnFlYCe4joNjyxAEEg0Z.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마"
+  ],
+  "id": "3학년 2학기",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-28 아트나인)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -895,6 +977,49 @@
   "reviews": []
  },
  {
+  "title_ko": "그림자 군단",
+  "title_en": "The Shadow Army",
+  "director": [
+   "장 피에르 멜빌"
+  ],
+  "director_en": [
+   "Jean-Pierre Melville"
+  ],
+  "cast": [
+   "리노 벤추라",
+   "폴 뫼리스"
+  ],
+  "runtime": 145,
+  "country": [
+   "프랑스"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20134241",
+  "tmdb_id": 15383,
+  "poster": "https://image.tmdb.org/t/p/w185/wZpvCBlZDgFk4p3zRZbpWBhq3Q8.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "스릴러",
+   "고전",
+   "원작"
+  ],
+  "id": "그림자 군단",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-27 아트하우스 모모)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "그림자 아이",
   "title_en": "The Second Child",
   "director": [
@@ -1028,10 +1153,13 @@
   "editor_pick": false,
   "approved": true,
   "kobis_code": "20245776",
-  "tmdb_id": null,
-  "poster": null,
+  "tmdb_id": 1231035,
+  "poster": "https://image.tmdb.org/t/p/w185/ojAu4E57qgw1p0S8Yoolw5xnnYx.jpg",
   "link": null,
-  "tags": [],
+  "tags": [
+   "드라마",
+   "음악"
+  ],
   "id": "글로리아!",
   "programs": [],
   "reviews": []
@@ -1209,6 +1337,38 @@
    "예술가"
   ],
   "id": "나의 사적인 예술가",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "남과 여",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 384127,
+  "poster": "https://image.tmdb.org/t/p/w185/3k4gDtGX8RPCGMJHTbgRVOwKk10.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스"
+  ],
+  "id": "남과 여",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-25 라이카시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -2721,6 +2881,49 @@
    "사회"
   ],
   "id": "란 12.3",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "랜드 앤 프리덤",
+  "title_en": "Land And Freedom",
+  "director": [
+   "켄 로치"
+  ],
+  "director_en": [
+   "Ken Loach"
+  ],
+  "cast": [
+   "이안 하트",
+   "로사나 빠스트르",
+   "이시아 볼레인",
+   "톰 길로이"
+  ],
+  "runtime": 109,
+  "country": [
+   "영국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "1996-05-24",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19960177",
+  "tmdb_id": 38884,
+  "poster": "https://image.tmdb.org/t/p/w185/5UpEn8ftVbpIprIMBgezDTpDbRV.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "전쟁",
+   "드라마"
+  ],
+  "id": "랜드 앤 프리덤",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-26 라이카시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -5087,6 +5290,49 @@
   "reviews": []
  },
  {
+  "title_ko": "북촌방향",
+  "title_en": "The Day He Arrives",
+  "director": [
+   "홍상수"
+  ],
+  "director_en": [
+   "HONG Sang-soo"
+  ],
+  "cast": [
+   "김보경",
+   "김상중",
+   "유준상",
+   "송선미"
+  ],
+  "runtime": 79,
+  "country": [
+   "한국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2011-09-08",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20110254",
+  "tmdb_id": 85525,
+  "poster": "https://image.tmdb.org/t/p/w185/qibyhTAnKLC8uF0t0zNjDbNjRkK.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "영화에 관한 영화"
+  ],
+  "id": "북촌방향",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-24 라이카시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "붉은 사막",
   "title_en": "The Red Desert",
   "director": [
@@ -5488,6 +5734,49 @@
   "reviews": []
  },
  {
+  "title_ko": "사형대의 엘리베이터",
+  "title_en": "Elevator to the Gallows",
+  "director": [
+   "루이 말"
+  ],
+  "director_en": [
+   "Louis Malle"
+  ],
+  "cast": [
+   "잔느 모로",
+   "모리스 로네",
+   "조르주 푸줄리"
+  ],
+  "runtime": 88,
+  "country": [
+   "프랑스"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19588029",
+  "tmdb_id": 1093,
+  "poster": "https://image.tmdb.org/t/p/w185/zHr0S6HO9mtroduIq2nEFC0fuwj.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "범죄",
+   "드라마",
+   "고전"
+  ],
+  "id": "사형대의 엘리베이터",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-25 아트하우스 모모)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "산양들",
   "title_en": "The Gorals",
   "director": [
@@ -5561,6 +5850,50 @@
   "reviews": []
  },
  {
+  "title_ko": "살인나비를 쫓는 여자",
+  "title_en": "A Woman After a Killer Butterfly",
+  "director": [
+   "김기영"
+  ],
+  "director_en": [
+   "KIM Ki-young"
+  ],
+  "cast": [
+   "김자옥",
+   "김정철",
+   "김 만",
+   "남궁원"
+  ],
+  "runtime": 110,
+  "country": [
+   "한국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "1979-12-08",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20080899",
+  "tmdb_id": 122259,
+  "poster": "https://image.tmdb.org/t/p/w185/qfArMwy1ICEDefLm6NYE6yBdEqW.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "미스터리",
+   "고전"
+  ],
+  "id": "살인나비를 쫓는 여자",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-27 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "상자 속의 양",
   "title_en": "Sheep in The Box",
   "director": [
@@ -5627,6 +5960,38 @@
    "드라마"
   ],
   "id": "새벽의 Tango",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "서울의 밤",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Documentary",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 1600554,
+  "poster": "https://image.tmdb.org/t/p/w185/yhSBz1am9tsgUvXoptLs5nbvr2U.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "다큐멘터리",
+   "사회"
+  ],
+  "id": "서울의 밤",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-22 KU시네마테크)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -5815,6 +6180,39 @@
    "다큐멘터리"
   ],
   "id": "소리없이 나빌레라",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "소매치기",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 690,
+  "poster": "https://image.tmdb.org/t/p/w185/6LOGubEfLLikSQPqoXpYkhBLpGI.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "범죄",
+   "드라마",
+   "고전"
+  ],
+  "id": "소매치기",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-27 아트하우스 모모)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -10850,6 +11248,49 @@
   "reviews": []
  },
  {
+  "title_ko": "파계",
+  "title_en": "Transgression",
+  "director": [
+   "김기영"
+  ],
+  "director_en": [
+   "KIM Ki-young"
+  ],
+  "cast": [
+   "최불암",
+   "박병호",
+   "조재성",
+   "임예진"
+  ],
+  "runtime": 112,
+  "country": [
+   "한국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "1974-11-09",
+  "release_month": null,
+  "year": 1974,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20080895",
+  "tmdb_id": 431492,
+  "poster": "https://image.tmdb.org/t/p/w185/hg7VYzDYSAMoZZn5WPVanSsZjLv.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "고전"
+  ],
+  "id": "파계",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-25 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "파더랜드",
   "title_en": "Fatherland",
   "director": [
@@ -11565,6 +12006,50 @@
    "드라마"
   ],
   "id": "하나 코리아",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "하녀",
+  "title_en": "The Housemaid",
+  "director": [
+   "김기영"
+  ],
+  "director_en": [
+   "KIM Ki-young"
+  ],
+  "cast": [
+   "김진규",
+   "이은심",
+   "주증녀",
+   "엄앵란"
+  ],
+  "runtime": 111,
+  "country": [
+   "한국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "1960-11-03",
+  "release_month": null,
+  "year": 1960,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19600018",
+  "tmdb_id": 42506,
+  "poster": "https://image.tmdb.org/t/p/w185/rE3kETNUBcxZMZRCMNVhClwc9fP.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "범죄",
+   "드라마",
+   "고전"
+  ],
+  "id": "하녀",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-26 서울영화센터)"
+  },
   "programs": [],
   "reviews": []
  },
