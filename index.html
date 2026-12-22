@@ -67,7 +67,20 @@
 .now { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
 .now span { font-family: var(--mono); font-size: 11px; font-weight: 600; background: var(--yellow); padding: 1px 6px; }
 .now::after { content: ""; flex: 1; border-top: 2px solid var(--yellow); }
+#f-theater { scrollbar-width: thin; scrollbar-color: var(--black) transparent; padding-bottom: 8px; }
+#f-theater::-webkit-scrollbar { display: block; height: 4px; }
+#f-theater::-webkit-scrollbar-thumb { background: var(--black); }
+#f-theater::-webkit-scrollbar-track { background: var(--soft); }
+.thpop { position: absolute; z-index: 30; width: 260px; background: var(--white); border: 1px solid var(--black); box-shadow: 4px 4px 0 var(--black); padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+.thpop b { display: block; font-size: 14px; margin-bottom: 4px; }
+.thpop .ad { color: var(--gray); }
+.thpop .ln { display: flex; gap: 10px; margin-top: 8px; }
+.thpop a, .thinfo a { font-weight: 700; color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+.thinfo { display: none; font-size: 13px; padding: 8px 0 0 52px; color: var(--gray); }
+.thinfo a { margin-left: 8px; }
+@media (hover: none) { .thinfo.on { display: block; } }
 @media (max-width: 560px) {
+  .thinfo { padding-left: 0; }
   .head h1 { font-size: 26px; }
   .show { grid-template-columns: 52px 1fr auto; }
   .show .ps { display: none; }
@@ -88,6 +101,7 @@
   <div class="days" id="days"></div>
   <div class="filters">
     <div class="frow"><span class="label">극장</span><div class="chips" id="f-theater"></div></div>
+    <div class="thinfo" id="th-info"></div>
     <div class="frow"><span class="label">특별</span><div class="chips" id="f-tag"></div></div>
   </div>
   <div class="opts">
@@ -108,13 +122,6 @@
   Site.header("index.html");
   var TAGS = [
     ["GV", /GV|관객과의\s*대화|토크/i],
-    ["무대인사", /무대인사/],
-    ["강연", /강연|렉처|lecture/i],
-    ["35mm", /35\s*mm/i],
-    ["16mm", /16\s*mm/i],
-    ["4K", /4\s*K\b/i],
-    ["프리미어", /프리미어|시사회/],
-    ["배리어프리", /가치봄|배리어\s*프리/],
     ["영어자막", /영문자막|영어자막|English/i]
   ];
   // 태그로 이미 잡힌 표시는 형식 칸에서 빼고, 나머지(기획전, 영화제, 애트머스 등)만 보여 준다
@@ -189,6 +196,27 @@
     var m = {};
     list.forEach(function (s) { [].concat(s[key]).forEach(function (v) { if (v) m[v] = (m[v] || 0) + 1; }); });
     return m;
+  }
+
+  // 극장 정보 팝업(PC: 마우스 올리면) · 휴대폰: 극장을 고르면 필터 아래에 한 줄로
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+  function thLinks(t) {
+    var out = [];
+    if (t.homepage) out.push('<a href="' + Site.esc(t.homepage) + '" target="_blank" rel="noopener">홈페이지</a>');
+    if (t.booking_url) out.push('<a href="' + Site.esc(t.booking_url) + '" target="_blank" rel="noopener">예매</a>');
+    return out.join("");
+  }
+  function thInfoHTML(name) {
+    var t = D.theaters[name] || {};
+    return "<b>" + Site.esc(name) + "</b>" + (t.address ? '<div class="ad">' + Site.esc(t.address) + "</div>" : "") +
+      (thLinks(t) ? '<div class="ln">' + thLinks(t) + "</div>" : "");
+  }
+  // 특별전 링크는 극장 공식 홈페이지로만 연결한다 (기사 링크 금지).
+  // 출처 주소가 그 극장 홈페이지와 같은 사이트면 특별전 페이지로, 아니면 극장 홈페이지로.
+  function progLink(p) {
+    var homes = (p.theaters || []).map(function (n) { return (D.theaters[n] || {}).homepage; }).filter(Boolean);
+    if (p.source_url && homes.some(function (h) { return host(h) && host(h) === host(p.source_url); })) return p.source_url;
+    return homes[0] || "";
   }
 
   function chips(id, counts, current, field, yellow) {
@@ -268,7 +296,8 @@
       return on && match;
     });
     document.getElementById("progs").innerHTML = progs.map(function (p) {
-      var href = p.source_url ? ' href="' + Site.esc(p.source_url) + '" target="_blank" rel="noopener"' : "";
+      var url = progLink(p);
+      var href = url ? ' href="' + Site.esc(url) + '" target="_blank" rel="noopener"' : "";
       return "<a class=\"prog\"" + href + '><span class="k">' + Site.esc(p.kind || "특별전") + "</span>" +
         '<span><span class="t">' + Site.esc(p.title || p.id) + '</span> <span class="w">' + Site.esc((p.theaters || []).join(", ")) + "</span></span>" +
         '<span class="d">' + (p.end ? "~ " + Site.esc(p.end.slice(5).replace("-", ".")) : "진행 중") + "</span></a>";
@@ -319,6 +348,10 @@
       document.getElementById("list").innerHTML = html;
     }
 
+    var info = document.getElementById("th-info");
+    info.className = "thinfo" + (state.theater ? " on" : "");
+    info.innerHTML = state.theater ? Site.esc((D.theaters[state.theater] || {}).address || "") + thLinks(D.theaters[state.theater] || {}) : "";
+
     var names = uniq(D.shows.map(function (s) { return s.theater; }));
     document.getElementById("foot").innerHTML =
       "상영 정보 출처: 디트릭스·무비이 (" + Site.esc(names.join(", ")) + ")<br>" +
@@ -333,6 +366,31 @@
     else state[b.dataset.f] = (state[b.dataset.f] === b.dataset.v) ? "" : b.dataset.v;
     render();
   });
+  // 극장 줄: 마우스 휠로 가로 스크롤
+  var thRow = document.getElementById("f-theater");
+  thRow.addEventListener("wheel", function (e) {
+    if (thRow.scrollWidth <= thRow.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    thRow.scrollLeft += e.deltaY; e.preventDefault();
+  }, { passive: false });
+  // PC: 극장 칩에 마우스를 올리면 주소·홈페이지 팝업
+  var pop = null, hideT = null;
+  function hidePop() { hideT = setTimeout(function () { if (pop) { pop.remove(); pop = null; } }, 200); }
+  thRow.addEventListener("mouseover", function (e) {
+    var c = e.target.closest(".chip[data-v]");
+    if (!c || !c.dataset.v || !window.matchMedia("(hover: hover)").matches) return;
+    clearTimeout(hideT);
+    if (pop) pop.remove();
+    pop = document.createElement("div");
+    pop.className = "thpop"; pop.innerHTML = thInfoHTML(c.dataset.v);
+    var r = c.getBoundingClientRect();
+    pop.style.top = (window.scrollY + r.bottom + 6) + "px";
+    pop.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 276)) + "px";
+    pop.addEventListener("mouseenter", function () { clearTimeout(hideT); });
+    pop.addEventListener("mouseleave", hidePop);
+    document.body.appendChild(pop);
+  });
+  thRow.addEventListener("mouseout", function (e) { if (e.target.closest(".chip")) hidePop(); });
+  thRow.addEventListener("scroll", function () { if (pop) { pop.remove(); pop = null; } });
   document.getElementById("past").addEventListener("change", function (e) { state.past = e.target.checked; render(); });
 })();
 </script>
