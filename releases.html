@@ -333,7 +333,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   </div>
   <div class="sbar">
     <button class="cbtn cbtn-o" id="backBtn" onclick="clearSearch()" style="display:none;">← 달력으로</button>
-    <input id="srch" placeholder="전체 기간에서 제목, 감독, 배우, 국가, 키워드 검색" oninput="onSrchInput()">
+    <input id="srch" placeholder="검색" oninput="onSrchInput()">
     <span class="scope-lbl" id="scopeLabel"></span>
     <button class="cbtn cbtn-g" onclick="exportXL()">↓ Excel</button>
   </div>
@@ -360,7 +360,7 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
           <td class="c-title"></td><td class="c-cast"></td><td class="c-dir"></td><td class="c-rt"></td>
           <td class="c-cntry"><select id="fCountry" onchange="render()"><option value="">전체</option></select></td>
           <td class="c-type"><select id="fType"    onchange="render()"><option value="">전체</option></select></td>
-          <td class="c-kw"><select id="fKeyword"  onchange="render()"><option value="">— 전체 장르 —</option></select></td>
+          <td class="c-kw"><div class="kwdd" id="kwDD"><button type="button" class="kwdd-btn" id="kwBtn" onclick="toggleKwDD(event)">전체 ▾</button><div class="kwdd-panel" id="kwPanel"></div></div></td>
           <td class="c-st"><select id="fStatus"   onchange="render()"><option value="">전체</option><option value="new">신작</option><option value="re">재개봉</option></select></td>
         </tr>
       </thead>
@@ -371,7 +371,6 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   </div>
   <div class="foot">
     <span id="rcnt"></span>
-    <span>Source: KOBIS · kobis.or.kr</span>
   </div>
 </div>
 
@@ -644,6 +643,27 @@ function allMovies(){
   return all;
 }
 
+// 장르: 여러 개 고르기 (고른 장르 중 하나라도 있으면 보임)
+var kwSel=[];
+function updateKwBtn(){
+  var b=document.getElementById('kwBtn'); if(!b) return;
+  b.textContent=(!kwSel.length?'전체':kwSel.length===1?kwSel[0]:kwSel[0]+' 외 '+(kwSel.length-1))+' ▾';
+  b.classList.toggle('on',kwSel.length>0);
+}
+function onKwChange(){
+  kwSel=[].slice.call(document.querySelectorAll('#kwPanel input:checked')).map(function(x){return x.value;});
+  updateKwBtn(); render();
+}
+function clearKw(){ document.querySelectorAll('#kwPanel input').forEach(function(x){x.checked=false;}); onKwChange(); }
+function toggleKwDD(e){
+  e.stopPropagation();
+  var d=document.getElementById('kwDD'), pnl=document.getElementById('kwPanel');
+  d.classList.toggle('open');
+  if(d.classList.contains('open')){ var r=document.getElementById('kwBtn').getBoundingClientRect(); pnl.style.top=(r.bottom+4)+'px'; pnl.style.left=Math.max(8,r.right-200)+'px'; }
+}
+window.addEventListener('scroll',function(){ var d=document.getElementById('kwDD'); if(d) d.classList.remove('open'); },{passive:true});
+document.addEventListener('click',function(e){ var d=document.getElementById('kwDD'); if(d&&!d.contains(e.target)) d.classList.remove('open'); });
+
 function buildFilters(){
   var pool=allMovies();
   var cs=[...new Set(pool.map(function(m){return m.country;}).filter(Boolean))].sort();
@@ -651,18 +671,20 @@ function buildFilters(){
   var ks=[...new Set(pool.reduce(function(a,m){return a.concat(m.keywords);},[])) ].sort(function(a,b){return a.localeCompare(b,'ko');});
   document.getElementById('fCountry').innerHTML='<option value="">전체</option>'+cs.map(function(c){return'<option value="'+c+'">'+c+'</option>';}).join('');
   document.getElementById('fType').innerHTML='<option value="">전체</option>'+ts.map(function(t){return'<option value="'+t+'">'+typeKo(t)+'</option>';}).join('');
-  document.getElementById('fKeyword').innerHTML='<option value="">— 전체 장르 —</option>'+ks.map(function(k){return'<option value="'+k+'">'+k+'</option>';}).join('');
+  kwSel=kwSel.filter(function(k){return ks.indexOf(k)>-1;});
+  document.getElementById('kwPanel').innerHTML='<button type="button" class="kwdd-clear" onclick="clearKw()">전체 해제</button>'+ks.map(function(k){return'<label class="kwdd-item"><input type="checkbox" value="'+k+'"'+(kwSel.indexOf(k)>-1?' checked':'')+' onchange="onKwChange()"> '+k+'</label>';}).join('');
+  updateKwBtn();
 }
 
 function getFilt(){
   var q=document.getElementById('srch').value.toLowerCase().trim();
   var gc=document.getElementById('fCountry').value, gt=document.getElementById('fType').value;
-  var gk=document.getElementById('fKeyword').value, gs=document.getElementById('fStatus').value;
+  var gk=kwSel.join(','), gs=document.getElementById('fStatus').value;
   if(!WEEKS[activeWeek]) return [];
   var pool=q?allMovies():WEEKS[activeWeek].movies.map(function(m,i){return Object.assign({},m,{_week:activeWeek,_idx:i});});
   return pool.filter(function(m){
     var mq=!q||[m.title,m.titleKo,m.dirEn,m.dirKo,m.cast,m.country,m.type,typeKo(m.type),m.comment||''].concat(m.keywords).some(function(f){return f&&f.toLowerCase().includes(q);});
-    return mq&&(!gc||m.country===gc)&&(!gt||m.type===gt)&&(!gk||m.keywords.indexOf(gk)>-1)&&(!gs||m.status===gs);
+    return mq&&(!gc||m.country===gc)&&(!gt||m.type===gt)&&(!kwSel.length||kwSel.some(function(k){return m.keywords.indexOf(k)>-1;}))&&(!gs||m.status===gs);
   }).sort(function(a,b){
     var av=a[sortKey]||'',bv=b[sortKey]||'';
     if(typeof av==='string'){av=av.toLowerCase();bv=bv.toLowerCase();}
@@ -758,7 +780,7 @@ function render(){
 
   // 캐시 키: 현재 달 + 검색어 + 필터 조합
   var gc=document.getElementById('fCountry').value, gt=document.getElementById('fType').value;
-  var gk=document.getElementById('fKeyword').value, gs=document.getElementById('fStatus').value;
+  var gk=kwSel.join(','), gs=document.getElementById('fStatus').value;
   var isMob=isMobile();
   var cacheKey = activeWeek+'|'+q+'|'+gc+'|'+gt+'|'+gk+'|'+gs+'|'+sortKey+'|'+sortDir+'|'+isMob;
 
@@ -767,7 +789,6 @@ function render(){
     ?'Searching <span>all months</span> · '+data.length+' result'+(data.length!==1?'s':'')
     :'Showing <span>'+wLabel(activeWeek)+'</span>';
   if(WEEKS[activeWeek]) document.getElementById('cnt-r').textContent=WEEKS[activeWeek].movies.length;
-  document.getElementById('rcnt').textContent=data.length+' of '+(searching?allMovies().length+' total films':(WEEKS[activeWeek]?WEEKS[activeWeek].movies.length:0)+' titles this month');
   var noRes=document.getElementById('nores');
   if(!data.length){ document.getElementById('tbody').innerHTML=''; document.getElementById('cardList').innerHTML=''; noRes.style.display='block'; return; }
   noRes.style.display='none';

@@ -137,7 +137,7 @@ tr.frow select { border: 1px solid #111; }
 .mast-date { display: none; }                       /* 오른쪽 오늘 날짜 숨김 */
 .mast-note { max-width: none; white-space: nowrap; }/* 두 줄 고정 */
 .auth-bar { margin-top: 0; }
-.container .card-meta-item, .container .c-rel, .container .week-src, .container #rcnt { font-family: var(--mono-k) !important; }
+.container .card-meta-item, .container .week-src { font-family: var(--mono-k) !important; }
 .container td.c-rt { font-size: 13px; color: var(--text2); }
 #archMoreSlot { background: #FFFFFF; border-left: 1px solid #111; flex: none; }
 .ts { font-family: var(--sans-k) !important; color: var(--text2); }
@@ -180,3 +180,21 @@ tr.frow select { border: 1px solid #111; }
 .container .rv-item .rv-site { font-size: 10px; color: #3D3D3D; display: block; }
 .container .rv-item .rv-title { font-size: 14px; }
 .container .rv-arrow { font-size: 16px; }
+
+/* 261222: 숫자 일부를 한글 글꼴(Spoqa)로 — 탭 옆 개수, 개봉일자 */
+.container .mtab-cnt, .container td.c-rel, .container .dtcell, .container th.c-rel { font-family: var(--sans-k) !important; font-variant-numeric: tabular-nums; letter-spacing: 0 !important; }
+/* 추천 하트 가운데 */
+.container th.c-pick, .container td.c-pick { text-align: center !important; }
+.container td.c-pick .pbadge { margin: 0 auto; }
+/* 표 아래 개수·출처 줄 없앰 */
+#v-r > .foot { display: none !important; }
+/* 장르 여러 개 고르기 */
+.kwdd { position: relative; }
+.kwdd-btn { width: 100%; text-align: left; font-size: 12px; padding: 4px 6px; border: 1px solid #111; background: #fff; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kwdd-btn.on { background: #FFD60A; font-weight: 700; }
+.kwdd-panel { display: none; position: fixed; z-index: 40; width: 200px; max-height: 320px; overflow-y: auto; background: #fff; border: 2px solid #111; box-shadow: 4px 4px 0 #111; padding: 6px 0; }
+.kwdd.open .kwdd-panel { display: block; }
+.kwdd-item { display: flex; align-items: center; gap: 8px; padding: 5px 12px; font-size: 13px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.kwdd-item:hover { background: #F5F4EF; }
+.kwdd-item input { accent-color: #111; margin: 0; }
+.kwdd-clear { display: block; width: calc(100% - 24px); margin: 0 12px 6px; padding: 4px 0; font-size: 12px; background: #fff; border: 1px solid #111; cursor: pointer; }
