@@ -198,3 +198,6 @@ tr.frow select { border: 1px solid #111; }
 .kwdd-item:hover { background: #F5F4EF; }
 .kwdd-item input { accent-color: #111; margin: 0; }
 .kwdd-clear { display: block; width: calc(100% - 24px); margin: 0 12px 6px; padding: 4px 0; font-size: 12px; background: #fff; border: 1px solid #111; cursor: pointer; }
+/* 추천 칸: 양쪽 여백을 똑같이 해서 하트가 칸 정가운데에 오게 */
+.container th.c-pick, .container td.c-pick { padding-left: 0 !important; padding-right: 0 !important; }
+.container td.c-pick .pbadge { display: block; width: max-content; padding: 0; }
