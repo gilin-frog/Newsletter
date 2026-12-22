@@ -63,6 +63,10 @@ var Records = (function () {
     data.createdAt = now;
     return col().add(data).then(function (ref) { return ref.id; });
   }
+  // 개봉 일정의 내 Pick: users/{uid}/picks/mypicks = { picks: {영화ID: true}, updatedAt }
+  function picksRef() { return db.collection("users").doc(user.uid).collection("picks").doc("mypicks"); }
+  function getPicks() { return picksRef().get().then(function (d) { return (d.exists && d.data().picks) || {}; }); }
+  function savePicks(picks) { return picksRef().set({ picks: picks, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
   function remove(id) { return col().doc(id).delete(); }
 
   // ---- 내 ID ----
@@ -199,7 +203,7 @@ var Records = (function () {
     });
   }
 
-  return { onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
+  return { getPicks: getPicks, savePicks: savePicks, onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
     PHRASES: PHRASES, SEND_PER_DAY: SEND_PER_DAY, recvOn: recvOn, setRecv: setRecv, inbox: inbox, markRead: markRead, dropRec: dropRec, sentToday: sentToday, sendRec: sendRec,
     getProfile: getProfile, setHandle: setHandle, checkHandle: checkHandle, normHandle: normHandle, nextChange: nextChange };
 })();

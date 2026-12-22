@@ -210,15 +210,6 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   .fest-sec-body { padding:12px 16px 16px; }
 }
 
-/* AUTH */
-.auth-bar { display:flex; align-items:center; gap:8px; margin-top:10px; justify-content:flex-end; }
-.auth-btn { font-size:11px; font-family:Helvetica,Arial,sans-serif; font-weight:600; padding:5px 12px; border:1px solid rgba(255,255,255,.2); border-radius:20px; background:transparent; color:rgba(255,255,255,.7); cursor:pointer; letter-spacing:.04em; transition:all .15s; white-space:nowrap; }
-.auth-btn:hover { background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.4); }
-.auth-btn.signed-in { border-color:var(--gold); color:var(--gold); }
-.auth-btn.signed-in:hover { background:var(--gold-bg); }
-.auth-avatar { width:24px; height:24px; border-radius:50%; border:1.5px solid var(--gold); }
-.auth-name { font-size:11px; color:rgba(255,255,255,.5); max-width:90px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-
 /* POSTER */
 .poster-thumb { width:36px; height:54px; object-fit:cover; border-radius:3px; display:block; background:var(--bg3); flex-shrink:0; cursor:pointer; transition:opacity .15s; }
 .poster-thumb:hover { opacity:.8; }
@@ -239,7 +230,6 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
   .mast-ko { font-size:26px; }
   .mast-note { font-size:13px; max-width:100%; }
   .mast-right .mast-issue, .mast-right .mast-date { display:none; }
-  .auth-bar { justify-content:flex-start; margin-top:8px; }
   .mtab { font-size:12px; padding:10px 14px; }
   .arch { padding:0 20px; }
   .sbar { padding:12px 20px; gap:6px; }
@@ -307,11 +297,6 @@ tr.frow select { width:100%; font-size:12px; padding:4px 6px; border:.5px solid 
     </div>
     <div class="mast-right">
       <div class="mast-date" id="mDate"></div>
-      <div class="auth-bar">
-        <img class="auth-avatar" id="authAvatar" src="" alt="" style="display:none;">
-        <span class="auth-name" id="authName"></span>
-        <button class="auth-btn" id="authBtn" onclick="authAction()">로그인</button>
-      </div>
     </div>
   </div>
   <div class="mast-tabs">
@@ -442,7 +427,25 @@ var WEEKS = {};
 var FEST_ON = false;
 var SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxU_SAo1iLpB1oBcZQYdzzB0dXYYVed57eq07AtHfmoLsgQvuY3eFQACBV06_Vdv0wmnQ/exec";
 // 영화 목록은 Obsidian vault에서 자동으로 만들어지는 파일을 읽음 (영화제는 아직 구글 시트)
-var VAULT_DATA_URL = "data/newsletter_compat.json";
+var VAULT_DATA_URL = "data/films.json";
+// films.json(다른 페이지와 같은 파일)을 개봉 월별로 묶는다. 예전 newsletter_compat.json과 같은 모양.
+function toWeeks(films){
+  var weeks={}, L=function(x){ return x==null||x==='' ? [] : Array.isArray(x) ? x : [x]; };
+  films.forEach(function(f){
+    if(f.in_releases===false) return;   // 상영작 자동등록 노트 등은 개봉 일정 표에서 제외
+    var date=f.release_kr||'', planned=String(f.release_month||'');
+    var month=/^\d{4}-\d{2}/.test(date) ? date.slice(0,7) : /^\d{4}-\d{2}$/.test(planned) ? planned : '미정';
+    (weeks[month]=weeks[month]||[]).push({
+      title:f.title_en||'', titleKo:f.title_ko||f.id, dirEn:L(f.director_en).join(', '), dirKo:L(f.director).join(', '),
+      cast:L(f.cast).join(', '), runtime:f.runtime||0, country:L(f.country).join(' / '), type:f.film_type||'',
+      keywords:L(f.tags).filter(function(t){ return String(t).indexOf('자동/')!==0; }),
+      status:f.release_status==='재개봉'?'re':'new', date:date, pick:!!f.editor_pick, link:f.link||'',
+      movieCd:f.kobis_code||'', poster:f.poster||'', reviews:f.reviews||[]
+    });
+  });
+  Object.keys(weeks).forEach(function(k){ weeks[k].sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:a.titleKo<b.titleKo?-1:a.titleKo>b.titleKo?1:0; }); });
+  return {status:200, weeks:weeks};
+}
 
 var FESTIVALS = {};
 
@@ -467,7 +470,7 @@ function loadSheetData(){
 
   // 영화: vault 데이터 / 영화제: 구글 시트 (시트가 실패해도 영화 목록은 표시)
   Promise.all([
-    fetch(VAULT_DATA_URL + "?t=" + Date.now()).then(function(r){ return r.json(); }),
+    fetch(VAULT_DATA_URL + "?t=" + Date.now()).then(function(r){ return r.json(); }).then(toWeeks),
     FEST_ON ? fetch(SHEET_API_URL).then(function(r){ return r.json(); }).catch(function(){ return null; }) : Promise.resolve(null)
   ])
     .then(function(res){
@@ -864,61 +867,23 @@ function onSrchInput(){
   render();
 }
 
-/* FIREBASE + PICKS */
-var currentUser=null, _db=null, _auth=null, _provider=null, _firebaseReady=false;
-var FIREBASE_CONFIG={
-  apiKey:"AIzaSyAhD8xXRMNNXArGyKF2SeJJ1eStztXa-CQ",
-  authDomain:"wtwcinema-b92a8.firebaseapp.com",
-  projectId:"wtwcinema-b92a8",
-  storageBucket:"wtwcinema-b92a8.firebasestorage.app",
-  messagingSenderId:"1059041455640",
-  appId:"1:1059041455640:web:e993ff709bee140827dd6d",
-  measurementId:"G-VNRS9QBLE7"
-};
-function initFirebase(){
-  try {
-    firebase.initializeApp(FIREBASE_CONFIG);
-    _auth=firebase.auth(); _db=firebase.firestore(); _provider=new firebase.auth.GoogleAuthProvider(); _firebaseReady=true;
-    _auth.onAuthStateChanged(function(user){
-      currentUser=user;
-      if(user){
-        document.getElementById('authBtn').textContent='로그아웃';
-        document.getElementById('authBtn').classList.add('signed-in');
-        var av=document.getElementById('authAvatar');
-        if(user.photoURL){ av.src=user.photoURL; av.style.display='block'; }
-        document.getElementById('authName').textContent=user.displayName||user.email;
-        // 내 ID가 있으면 이름 대신 @ID, 없으면 'ID 정하기' (내 ID 페이지로 연결)
-        _db.collection('users').doc(user.uid).collection('profile').doc('main').get().then(function(d){
-          var h=d.exists&&d.data().handle, el=document.getElementById('authName');
-          el.innerHTML=h?'<a class="auth-id" href="me.html">@'+h+'</a>':'<a class="auth-setid" href="me.html">ID 정하기</a>';
-        }).catch(function(){});
-        loadPicksFromFirebase(user.uid);
-      } else {
-        document.getElementById('authBtn').textContent='로그인';
-        document.getElementById('authBtn').classList.remove('signed-in');
-        document.getElementById('authAvatar').style.display='none';
-        document.getElementById('authName').textContent='';
-        myPicks={}; savePicksLocal(); invalidateCache(); updateMyTab(); render();
-      }
-    });
-  } catch(e){ console.warn('Firebase init failed:', e); myPicks=loadPicksLocal(); }
-}
-function authAction(){
-  if(!_firebaseReady){ alert('Firebase가 초기화되지 않았습니다.'); return; }
-  if(currentUser) _auth.signOut();
-  else _auth.signInWithPopup(_provider).catch(function(e){ console.error(e); });
-}
-function loadPicksFromFirebase(uid){
-  _db.collection('users').doc(uid).collection('picks').doc('mypicks').get()
-    .then(function(doc){ myPicks=(doc.exists&&doc.data().picks)?doc.data().picks:{}; invalidateCache(); updateMyTab(); render(); })
-    .catch(function(){ myPicks=loadPicksLocal(); invalidateCache(); updateMyTab(); render(); });
+/* 내 Pick: 로그인과 저장은 다른 페이지와 같은 assets/records.js 를 쓴다 */
+var currentUser=null;
+function startPicks(){
+  Records.onUser(function(user){
+    currentUser=user;
+    if(user){
+      Records.getPicks().then(function(p){ myPicks=p; })
+        .catch(function(){ myPicks=loadPicksLocal(); })
+        .then(function(){ invalidateCache(); updateMyTab(); render(); });
+    } else {
+      myPicks={}; savePicksLocal(); invalidateCache(); updateMyTab(); render();
+    }
+  });
 }
 function savePicksToFirebase(){
   savePicksLocal();
-  if(!_firebaseReady||!currentUser) return;
-  _db.collection('users').doc(currentUser.uid).collection('picks').doc('mypicks')
-    .set({picks:myPicks,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
-    .catch(function(e){ console.warn(e); });
+  if(currentUser) Records.savePicks(myPicks).catch(function(e){ console.warn(e); });
 }
 function savePicksLocal(){ try{ localStorage.setItem('mwb_picks',JSON.stringify(myPicks)); }catch(e){} }
 function loadPicksLocal(){ try{ return JSON.parse(localStorage.getItem('mwb_picks')||'{}'); }catch(e){ return {}; } }
@@ -1104,15 +1069,11 @@ init();
 window.addEventListener('resize', function(){ render(); });
 </script>
 
-<script>
-  // Firebase SDKs already loaded in <head> — call initFirebase directly
-  initFirebase();
-</script>
 <script src="assets/site.js"></script>
+<script src="assets/records.js"></script>
 <script>
 Site.header("releases.html");
-// 로그인 영역을 상단 메뉴의 관람 체크 오른쪽으로 옮긴다
-(function(){ var ab=document.querySelector('.auth-bar'), w=document.querySelector('#top .wrap'); if(ab&&w) w.appendChild(ab); })();
+startPicks();
 </script>
 </body>
 </html>

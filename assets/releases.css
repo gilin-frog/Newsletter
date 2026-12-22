@@ -47,12 +47,6 @@ body { background: var(--bg2); font-family: var(--sans-k); }
 .arch-dd-item:hover, .arch-dd-item.on { color: #111; background: var(--y); }
 
 /* 로그인 */
-.auth-btn { border: 2px solid #111; color: #111; background: #FFFFFF; font-weight: 700; }
-.auth-btn:hover { background: var(--y); color: #111; border-color: #111; }
-.auth-btn.signed-in { border-color: #111; color: #111; }
-.auth-btn.signed-in:hover { background: var(--y); }
-.auth-avatar { border: 2px solid #111; }
-.auth-name { color: var(--text2); }
 
 /* 검색·버튼 */
 .sbar, .fest-toolbar { background: var(--bg2); border-bottom: 1px solid #111; }
@@ -135,7 +129,6 @@ tr.frow select { border: 1px solid #111; }
 #tab-f, #v-f { display: none !important; }          /* 영화제 숨김 (다시 켜려면 이 줄 삭제) */
 .mast-date { display: none; }                       /* 오른쪽 오늘 날짜 숨김 */
 .mast-note { max-width: none; white-space: nowrap; }/* 두 줄 고정 */
-.auth-bar { margin-top: 0; }
 .container .card-meta-item, .container .week-src { font-family: var(--mono-k) !important; }
 .container td.c-rt { font-size: 13px; color: var(--text2); }
 #archMoreSlot { background: #FFFFFF; border-left: 1px solid #111; flex: none; }
