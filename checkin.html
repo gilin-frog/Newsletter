@@ -14,6 +14,15 @@ form { display: grid; gap: 18px; }
 .pick { flex: none; border: 1px solid var(--black); background: var(--white); padding: 6px 8px; font-size: 13px; text-align: left; }
 .pick b { font-family: var(--mono); font-size: 12px; margin-right: 6px; }
 .pick.on { background: var(--yellow); }
+.sug { border: 2px solid var(--black); border-top: 0; background: var(--white); }
+.sug:empty { display: none; }
+.sug button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 56px; padding: 6px 10px; border: 0; border-top: 1px solid #D9D9D9; background: var(--white); text-align: left; font: 400 14px var(--sans); color: var(--black); cursor: pointer; }
+.sug button:first-child { border-top: 0; }
+.sug button:hover, .sug button:focus-visible { background: var(--yellow); }
+.sug i { flex: 0 0 32px; height: 46px; background: #EFEFEF center/cover no-repeat; border: 1px solid var(--black); }
+.sug span { display: flex; flex-direction: column; gap: 2px; }
+.sug small { font: 500 12px var(--mono); color: #3D3D3D; }
+.sug .src { padding: 6px 10px; font-size: 11px; color: var(--gray); border-top: 1px solid #D9D9D9; }
 .stars { display: flex; gap: 6px; }
 .stars button { width: 44px; height: 44px; border: 2px solid var(--black); background: var(--white); font: 600 14px var(--mono); }
 .stars button.on { background: var(--yellow); }
@@ -58,7 +67,7 @@ form { display: grid; gap: 18px; }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="assets/site.js?v=261223b"></script>
-<script src="assets/records.js?v=261223c"></script>
+<script src="assets/records.js?v=261223d"></script>
 <script>
 (function () {
   Site.header("checkin.html");
@@ -73,8 +82,10 @@ form { display: grid; gap: 18px; }
   var pub = Promise.all([
     Site.load("theaters").catch(function () { return []; }),
     Site.load("showtimes").catch(function () { return []; }),
-    Site.load("films").catch(function () { return []; })
+    Site.load("films").catch(function () { return []; }),
+    Site.load("config").catch(function () { return {}; })
   ]).then(function (r) {
+    data.tmdbKey = (r[3] && r[3].tmdb_key) || "";
     data.theaters = r[0].map(function (t) { return t.name || t.id; });
     r[1].forEach(function (doc) { (doc.shows || []).forEach(function (s) { s.theater = doc.theater; data.shows.push(s); }); });
     data.films = r[2].map(function (x) { return x.title_ko || x.id; });
@@ -121,6 +132,8 @@ form { display: grid; gap: 18px; }
         }).join("") + "</div>" : "") +
         '<input class="input" id="film" list="filmlist" placeholder="영화 제목" value="' + Site.esc(f.film) + '">' +
         '<datalist id="filmlist">' + titles.map(function (t) { return '<option value="' + Site.esc(t) + '">'; }).join("") + "</datalist>" +
+        '<div class="sug" id="sug" role="listbox" aria-label="영화 검색 결과"></div>' +
+        (data.tmdbKey ? '<span class="hint">목록에 없는 영화는 제목을 두 글자 이상 치면 찾아 드려요.</span>' : "") +
         (shows.length ? '<span class="hint">그날 이 극장 상영작이에요. 누르면 바로 채워집니다.</span>' : "") + "</div>" +
       '<fieldset class="field" style="border:0"><legend>상영 형태</legend><div class="seg fmts">' +
         ["디지털", "35mm", "IMAX", "Dolby", "ScreenX", "4DX"].map(function (x) { return '<button type="button" data-format="' + x + '" class="' + (f.format === x ? "on" : "") + '">' + x + "</button>"; }).join("") +
@@ -136,6 +149,48 @@ form { display: grid; gap: 18px; }
       "</form>";
     document.getElementById("app").innerHTML = html;
   }
+
+  // 목록에 없는 영화: TMDB에서 제목으로 찾아 고르면 포스터·연도도 함께 저장한다
+  var sugTimer = null, sugSeq = 0;
+  function titleList() {
+    return data.shows.map(function (s) { return s.title; }).concat(data.films);
+  }
+  function searchTmdb(qv) {
+    var box = document.getElementById("sug");
+    if (!box) return;
+    var seq = ++sugSeq;
+    var url = "https://api.themoviedb.org/3/search/movie?api_key=" + encodeURIComponent(data.tmdbKey) +
+      "&language=ko-KR&include_adult=false&query=" + encodeURIComponent(qv);
+    fetch(url).then(function (r) { return r.ok ? r.json() : { results: [] }; }).then(function (j) {
+      if (seq !== sugSeq) return;
+      var rows = (j.results || []).slice(0, 6);
+      box.innerHTML = !rows.length ? "" : rows.map(function (m) {
+        var year = (m.release_date || "").slice(0, 4);
+        var poster = m.poster_path ? "https://image.tmdb.org/t/p/w185" + m.poster_path : "";
+        return '<button type="button" role="option" data-tmdb="' + m.id + '" data-title="' + Site.esc(m.title || m.original_title) + '" data-year="' + Site.esc(year) +
+          '" data-poster="' + Site.esc(poster) + '"><i' + (poster ? ' style="background-image:url(\'' + Site.esc(poster) + '\')"' : "") + "></i><span><b>" + Site.esc(m.title || m.original_title) +
+          "</b><small>" + Site.esc([year, m.original_title !== m.title ? m.original_title : ""].filter(Boolean).join(" · ")) + "</small></span></button>";
+      }).join("") + (rows.length ? '<div class="src">검색 결과: TMDB</div>' : "");
+    }).catch(function () { if (seq === sugSeq) box.innerHTML = ""; });
+  }
+  document.addEventListener("input", function (e) {
+    if (e.target.id !== "film" || !data.tmdbKey) return;
+    var qv = e.target.value.trim();
+    if (f.tmdb && f.tmdb.title !== qv) f.tmdb = null;
+    clearTimeout(sugTimer);
+    var box = document.getElementById("sug");
+    if (qv.length < 2 || titleList().indexOf(qv) >= 0) { sugSeq++; if (box) box.innerHTML = ""; return; }
+    sugTimer = setTimeout(function () { searchTmdb(qv); }, 350);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tmdb]");
+    if (!b) return;
+    sync();
+    f.film = b.dataset.title; f.time = "";
+    f.tmdb = { id: +b.dataset.tmdb, title: b.dataset.title, year: b.dataset.year, poster: b.dataset.poster };
+    sugSeq++;
+    render();
+  });
 
   function sync() {
     var g = function (id) { var el = document.getElementById(id); return el ? el.value : ""; };
@@ -177,6 +232,7 @@ form { display: grid; gap: 18px; }
     var msg = document.getElementById("msg");
     if (!theater || !f.film) { msg.innerHTML = '<p class="err">극장과 영화는 꼭 적어 주세요.</p>'; return; }
     var rec = Object.assign({}, f, { theater: theater });
+    if (f.tmdb && f.tmdb.title === f.film) { rec.tmdb_id = f.tmdb.id; rec.poster = f.tmdb.poster; rec.year = f.tmdb.year; }
     var before = data.visits.filter(function (v) { return v.id !== editId; });
     var firstHere = !before.some(function (v) { return v.theater === theater; });
     var recP = editId ? Promise.resolve(false) : Records.markWatched(rec.film);

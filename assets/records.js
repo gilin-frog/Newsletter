@@ -63,6 +63,8 @@ var Records = (function () {
       time: rec.time || "", gv: !!rec.gv, rating: rec.rating || null, note: rec.note || "", updatedAt: now
     };
     if (rec.recommended) data.recommended = true;
+    // 목록에 없는 영화를 TMDB에서 골랐을 때만 붙는다
+    if (rec.tmdb_id) { data.tmdb_id = rec.tmdb_id; data.poster = rec.poster || ""; data.year = rec.year || ""; }
     if (id) return col().doc(id).set(data, { merge: true }).then(function () { return id; });
     data.createdAt = now;
     return col().add(data).then(function (ref) { return ref.id; });
