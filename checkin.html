@@ -57,8 +57,8 @@ form { display: grid; gap: 18px; }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="assets/site.js?v=261222e"></script>
-<script src="assets/records.js?v=261222d"></script>
+<script src="assets/site.js?v=261223"></script>
+<script src="assets/records.js?v=261223"></script>
 <script>
 (function () {
   Site.header("checkin.html");
@@ -179,14 +179,18 @@ form { display: grid; gap: 18px; }
     var rec = Object.assign({}, f, { theater: theater });
     var before = data.visits.filter(function (v) { return v.id !== editId; });
     var firstHere = !before.some(function (v) { return v.theater === theater; });
-    Records.save(rec, editId).then(function () {
+    var recP = editId ? Promise.resolve(false) : Records.markWatched(rec.film);
+    recP.then(function (fromRec) {
+      if (fromRec) rec.recommended = true;
+      return Records.save(rec, editId).then(function () { return fromRec; });
+    }).then(function (fromRec) {
       if (editId) { location.href = "passport.html"; return; }
       var theaterCount = before.map(function (v) { return v.theater; }).concat(theater).filter(function (x, i, a) { return a.indexOf(x) === i; }).length;
       var visitsHere = before.filter(function (v) { return v.theater === theater; }).length + 1;
       // 저장하면 내 Passport로 이동하고, 거기 맨 위에 도장 안내를 띄운다
       try {
         sessionStorage.setItem("stampBanner", JSON.stringify({
-          theater: theater, date: rec.date, film: rec.film, first: firstHere,
+          theater: theater, date: rec.date, film: rec.film, first: firstHere, rec: fromRec,
           visitsHere: visitsHere, theaterCount: theaterCount, total: before.length + 1
         }));
       } catch (e) {}

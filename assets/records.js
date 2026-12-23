@@ -59,6 +59,7 @@ var Records = (function () {
       date: rec.date, theater: rec.theater, film: rec.film, format: rec.format || "디지털",
       time: rec.time || "", gv: !!rec.gv, rating: rec.rating || null, note: rec.note || "", updatedAt: now
     };
+    if (rec.recommended) data.recommended = true;
     if (id) return col().doc(id).set(data, { merge: true }).then(function () { return id; });
     data.createdAt = now;
     return col().add(data).then(function (ref) { return ref.id; });
@@ -161,7 +162,11 @@ var Records = (function () {
   // ---- 영화 추천 (익명, 테스트 1단계: 서버 기능 없이) ----
   // recs_pool/{uid}          = { on }       받기를 켠 사람 목록 (uid만, 이름 없음)
   // users/{받는 uid}/inbox/{id} = { film, phrase, note, sentAt, read }  보낸 사람 정보는 저장하지 않음
-  // users/{내 uid}/sent/{id}    = { film, phrase, note, sentAt }        하루 3번 제한 확인용
+  // users/{내 uid}/sent/{id}    = { film, phrase, note, sentAt }        하루 3번 제한 확인용 (id는 받은 쪽 inbox와 같다)
+  // alias_of/{uid}             = { alias }   보낸 사람 표시용 무작위 이름. 나만 읽고, 한 번 정하면 못 바꾼다
+  // users/{내 uid}/blocks/{alias}            차단한 보낸 사람. 규칙이 이 사람의 추천을 막는다
+  // rec_reports/{id}           신고 (운영자만 Firebase 콘솔에서 봄)
+  // rec_seen/{id}              받은 사람이 그 영화를 보러 갔다는 표시. 보낸 사람만 읽을 수 있다
   var PHRASES = ["극장에서 꼭 보세요", "혼자 보기 좋아요", "마지막 장면이 오래 남아요", "필름 상영이면 더 좋아요"];
   var SEND_PER_DAY = 3;
   function ts(t) { return t ? (t.toMillis ? t.toMillis() : (t.seconds || 0) * 1000) : 0; }
@@ -192,7 +197,67 @@ var Records = (function () {
       return n;
     });
   }
+  var aliasP = null, aliasUid = null;
+  function myAlias() {
+    if (aliasP && aliasUid === user.uid) return aliasP;
+    aliasUid = user.uid;
+    var ref = db.collection("alias_of").doc(user.uid);
+    aliasP = ref.get().then(function (d) {
+      if (d.exists && d.data().alias) return d.data().alias;
+      var abc = "abcdefghijklmnopqrstuvwxyz0123456789", a = "";
+      var r = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(r);
+      for (var i = 0; i < 20; i++) a += abc[r[i] % abc.length];
+      return ref.set({ alias: a, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function () { return a; });
+    });
+    aliasP.catch(function () { aliasP = null; });
+    return aliasP;
+  }
+  function blockRec(x) {
+    if (!x.from) return Promise.reject(new Error("예전에 받은 추천이라 보낸 사람을 차단할 수 없어요. 지우기만 할 수 있어요."));
+    var me = db.collection("users").doc(user.uid);
+    return me.collection("blocks").doc(x.from).set({ at: firebase.firestore.FieldValue.serverTimestamp() }).then(function () {
+      return me.collection("inbox").where("from", "==", x.from).get();
+    }).then(function (snap) {
+      var b = db.batch(); snap.forEach(function (d) { b.delete(d.ref); }); return b.commit();
+    });
+  }
+  function reportRec(x) {
+    return db.collection("rec_reports").add({
+      reporter: user.uid, from: x.from || "", film: x.film || "", phrase: x.phrase || "", note: x.note || "",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function () { return x.from ? blockRec(x) : dropRec(x.id); });
+  }
+  // 관람 체크한 영화가 받은 추천에 있으면 '보러 갔어요'로 표시하고, 보낸 사람에게 알린다
+  function markWatched(film) {
+    var key = Site.norm(film || "");
+    return inbox().then(function (rows) {
+      var hit = rows.filter(function (x) { return !x.watched && Site.norm(x.film || "") === key; });
+      return Promise.all(hit.map(function (x) {
+        return db.collection("users").doc(user.uid).collection("inbox").doc(x.id).set({ watched: true, read: true }, { merge: true }).then(function () {
+          return db.collection("rec_seen").doc(x.id).set({ at: firebase.firestore.FieldValue.serverTimestamp() }).catch(function () {});
+        });
+      })).then(function () { return hit.length > 0; });
+    }).catch(function () { return false; });
+  }
+  // 내가 보낸 추천 중 누군가 보러 간 것 (아직 안 알린 것만 new로 센다)
+  function sentSeen() {
+    var sent = db.collection("users").doc(user.uid).collection("sent");
+    return sent.get().then(function (snap) {
+      var rows = []; snap.forEach(function (d) { var v = d.data(); v.id = d.id; rows.push(v); });
+      rows = rows.filter(function (v) { return v.from; }).sort(function (a, b) { return ts(b.sentAt) - ts(a.sentAt); }).slice(0, 30);
+      return Promise.all(rows.map(function (v) {
+        if (v.seen) return v;
+        return db.collection("rec_seen").doc(v.id).get().then(function (d) { v.newSeen = d.exists; return v; }).catch(function () { return v; });
+      }));
+    }).then(function (rows) {
+      var fresh = rows.filter(function (v) { return v.newSeen; });
+      return Promise.all(fresh.map(function (v) { return sent.doc(v.id).set({ seen: true }, { merge: true }); })).then(function () {
+        return { total: rows.filter(function (v) { return v.seen || v.newSeen; }).length, fresh: fresh.map(function (v) { return v.film; }) };
+      });
+    });
+  }
   // 받기를 켠 사람 중 무작위 한 명(나 제외)에게 보낸다. 아무도 없으면 테스트로 나에게 보낸다.
+  // 받는 사람이 나를 차단했으면 규칙이 거절하므로, 다른 사람에게 다시 시도한다.
   function sendRec(film, phrase, note) {
     note = String(note || "").trim().slice(0, 40);
     if (!film) return Promise.reject(new Error("보낼 영화를 골라 주세요."));
@@ -201,16 +266,26 @@ var Records = (function () {
     return sentToday().then(function (n) {
       sent = n;
       if (n >= SEND_PER_DAY) throw new Error("오늘은 " + SEND_PER_DAY + "번 모두 보냈어요. 내일 다시 보낼 수 있어요.");
-      return db.collection("recs_pool").get();
-    }).then(function (snap) {
-      var ids = [];
-      snap.forEach(function (d) { if (d.data().on && d.id !== user.uid) ids.push(d.id); });
-      var to = ids.length ? ids[Math.floor(Math.random() * ids.length)] : user.uid;
-      var now = firebase.firestore.FieldValue.serverTimestamp();
-      var b = db.batch();
-      b.set(db.collection("users").doc(to).collection("inbox").doc(), { film: film, phrase: phrase, note: note, sentAt: now, read: false });
-      b.set(db.collection("users").doc(user.uid).collection("sent").doc(), { film: film, phrase: phrase, note: note, sentAt: now });
-      return b.commit().then(function () { return { toSelf: to === user.uid, left: SEND_PER_DAY - sent - 1 }; });
+      return Promise.all([db.collection("recs_pool").get(), myAlias()]);
+    }).then(function (r) {
+      var ids = [], from = r[1];
+      r[0].forEach(function (d) { if (d.data().on && d.id !== user.uid) ids.push(d.id); });
+      for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
+      var tries = ids.length ? ids.slice(0, 5) : [user.uid];
+      function attempt(k) {
+        var to = tries[k];
+        var id = db.collection("rec_seen").doc().id;
+        var now = firebase.firestore.FieldValue.serverTimestamp();
+        var b = db.batch();
+        b.set(db.collection("users").doc(to).collection("inbox").doc(id), { film: film, phrase: phrase, note: note, sentAt: now, read: false, from: from });
+        b.set(db.collection("users").doc(user.uid).collection("sent").doc(id), { film: film, phrase: phrase, note: note, sentAt: now, from: from });
+        return b.commit().then(function () { return { toSelf: to === user.uid, left: SEND_PER_DAY - sent - 1 }; }, function (e) {
+          if (e && e.code === "permission-denied" && k + 1 < tries.length) return attempt(k + 1);
+          if (e && e.code === "permission-denied" && ids.length) throw new Error("지금은 보낼 수 있는 관객이 없어요. 잠시 뒤 다시 시도해 주세요.");
+          throw e;
+        });
+      }
+      return attempt(0);
     }).catch(function (e) {
       if (e && e.code === "permission-denied") throw new Error("추천 보내기 권한이 없습니다. Firestore 규칙에 영화 추천 부분을 추가해야 합니다.");
       throw e;
@@ -218,6 +293,6 @@ var Records = (function () {
   }
 
   return { sendReport: sendReport, currentUser: currentUser, getPicks: getPicks, savePicks: savePicks, onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
-    PHRASES: PHRASES, SEND_PER_DAY: SEND_PER_DAY, recvOn: recvOn, setRecv: setRecv, inbox: inbox, markRead: markRead, dropRec: dropRec, sentToday: sentToday, sendRec: sendRec,
+    PHRASES: PHRASES, SEND_PER_DAY: SEND_PER_DAY, recvOn: recvOn, setRecv: setRecv, inbox: inbox, markRead: markRead, dropRec: dropRec, blockRec: blockRec, reportRec: reportRec, markWatched: markWatched, sentSeen: sentSeen, sentToday: sentToday, sendRec: sendRec,
     getProfile: getProfile, setHandle: setHandle, checkHandle: checkHandle, normHandle: normHandle, nextChange: nextChange };
 })();

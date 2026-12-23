@@ -40,6 +40,7 @@ body { background: var(--white); }
 .sec-h .m { font: 400 13px var(--sans); }
 .stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
 .stp { height: 150px; border: 3px solid var(--black); outline: 1px solid var(--black); outline-offset: -8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: var(--yellow); }
+.stp.rec { background: var(--black); color: var(--yellow); outline-color: var(--yellow); }
 .stp .a { display: flex; justify-content: space-between; font: 600 11px var(--mono); letter-spacing: .1em; }
 .stp .n { font-size: 18px; font-weight: 700; line-height: 1.25; word-break: keep-all; }
 .stp .f { font: 400 12px var(--mono); }
@@ -87,8 +88,8 @@ body { background: var(--white); }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="assets/site.js?v=261222e"></script>
-<script src="assets/records.js?v=261222d"></script>
+<script src="assets/site.js?v=261223"></script>
+<script src="assets/records.js?v=261223"></script>
 <script>
 (function () {
   Site.header("passport.html");
@@ -124,7 +125,8 @@ body { background: var(--white); }
       '</div><div class="d">' + String(b.date || "").replace(/-/g, ".") + "</div></div></div>" +
       '<div class="tx"><div class="k">' + (b.first ? "NEW STAMP" : "STAMPED") + '</div><div class="h">' +
       (b.first ? "새 도장을 받았어요" : Site.esc(b.theater) + " " + b.visitsHere + "번째 방문") + "</div>" +
-      '<div class="m">' + Site.esc(b.film || "") + " 기록 완료 · " + b.theaterCount + "번째 극장 · " + b.total + "번째 관람</div></div></div>";
+      '<div class="m">' + Site.esc(b.film || "") + " 기록 완료 · " + b.theaterCount + "번째 극장 · " + b.total + "번째 관람</div>" +
+      (b.rec ? '<div class="m"><span class="tag">추천받은 영화</span> 누군가 보내 준 추천을 보러 왔어요. 보낸 사람에게도 알려 줄게요.</div>' : "") + "</div></div>";
   }
 
   function render() {
@@ -143,6 +145,7 @@ body { background: var(--white); }
       (info && info.country || []).forEach(function (c) { countries[c] = 1; });
     });
     var filmCount = vs.filter(function (v) { return v.format === "35mm"; }).length;
+    var recCount = vs.filter(function (v) { return v.recommended; }).length;
     var grade = GRADES.filter(function (g) { return vs.length >= g[0]; })[0][1];
     var name = prof.handle ? "@" + prof.handle : (user.displayName || user.email || "");
     var issued = visits.length ? visits[0].date.replace(/-/g, ".") : now.date.replace(/-/g, ".");
@@ -176,7 +179,9 @@ body { background: var(--white); }
           '<div class="a"><span>ADMITTED</span><span>No.' + String(i + 1).padStart(2, "0") + "</span></div>" +
           '<div class="n">' + Site.esc(t.name) + '</div><div class="f"><span class="fk">첫 방문</span> ' + dot(t.first) + "</div></div>" +
           '<div class="cap">' + t.count + "회 방문</div></div>";
-      }).join("") + "</div>";
+      }).join("") +
+      (recCount ? '<div><div class="stp rec" style="transform:rotate(1deg)"><div class="a"><span>RECOMMENDED</span><span>' + recCount + '</span></div>' +
+        '<div class="n">추천받은 영화</div><div class="f">모르는 관객이 보낸 영화를 보러 감</div></div><div class="cap">' + recCount + "편</div></div>" : "") + "</div>";
     }
     html += "</section>";
 
@@ -189,7 +194,7 @@ body { background: var(--white); }
           var info = filmInfo[Site.norm(v.film)];
           var sub = info ? (info.director || []).join(", ") : "";
           var re = info && info.release_status === "재개봉";
-          var fmt = '<span class="tag">' + (v.format === "35mm" ? "필름상영" : (v.format || "디지털")) + "</span>" + (v.gv ? '<span class="tag">GV</span>' : "");
+          var fmt = '<span class="tag">' + (v.format === "35mm" ? "필름상영" : (v.format || "디지털")) + "</span>" + (v.gv ? '<span class="tag">GV</span>' : "") + (v.recommended ? '<span class="tag">추천받음</span>' : "");
           return '<tr data-id="' + v.id + '" title="눌러서 고치기"><td class="mono">' + v.no + '</td><td class="mono">' + dot(v.date) + "</td><td>" + Site.esc(v.theater) +
             "</td><td><strong>" + Site.esc(v.film) + "</strong>" + (sub || re ? '<div class="hint">' + Site.esc(sub) + (re ? ' <span class="tag">재개봉</span>' : "") + "</div>" : "") + "</td><td>" + fmt +
             '</td><td class="mono">' + (v.rating ? (+v.rating).toFixed(1) : "-") + '</td><td class="q">' + Site.esc(v.note || "") + "</td></tr>";
