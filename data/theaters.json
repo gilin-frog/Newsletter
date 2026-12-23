@@ -51,7 +51,7 @@
   "lat": null,
   "lng": null,
   "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=indieart&CinemaCd=000065",
-  "booking_platform": null,
+  "booking_platform": "디트릭스",
   "instagram": null,
   "homepage": "https://deosup.com/",
   "screens": null,
@@ -84,28 +84,6 @@
   "id": "라이카시네마",
   "sections": {
    "극장 소개": "연희동 예술영화관. 홈페이지에 주 단위 상영시간표를 이미지로 올리고, 예매는 디트릭스로 받는다."
-  },
-  "programs": []
- },
- {
-  "name": "무비랜드",
-  "name_en": null,
-  "area": "성수",
-  "address": "서울 성동구 연무장길 5-5",
-  "lat": null,
-  "lng": null,
-  "booking_url": null,
-  "booking_platform": null,
-  "instagram": null,
-  "homepage": "https://movieland.co",
-  "screens": null,
-  "stamp": null,
-  "tags": [
-   "큐레이션 극장"
-  ],
-  "id": "무비랜드",
-  "sections": {
-   "극장 소개": "2024년 2월 성수동에 문을 연 30석 극장. 매달 한 명의 큐레이터가 상영작을 고른다."
   },
   "programs": []
  },
@@ -160,7 +138,7 @@
   "address": "서울 마포구 월드컵북로 400 한국영상자료원",
   "lat": null,
   "lng": null,
-  "booking_url": null,
+  "booking_url": "https://www.koreafilm.or.kr/cinematheque/calendar/screenings",
   "booking_platform": "자체",
   "instagram": null,
   "homepage": "https://www.koreafilm.or.kr/cinematheque",
@@ -170,6 +148,7 @@
    "시네마테크",
    "무료"
   ],
+  "booking_label": "상영 일정 (예매는 KOFA 로그인)",
   "id": "시네마테크KOFA",
   "sections": {
    "극장 소개": "한국영상자료원 안 시네마테크(1관 321석, 2관 150석). 모든 상영이 무료지만 좌석 예매와 발권이 필요하다. 일·월요일 휴관."
