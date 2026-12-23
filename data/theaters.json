@@ -31,7 +31,7 @@
   "booking_url": "https://moviee.co.kr/Theater/Index?thsynid=121",
   "booking_platform": "무비이",
   "instagram": null,
-  "homepage": null,
+  "homepage": "https://kucinema.net/",
   "screens": null,
   "stamp": null,
   "tags": [
@@ -50,10 +50,10 @@
   "address": "서울 노원구 노해로 480 조광빌딩 B1·B2층",
   "lat": null,
   "lng": null,
-  "booking_url": null,
+  "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=indieart&CinemaCd=000065",
   "booking_platform": null,
   "instagram": null,
-  "homepage": null,
+  "homepage": "https://deosup.com/",
   "screens": null,
   "stamp": null,
   "tags": [
@@ -191,7 +191,7 @@
   "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=cinecube&CinemaCd=000003",
   "booking_platform": "디트릭스",
   "instagram": null,
-  "homepage": null,
+  "homepage": "https://www.cinecube.co.kr/",
   "screens": null,
   "stamp": null,
   "tags": [
@@ -210,7 +210,7 @@
   "address": "서울 성북구 아리랑로 82",
   "lat": null,
   "lng": null,
-  "booking_url": null,
+  "booking_url": "https://www.dtryx.com/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E",
   "booking_platform": null,
   "instagram": null,
   "homepage": "https://cine.arirang.go.kr:8443/",
@@ -235,7 +235,7 @@
   "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=etc&CinemaCd=000162",
   "booking_platform": "디트릭스",
   "instagram": null,
-  "homepage": null,
+  "homepage": "https://litt.ly/artnine",
   "screens": null,
   "stamp": null,
   "tags": [
@@ -257,7 +257,7 @@
   "booking_url": "https://www.dtryx.com/cinema/main.do?cgid=FE8EF4D2-F22D-4802-A39A-D58F23A29C1E&BrandCd=indieart&CinemaCd=000067",
   "booking_platform": "디트릭스",
   "instagram": null,
-  "homepage": null,
+  "homepage": "https://arthousemomo.co.kr/",
   "screens": null,
   "stamp": null,
   "tags": [
@@ -325,7 +325,7 @@
   "booking_url": "https://moviee.co.kr/Theater/Index?thsynid=130",
   "booking_platform": "무비이",
   "instagram": null,
-  "homepage": null,
+  "homepage": "http://www.filmforum.kr/",
   "screens": null,
   "stamp": null,
   "tags": [
