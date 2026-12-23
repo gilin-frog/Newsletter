@@ -195,6 +195,7 @@
         var th = D.theaters[doc.theater] || {};
         s.area = th.area || "";
         s.url = th.booking_url || "";
+        s.bkLabel = th.booking_label || "예매";
         s.tags = tagsOf(s);
         s.name = cleanTitle(s.title);
         D.shows.push(s);
@@ -229,7 +230,7 @@
   function thLinks(t) {
     var out = [];
     if (t.homepage) out.push('<a href="' + Site.esc(t.homepage) + '" target="_blank" rel="noopener">홈페이지</a>');
-    if (t.booking_url) out.push('<a href="' + Site.esc(t.booking_url) + '" target="_blank" rel="noopener">예매</a>');
+    if (t.booking_url) out.push('<a href="' + Site.esc(t.booking_url) + '" target="_blank" rel="noopener">' + Site.esc(t.booking_label || "예매") + "</a>");
     return out.join("");
   }
   function thInfoHTML(name) {
@@ -277,7 +278,7 @@
             (progOf(s) ? '<span class="tag">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
           return '<div class="fr' + (past && !notOver(s) ? " past" : "") + '"><span class="tm">' + Site.esc(s.start) + "</span>" +
             '<span class="wh"><b>' + Site.esc(s.theater) + "</b>" + (s.screen ? " · " + Site.esc(s.screen) : "") + (tags ? " " + tags : "") + "</span>" +
-            (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매</a>' : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크</a>' : "<span></span>") + "</div>";
+            (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">' + Site.esc(s.bkLabel) + "</a>" : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크</a>' : "<span></span>") + "</div>";
         }).join("") + "</section>";
     }).join("");
   }
@@ -375,7 +376,7 @@
           '<div class="wh"><b>' + Site.esc(s.theater) + "</b></div>" + (s.screen ? '<div class="sc">' + Site.esc(s.screen) + "</div>" : "") +
           (tags ? '<div class="tg">' + tags + "</div>" : "") +
           '<div class="rpw"><button type="button" class="rp-link" data-report data-film="' + Site.esc(s.name) + '" data-theater="' + Site.esc(s.theater) + '" data-date="' + Site.esc(s.date) + '" data-time="' + Site.esc(s.start) + '">정보가 틀렸어요</button></div></div>' +
-          (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">예매</a>' : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크</a>' : "<span></span>") +
+          (s.url && !past ? '<a class="bk" href="' + Site.esc(s.url) + '" target="_blank" rel="noopener">' + Site.esc(s.bkLabel) + "</a>" : past ? '<a class="bk ck" href="' + Site.esc(checkUrl(s)) + '">관람 체크</a>' : "<span></span>") +
           "</article>";
       });
       document.getElementById("list").innerHTML = html;
