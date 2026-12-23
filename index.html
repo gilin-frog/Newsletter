@@ -320,11 +320,12 @@
     }).join("");
   }
 
+  // 아직 시작 전이거나 지금 상영 중인 회차 (영화별 보기와 시간순 보기가 함께 쓴다)
+  function notOver(s) { return s.start >= now.time || (s.end && (s.end > now.time || s.end < s.start)); }
+
   function render() {
     var isToday = state.day === now.date;
     var ofDay = D.shows.filter(function (s) { return s.date === state.day; });
-    // 아직 시작 전이거나 지금 상영 중인 회차 (상영 중인 회차에는 관람 체크 버튼이 붙는다)
-    function notOver(s) { return s.start >= now.time || (s.end && (s.end > now.time || s.end < s.start)); }
     var upcoming = ofDay.filter(function (s) { return !isToday || notOver(s); });
 
     // 머리글
