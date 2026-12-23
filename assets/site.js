@@ -74,7 +74,7 @@ var Site = (function () {
     var fb = "https://www.gstatic.com/firebasejs/9.23.0/firebase-";
     var chain = window.firebase ? Promise.resolve() :
       loadScript(fb + "app-compat.js").then(function () { return loadScript(fb + "auth-compat.js"); }).then(function () { return loadScript(fb + "firestore-compat.js"); });
-    return chain.then(function () { return window.Records ? null : loadScript("assets/records.js?v=261223b"); });
+    return chain.then(function () { return window.Records ? null : loadScript("assets/records.js?v=261223c"); });
   }
   function openReport(el) {
     ensureRecords()

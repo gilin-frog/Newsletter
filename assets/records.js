@@ -82,9 +82,14 @@ var Records = (function () {
   }
   function currentUser() { init(); return user; }
   // 개봉 일정의 내 Pick: users/{uid}/picks/mypicks = { picks: {영화ID: true}, updatedAt }
-  function picksRef() { return db.collection("users").doc(user.uid).collection("picks").doc("mypicks"); }
-  function getPicks() { return picksRef().get().then(function (d) { return (d.exists && d.data().picks) || {}; }); }
-  function savePicks(picks) { return picksRef().set({ picks: picks, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
+  // 개봉 일정의 내 Pick: users/{uid} 한 문서의 picks 칸 (ID와 같은 문서라 페이지마다 한 번만 읽는다)
+  function getPicks() { return getProfile().then(function (p) { return p.picks || {}; }); }
+  function savePicks(picks) {
+    return getProfile().then(function () {
+      if (profile) profile.picks = picks;
+      return meRef().update({ picks: picks, picksUpdatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    });
+  }
   function remove(id) { return col().doc(id).delete(); }
 
   // ---- 내 ID ----
@@ -93,9 +98,25 @@ var Records = (function () {
     "claude", "tmdb", "kobis", "newsletter", "passport", "cinephile", "null", "undefined", "me",
     "관리자", "운영자", "운영진", "시네필", "뭐볼까", "이번주에뭐볼까", "공식"];
   var CHANGE_DAYS = 30;
-  function profileRef() { return db.collection("users").doc(user.uid).collection("profile").doc("main"); }
-  function getProfile() {
-    return profileRef().get().then(function (d) { profile = d.exists ? d.data() : {}; return profile; });
+  // 내 정보는 users/{uid} 문서 하나에 모은다: { v, handle, handleChangedAt, picks, picksUpdatedAt }
+  // 예전 위치(profile/main, picks/mypicks)에 있던 것은 처음 한 번만 옮겨 온다.
+  function meRef() { return db.collection("users").doc(user.uid); }
+  var profileP = null, profileUid = null;
+  function getProfile(fresh) {
+    if (!fresh && profileP && profileUid === user.uid) return profileP;
+    profileUid = user.uid;
+    var me = meRef();
+    profileP = me.get().then(function (d) {
+      if (d.exists && d.data().v) return d.data();
+      return Promise.all([me.collection("profile").doc("main").get(), me.collection("picks").doc("mypicks").get()]).then(function (old) {
+        var p = old[0].exists ? old[0].data() : {}, k = old[1].exists ? old[1].data() : {};
+        var doc = { v: 1, picks: k.picks || {} };
+        if (p.handle) { doc.handle = p.handle; doc.handleChangedAt = p.handleChangedAt || firebase.firestore.FieldValue.serverTimestamp(); }
+        return me.set(doc).then(function () { return me.get(); }).then(function (d2) { return d2.data(); });
+      });
+    }).then(function (data) { profile = data || {}; return profile; });
+    profileP.catch(function () { profileP = null; });
+    return profileP;
   }
   function normHandle(h) { return String(h || "").trim().replace(/^@/, "").toLowerCase(); }
   // 형식 검사: 문제가 있으면 이유를, 없으면 ""를 돌려준다
@@ -119,7 +140,7 @@ var Records = (function () {
   function setHandle(raw) {
     var h = normHandle(raw), err = checkHandle(h);
     if (err) return Promise.reject(new Error(err));
-    return getProfile().then(function (p) {
+    return getProfile(true).then(function (p) {
       if (p.handle === h) return h;
       var next = nextChange(p);
       if (next) throw new Error("ID는 30일에 한 번 바꿀 수 있어요. " + next.toISOString().slice(0, 10) + "부터 바꿀 수 있습니다.");
@@ -127,10 +148,10 @@ var Records = (function () {
       return ref.get().then(function (d) {
         if (d.exists && d.data().uid !== user.uid) throw new Error("이미 누군가 쓰고 있는 ID예요.");
         var b = db.batch();
-        b.set(profileRef(), { handle: h, handleChangedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        b.update(meRef(), { handle: h, handleChangedAt: firebase.firestore.FieldValue.serverTimestamp() });
         b.set(ref, { uid: user.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
         if (p.handle) b.delete(db.collection("handles").doc(p.handle));
-        return b.commit().then(function () { return getProfile(); }).then(function () { topAuth(user); return h; });
+        return b.commit().then(function () { return getProfile(true); }).then(function () { topAuth(user); return h; });
       });
     }).catch(function (e) {
       if (e && e.code === "permission-denied") throw new Error("ID 저장 권한이 없습니다. Firestore 규칙에 handles 부분을 추가해야 합니다.");
@@ -226,14 +247,14 @@ var Records = (function () {
   }
   function reportRec(x) {
     return db.collection("rec_reports").add({
-      reporter: user.uid, from: x.from || "", film: x.film || "", phrase: x.phrase || "", note: x.note || "",
+      reporter: user.uid, from: x.from || "", g: x.g || "", film: x.film || "", phrase: x.phrase || "", note: x.note || "",
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(function () { return x.from ? blockRec(x) : dropRec(x.id); });
+    }).then(function () { return x.g ? null : x.from ? blockRec(x) : dropRec(x.id); });
   }
   // 관람 체크한 영화가 받은 추천에 있으면 '보러 갔어요'로 표시하고, 보낸 사람에게 알린다
   function markWatched(film) {
     var key = Site.norm(film || "");
-    return inbox().then(function (rows) {
+    var fromInbox = inbox().then(function (rows) {
       var hit = rows.filter(function (x) { return !x.watched && Site.norm(x.film || "") === key; });
       return Promise.all(hit.map(function (x) {
         return db.collection("users").doc(user.uid).collection("inbox").doc(x.id).set({ watched: true, read: true }, { merge: true }).then(function () {
@@ -241,13 +262,26 @@ var Records = (function () {
         });
       })).then(function () { return hit.length > 0; });
     }).catch(function () { return false; });
+    // 친구 그룹에서 다른 사람이 추천한 영화를 봤으면 그 추천에도 '보러 갔어요'를 남긴다
+    var fromGroups = Promise.all([myGroups(), mySentIds()]).then(function (r) {
+      var mine = r[1];
+      return Promise.all(r[0].map(function (g) {
+        return groupRecs(g.id).then(function (recs) {
+          var hit = recs.filter(function (x) { return !mine[x.id] && Site.norm(x.film || "") === key; });
+          return Promise.all(hit.map(function (x) {
+            return db.collection("rec_seen").doc(x.id).set({ at: firebase.firestore.FieldValue.serverTimestamp(), g: g.id }).catch(function () {});
+          })).then(function () { return hit.length > 0; });
+        });
+      }));
+    }).then(function (a) { return a.some(Boolean); }).catch(function () { return false; });
+    return Promise.all([fromInbox, fromGroups]).then(function (a) { return a[0] || a[1]; });
   }
   // 내가 보낸 추천 중 누군가 보러 간 것 (아직 안 알린 것만 new로 센다)
   function sentSeen() {
     var sent = db.collection("users").doc(user.uid).collection("sent");
     return sent.get().then(function (snap) {
       var rows = []; snap.forEach(function (d) { var v = d.data(); v.id = d.id; rows.push(v); });
-      rows = rows.filter(function (v) { return v.from; }).sort(function (a, b) { return ts(b.sentAt) - ts(a.sentAt); }).slice(0, 30);
+      rows = rows.filter(function (v) { return v.from || v.g; }).sort(function (a, b) { return ts(b.sentAt) - ts(a.sentAt); }).slice(0, 30);
       return Promise.all(rows.map(function (v) {
         if (v.seen) return v;
         return db.collection("rec_seen").doc(v.id).get().then(function (d) { v.newSeen = d.exists; return v; }).catch(function () { return v; });
@@ -259,6 +293,67 @@ var Records = (function () {
       });
     });
   }
+  // ---- 친구 그룹 (초대 링크로 모인 사람끼리 익명 추천) ----
+  // groups/{gid}            = { name, owner, members[uid], code, createdAt }  멤버만 읽음
+  // groups/{gid}/recs/{id}  = { film, phrase, note, sentAt }  보낸 사람은 저장하지 않음 (내 sent에 같은 id로 남김)
+  var GROUP_MIN = 4, GROUP_MAX = 20;
+  function randCode(n) {
+    var abc = "abcdefghjkmnpqrstuvwxyz23456789", s = "", r = new Uint8Array(n);
+    (window.crypto || window.msCrypto).getRandomValues(r);
+    for (var i = 0; i < n; i++) s += abc[r[i] % abc.length];
+    return s;
+  }
+  function myGroups() {
+    return db.collection("groups").where("members", "array-contains", user.uid).get().then(function (snap) {
+      var rows = []; snap.forEach(function (d) { var v = d.data(); v.id = d.id; rows.push(v); });
+      return rows.sort(function (a, b) { return ts(b.createdAt) - ts(a.createdAt); });
+    });
+  }
+  function createGroup(name) {
+    name = String(name || "").trim().slice(0, 30);
+    if (!name) return Promise.reject(new Error("그룹 이름을 적어 주세요."));
+    var ref = db.collection("groups").doc();
+    return ref.set({ name: name, owner: user.uid, members: [user.uid], code: randCode(12), createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(function () { return ref.id; });
+  }
+  function joinGroup(gid, code) {
+    // joins.{내 uid} 에 초대 코드를 적어야 규칙이 들여보내 준다 (코드를 모르면 못 들어옴)
+    var up = { members: firebase.firestore.FieldValue.arrayUnion(user.uid) };
+    up["joins." + user.uid] = code;
+    return db.collection("groups").doc(gid).update(up)
+      .catch(function (e) {
+        if (e && (e.code === "permission-denied" || e.code === "not-found")) throw new Error("초대 링크가 맞지 않거나 그룹이 가득 찼어요. 초대한 친구에게 새 링크를 받아 주세요.");
+        throw e;
+      });
+  }
+  function leaveGroup(gid) { return db.collection("groups").doc(gid).update({ members: firebase.firestore.FieldValue.arrayRemove(user.uid) }); }
+  function groupRecs(gid) {
+    return db.collection("groups").doc(gid).collection("recs").get().then(function (snap) {
+      var rows = []; snap.forEach(function (d) { var v = d.data(); v.id = d.id; v.g = gid; rows.push(v); });
+      return rows.sort(function (a, b) { return ts(b.sentAt) - ts(a.sentAt); });
+    });
+  }
+  function mySentIds() {
+    return db.collection("users").doc(user.uid).collection("sent").get().then(function (snap) {
+      var ids = {}; snap.forEach(function (d) { ids[d.id] = true; }); return ids;
+    });
+  }
+  function dropGroupRec(gid, id) { return db.collection("groups").doc(gid).collection("recs").doc(id).delete(); }
+  function sendGroupRec(g, film, phrase, note) {
+    note = String(note || "").trim().slice(0, 80);
+    if (!film) return Promise.reject(new Error("보낼 영화를 골라 주세요."));
+    if (phrase && PHRASES.indexOf(phrase) < 0) phrase = "";
+    if ((g.members || []).length < GROUP_MIN) return Promise.reject(new Error(GROUP_MIN + "명이 모이면 보낼 수 있어요."));
+    return sentToday().then(function (n) {
+      if (n >= SEND_PER_DAY) throw new Error("오늘은 " + SEND_PER_DAY + "번 모두 보냈어요. 내일 다시 보낼 수 있어요.");
+      var id = db.collection("rec_seen").doc().id, now = firebase.firestore.FieldValue.serverTimestamp();
+      var b = db.batch();
+      b.set(db.collection("groups").doc(g.id).collection("recs").doc(id), { film: film, phrase: phrase, note: note, sentAt: now });
+      b.set(db.collection("users").doc(user.uid).collection("sent").doc(id), { film: film, phrase: phrase, note: note, sentAt: now, g: g.id });
+      return b.commit();
+    });
+  }
+
   // 받기를 켠 사람 중 무작위 한 명(나 제외)에게 보낸다. 아무도 없으면 테스트로 나에게 보낸다.
   // 받는 사람이 나를 차단했으면 규칙이 거절하므로, 다른 사람에게 다시 시도한다.
   function sendRec(film, phrase, note) {
@@ -297,5 +392,7 @@ var Records = (function () {
 
   return { sendReport: sendReport, currentUser: currentUser, getPicks: getPicks, savePicks: savePicks, onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
     PHRASES: PHRASES, SEND_PER_DAY: SEND_PER_DAY, recvOn: recvOn, setRecv: setRecv, inbox: inbox, markRead: markRead, dropRec: dropRec, blockRec: blockRec, reportRec: reportRec, markWatched: markWatched, sentSeen: sentSeen, sentToday: sentToday, sendRec: sendRec,
+    myGroups: myGroups, createGroup: createGroup, joinGroup: joinGroup, leaveGroup: leaveGroup, groupRecs: groupRecs, mySentIds: mySentIds,
+    dropGroupRec: dropGroupRec, sendGroupRec: sendGroupRec, GROUP_MIN: GROUP_MIN, GROUP_MAX: GROUP_MAX,
     getProfile: getProfile, setHandle: setHandle, checkHandle: checkHandle, normHandle: normHandle, nextChange: nextChange };
 })();

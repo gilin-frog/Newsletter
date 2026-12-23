@@ -48,6 +48,13 @@
 .hint { font-size: 13px; color: var(--gray); margin: 0; }
 .askbox { border-top: 2px solid var(--black); padding-top: 10px; }
 .askbox p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+.ghead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ghead h2 { margin: 0; font-size: 22px; }
+.ghead .mono { font: 500 12px var(--mono); }
+.linkrow { display: flex; gap: 6px; }
+.linkrow .inp { font: 400 12px var(--mono); }
+.linkrow button { flex: 0 0 96px; min-height: 48px; border: 2px solid var(--black); background: var(--yellow); font: 700 14px var(--sans); cursor: pointer; }
+.textbtn { background: transparent; border: 0; padding: 12px 0; font: 400 13px var(--sans); color: var(--black); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
 .switch { display: flex; align-items: center; gap: 12px; border: 2px solid var(--black); background: var(--white); padding: 12px 14px; }
 .switch .t { flex: 1; }
 .switch .t b { display: block; font-size: 15px; }
@@ -69,7 +76,7 @@
   <a class="back" href="passport.html">← 내 Passport</a>
   <div class="label">Passport · Film Picks</div>
   <h1>영화 추천</h1>
-  <p class="lead">내가 좋았던 영화를 모르는 관객 한 명에게 보내요. 누가 보냈는지는 서로 알 수 없어요.</p>
+  <p class="lead">내가 좋았던 영화를 모르는 관객 한 명이나 친구 그룹에 보내요. 누가 보냈는지는 서로 알 수 없어요.</p>
   <div id="app"></div>
 </main>
 
@@ -77,14 +84,16 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="assets/site.js?v=261223b"></script>
-<script src="assets/records.js?v=261223b"></script>
+<script src="assets/records.js?v=261223c"></script>
 <script>
 (function () {
   Site.header("passport.html");
   var app = document.getElementById("app");
-  var st = { tab: "inbox", inbox: [], films: [], on: false, sent: 0, film: "", phrase: "", note: "", msg: "", ask: null, seen: null, imsg: "" };
+  var st = { tab: "inbox", inbox: [], films: [], on: false, sent: 0, film: "", phrase: "", note: "", msg: "", ask: null, seen: null, imsg: "",
+    groups: null, group: "", grecs: [], mine: {}, gmsg: "", gask: null, join: null };
   var q = new URLSearchParams(location.search);
   if (q.get("tab")) st.tab = q.get("tab");
+  if (q.get("join") && q.get("code")) { st.tab = "group"; st.join = { id: q.get("join"), code: q.get("code"), name: q.get("name") || "친구 그룹" }; }
 
   Records.onUser(function (u) {
     if (!u) { app.innerHTML = Records.GATE; return; }
@@ -98,6 +107,7 @@
       });
       st.films = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.rating - a.rating; });
       render();
+      if (st.tab === "group") loadGroups();
     }).catch(function (e) { app.innerHTML = '<p class="err">' + Site.esc((e && e.message) || Records.explain(e)) + "</p>"; });
   });
 
@@ -111,8 +121,9 @@
     var n = unread();
     var html = '<div class="tabs" role="tablist">' +
       tabBtn("inbox", "받은 추천" + (n ? '<span class="cnt">' + n + "</span>" : "")) +
-      tabBtn("send", "보내기") + tabBtn("set", "설정") + "</div>";
+      tabBtn("send", "보내기") + tabBtn("group", "친구 그룹") + tabBtn("set", "설정") + "</div>";
     if (st.tab === "send") html += sendView();
+    else if (st.tab === "group") html += groupView();
     else if (st.tab === "set") html += setView();
     else html += inboxView();
     app.innerHTML = html;
@@ -180,6 +191,95 @@
     return h;
   }
 
+  // ---- 친구 그룹 ----
+  function loadGroups() {
+    return Promise.all([Records.myGroups(), Records.mySentIds()]).then(function (r) {
+      st.groups = r[0]; st.mine = r[1];
+      if (st.join && st.groups.some(function (g) { return g.id === st.join.id; })) { st.group = st.join.id; st.join = null; }
+      if (st.group) return openGroup(st.group);
+      render();
+    }).catch(function (err) { st.groups = []; st.gmsg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render(); });
+  }
+  function openGroup(gid) {
+    st.group = gid; st.gask = null;
+    return Records.groupRecs(gid).then(function (list) { st.grecs = list; render(); })
+      .catch(function (err) { st.grecs = []; st.gmsg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render(); });
+  }
+  function curGroup() { return (st.groups || []).filter(function (g) { return g.id === st.group; })[0]; }
+  function inviteLink(g) {
+    return location.origin + location.pathname + "?join=" + encodeURIComponent(g.id) + "&code=" + encodeURIComponent(g.code) + "&name=" + encodeURIComponent(g.name);
+  }
+  function groupView() {
+    if (st.groups === null) return '<p class="hint">그룹을 불러오는 중이에요.</p>';
+    var h = '<div class="sec">' + st.gmsg;
+    if (st.join) {
+      return h + '<div class="rec new"><div class="film">' + Site.esc(st.join.name) + '</div><div class="phrase">이 친구 그룹에 초대받았어요.</div>' +
+        '<div class="note">그룹 안에서는 누가 보냈는지 모르게 영화를 추천해요. 참여하면 다른 멤버도 내가 들어온 것은 알 수 있어요.</div>' +
+        '<div class="acts"><button type="button" class="dark" data-gjoin>참여하기</button><button type="button" data-gjoinno>취소</button></div></div></div>';
+    }
+    var g = curGroup();
+    if (!g) {
+      if (!st.groups.length) h += '<div class="empty">아직 참여한 그룹이 없어요. 그룹을 만들고 초대 링크를 친구에게 보내 보세요.</div>';
+      st.groups.forEach(function (x) {
+        h += '<button type="button" class="opt" data-gopen="' + Site.esc(x.id) + '"><span style="display:flex;flex-direction:column;gap:2px"><b>' + Site.esc(x.name) +
+          '</b><span class="mono">멤버 ' + (x.members || []).length + "명" + (x.owner === Records.currentUser().uid ? " · 내가 만든 그룹" : "") + "</span></span></button>";
+      });
+      h += '<form id="groupNew" novalidate><div class="lab">새 그룹 만들기 <span>(이름 30자)</span></div><div class="linkrow"><input id="gname" class="inp" maxlength="30" placeholder="예: 목요일 영화 모임">' +
+        '<button type="submit">만들기</button></div></form>';
+      return h + rulesBox() + "</div>";
+    }
+    var n = (g.members || []).length, isOwner = g.owner === Records.currentUser().uid;
+    h += '<button type="button" class="textbtn" data-gback>← 그룹 목록</button>';
+    h += '<div class="ghead"><h2>' + Site.esc(g.name) + '</h2><span class="mono">멤버 ' + n + "/" + Records.GROUP_MAX + "</span></div>";
+    h += '<div><div class="lab">초대 링크 <span>이 링크를 받은 사람만 들어올 수 있어요</span></div><div class="linkrow"><input class="inp" id="ilink" readonly value="' + Site.esc(inviteLink(g)) + '">' +
+      '<button type="button" data-gcopy>링크 복사</button></div></div>';
+    if (n < Records.GROUP_MIN) {
+      h += '<div class="empty">' + Records.GROUP_MIN + "명이 모이면 익명으로 추천을 보낼 수 있어요. 지금 " + n + "명이에요. 사람이 너무 적으면 누가 보냈는지 짐작되기 쉬워서예요.</div>";
+    } else {
+      h += groupForm();
+    }
+    h += '<div><div class="lab">그룹에 온 추천 <span>' + st.grecs.length + "개</span></div>";
+    if (!st.grecs.length) h += '<div class="empty">아직 추천이 없어요.</div>';
+    st.grecs.forEach(function (x) {
+      var mine = !!st.mine[x.id], ask = st.gask && st.gask.id === x.id;
+      h += '<article class="rec"><div class="top"><span class="tag' + (mine ? "" : " old") + '">' + (mine ? "내가 보냄" : "익명") + '</span><span class="when">' + day(x.sentAt) + "</span></div>" +
+        '<div class="film">' + Site.esc(x.film) + "</div>" + (x.phrase ? '<div class="phrase">' + Site.esc(x.phrase) + "</div>" : "") +
+        (x.note ? '<div class="note">' + Site.esc(x.note) + "</div>" : "") +
+        (ask ? '<div class="askbox"><p>이 추천을 신고할까요? 운영자가 내용을 확인해요.</p><div class="acts"><button type="button" class="dark" data-greport="' + x.id + '">신고하기</button><button type="button" data-gno>취소</button></div></div>'
+          : '<div class="minor">' + (mine ? "" : '<button type="button" data-gask="' + x.id + '">신고</button>') + (isOwner ? '<button type="button" data-gdel="' + x.id + '">그룹에서 지우기</button>' : "") + "</div>") +
+        "</article>";
+    });
+    h += "</div>";
+    h += st.gask && st.gask.leave
+      ? '<div class="askbox"><p>이 그룹에서 나갈까요? 다시 들어오려면 초대 링크가 필요해요.</p><div class="acts"><button type="button" class="dark" data-gleaveyes>나가기</button><button type="button" data-gno>취소</button></div></div>'
+      : '<button type="button" class="textbtn" data-gleave>이 그룹에서 나가기</button>';
+    return h + "</div>";
+  }
+  function groupForm() {
+    var left = Math.max(0, Records.SEND_PER_DAY - st.sent);
+    var h = '<form id="groupForm" class="sec" novalidate style="border:2px solid var(--black);padding:14px;background:var(--white)"><div><div class="lab">익명으로 추천 보내기 <span>내 관람 기록 중 별점 4점 이상</span></div>';
+    if (!st.films.length) h += '<div class="empty">아직 별점 4점 이상으로 기록한 영화가 없어요. <a href="checkin.html">관람 체크</a>에서 기록하면 여기에 나와요.</div>';
+    st.films.forEach(function (v) {
+      h += '<button type="button" class="opt' + (st.film === v.film ? " on" : "") + '" data-film="' + Site.esc(v.film) + '"><span style="display:flex;flex-direction:column;gap:2px"><b>' +
+        Site.esc(v.film) + '</b><span class="mono">' + Site.esc(v.theater) + " · " + (+v.rating).toFixed(1) + "</span></span></button>";
+    });
+    h += '</div><div><div class="lab">한마디 <span>(선택)</span></div><div class="chips">' + Records.PHRASES.map(function (p) {
+      return '<button type="button" class="chip' + (st.phrase === p ? " on" : "") + '" data-phrase="' + Site.esc(p) + '">' + Site.esc(p) + "</button>";
+    }).join("") + "</div></div>";
+    h += '<div><label class="lab" for="note">덧붙이는 말 <span>(선택, 80자)</span></label><input id="note" class="inp" maxlength="80" value="' + Site.esc(st.note) + '"></div>' + st.msg;
+    h += '<div><button type="submit" class="big"' + (left ? "" : " disabled") + '>그룹에 익명으로 보내기</button><div class="foot2"><span>오늘 남은 횟수 <span class="mono">' + left + "/" + Records.SEND_PER_DAY +
+      "</span></span><span>무작위 보내기와 합쳐서 세요</span></div></div></form>";
+    return h;
+  }
+  function rulesBox() {
+    return '<div class="rules"><b>친구 그룹은 이렇게 써요</b><ul>' +
+      "<li>초대 링크를 받은 사람만 들어올 수 있어요. 최대 " + Records.GROUP_MAX + "명이에요.</li>" +
+      "<li>" + Records.GROUP_MIN + "명 이상 모여야 익명 추천을 보낼 수 있어요.</li>" +
+      "<li>보낸 사람은 저장하지 않아서, 그룹을 만든 사람도 누가 보냈는지 알 수 없어요.</li>" +
+      "<li>추천받은 영화를 보고 관람 체크하면 Passport 도장이 찍히고, 보낸 사람에게도 알려 줘요.</li>" +
+      "<li>그룹을 만든 사람은 불쾌한 추천을 그룹에서 지울 수 있어요.</li></ul></div>";
+  }
+
   function setView() {
     return '<div class="sec">' +
       '<div class="switch"><div class="t"><b>모르는 관객의 추천 받기</b><span>켠 사람에게만 추천이 도착해요</span></div>' +
@@ -197,7 +297,46 @@
 
   document.addEventListener("click", function (e) {
     var t;
-    if ((t = e.target.closest("[data-tab]"))) { st.tab = t.dataset.tab; st.msg = ""; render(); return; }
+    if ((t = e.target.closest("[data-tab]"))) { st.tab = t.dataset.tab; st.msg = ""; render(); if (st.tab === "group" && st.groups === null) loadGroups(); return; }
+    if ((t = e.target.closest("[data-gopen]"))) { st.msg = ""; st.gmsg = ""; openGroup(t.dataset.gopen); return; }
+    if ((t = e.target.closest("[data-gback]"))) { st.group = ""; st.gmsg = ""; st.msg = ""; render(); return; }
+    if ((t = e.target.closest("[data-gjoinno]"))) { st.join = null; history.replaceState(null, "", location.pathname + "?tab=group"); render(); return; }
+    if ((t = e.target.closest("[data-gjoin]"))) {
+      t.disabled = true;
+      var j = st.join;
+      Records.joinGroup(j.id, j.code).then(function () {
+        st.join = null; st.group = j.id; st.gmsg = '<p class="okbox">그룹에 들어왔어요.</p>';
+        history.replaceState(null, "", location.pathname + "?tab=group");
+        return loadGroups();
+      }).catch(function (err) { st.join = null; st.gmsg = '<p class="err">' + Site.esc(err.message || String(err)) + "</p>"; render(); });
+      return;
+    }
+    if ((t = e.target.closest("[data-gcopy]"))) {
+      var inp = document.getElementById("ilink");
+      (navigator.clipboard ? navigator.clipboard.writeText(inp.value) : Promise.reject()).then(function () { t.textContent = "복사됨"; })
+        .catch(function () { inp.select(); t.textContent = "선택됨"; });
+      return;
+    }
+    if ((t = e.target.closest("[data-gask]"))) { st.gask = { id: t.dataset.gask }; render(); return; }
+    if ((t = e.target.closest("[data-gleave]"))) { st.gask = { leave: true }; render(); return; }
+    if ((t = e.target.closest("[data-gno]"))) { st.gask = null; render(); return; }
+    if ((t = e.target.closest("[data-greport]"))) {
+      var gx = st.grecs.filter(function (r) { return r.id === t.dataset.greport; })[0];
+      Records.reportRec(gx).then(function () { st.gask = null; st.gmsg = '<p class="okbox">신고했어요. 운영자가 확인할게요.</p>'; render(); })
+        .catch(function (err) { st.gmsg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render(); });
+      return;
+    }
+    if ((t = e.target.closest("[data-gdel]"))) {
+      var gid = st.group, rid = t.dataset.gdel;
+      Records.dropGroupRec(gid, rid).then(function () { st.grecs = st.grecs.filter(function (x) { return x.id !== rid; }); render(); })
+        .catch(function (err) { st.gmsg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render(); });
+      return;
+    }
+    if ((t = e.target.closest("[data-gleaveyes]"))) {
+      Records.leaveGroup(st.group).then(function () { st.group = ""; st.gask = null; st.gmsg = '<p class="okbox">그룹에서 나왔어요.</p>'; return loadGroups(); })
+        .catch(function (err) { st.gmsg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render(); });
+      return;
+    }
     if ((t = e.target.closest("[data-film]"))) { keepNote(); st.film = t.dataset.film; render(); return; }
     if ((t = e.target.closest("[data-phrase]"))) { keepNote(); st.phrase = t.dataset.phrase; render(); return; }
     if ((t = e.target.closest("[data-toggle]"))) {
@@ -240,6 +379,23 @@
   }
 
   document.addEventListener("submit", function (e) {
+    if (e.target.id === "groupNew") {
+      e.preventDefault();
+      Records.createGroup(document.getElementById("gname").value).then(function (gid) {
+        st.group = gid; st.gmsg = '<p class="okbox">그룹을 만들었어요. 초대 링크를 친구에게 보내 주세요.</p>'; return loadGroups();
+      }).catch(function (err) { st.gmsg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render(); });
+      return;
+    }
+    if (e.target.id === "groupForm") {
+      e.preventDefault(); keepNote();
+      var g = curGroup();
+      Records.sendGroupRec(g, st.film, st.phrase, st.note).then(function () {
+        st.sent += 1; st.film = ""; st.phrase = ""; st.note = "";
+        st.msg = '<p class="okbox">그룹에 익명으로 보냈어요.</p>';
+        return Records.mySentIds().then(function (m) { st.mine = m; return openGroup(g.id); });
+      }).catch(function (err) { st.msg = '<p class="err">' + Site.esc(permMsg(err)) + "</p>"; render(); });
+      return;
+    }
     if (e.target.id !== "sendForm") return;
     e.preventDefault(); keepNote();
     var btn = e.target.querySelector(".big"); btn.disabled = true;
