@@ -68,6 +68,9 @@
 .show .rp-link { background: transparent; border: 0; padding: 12px 0; margin: -12px 0; font: 400 12px var(--sans); color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .prog-sum { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; background: var(--yellow); border: 0; font: 400 14px var(--sans); color: var(--black); text-align: left; cursor: pointer; }
 .prog-sum span span { font-size: 13px; }
+.tag.pick { background: var(--yellow); border-color: var(--black); font-weight: 700; }
+.pick-sum { background: var(--black); color: var(--yellow); margin-bottom: 8px; }
+.pick-sum[aria-pressed="true"] { outline: 2px solid var(--yellow); outline-offset: -4px; }
 .prog-sum .pt { font-weight: 700; flex: none; }
 .prog-list { display: grid; gap: 8px; margin-top: 8px; }
 .show.past { opacity: .38; }
@@ -137,7 +140,7 @@
   <p class="foot" id="foot"></p>
 </main>
 
-<script src="assets/site.js?v=261223"></script>
+<script src="assets/site.js?v=261223b"></script>
 <script>
 (function () {
   Site.header("index.html");
@@ -212,11 +215,45 @@
       D.dates.push(new Date(Date.parse(now.date + "T00:00:00Z") + i * 86400000).toISOString().slice(0, 10));
     }
     state.day = now.date;
+    D.films = r[3];
     render();
+    loadPicks();
   }).catch(function (e) {
     document.getElementById("sub").textContent = "상영 정보를 불러오지 못했습니다.";
     document.getElementById("list").innerHTML = '<p class="empty">' + Site.esc(e.message) + "</p>";
   });
+
+  // 내 Pick: 개봉 일정에서 고른 영화가 극장에 걸려 있으면 표시한다
+  var PICK = "내 Pick";
+  function pk(t) { return String(t || "").toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3]/g, ""); }
+  function applyPicks(picks) {
+    var byCode = {}, names = {};
+    (D.films || []).forEach(function (f) { if (f.kobis_code) byCode[String(f.kobis_code)] = f.title_ko || f.id; });
+    Object.keys(picks || {}).forEach(function (k) {
+      if (!picks[k]) return;
+      if (k.indexOf("cd:") === 0 && byCode[k.slice(3)]) names[pk(byCode[k.slice(3)])] = true;
+      else if (k.indexOf("t:") === 0) names[k.slice(2).split("|")[0]] = true;
+    });
+    var hit = {};
+    D.shows.forEach(function (s) {
+      s.tags = s.tags.filter(function (t) { return t !== PICK; });
+      if (names[pk(s.name)]) { s.tags.unshift(PICK); hit[s.name] = true; }
+    });
+    D.pickHit = Object.keys(hit);
+    if (state.tag === PICK && !D.pickHit.length) state.tag = "";
+    render();
+  }
+  function loadPicks() {
+    var local = {};
+    try { local = JSON.parse(localStorage.getItem("mwb_picks") || "{}"); } catch (e) {}
+    applyPicks(local);
+    Site.ensureRecords().then(function () {
+      Records.onUser(function (u) {
+        if (!u) return applyPicks(local);
+        Records.getPicks().then(applyPicks).catch(function () {});
+      });
+    }).catch(function () {});
+  }
 
   function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }).sort(); }
   function countBy(list, key) {
@@ -273,7 +310,7 @@
         '<div><div class="ti">' + Site.esc(g.name) + '</div><div class="wh">' + g.shows.length + "회 · " + Site.esc(ths.join(", ")) + "</div></div></div>" +
         g.shows.map(function (s) {
           var past = isToday && s.start < now.time;
-          var tags = s.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") +
+          var tags = s.tags.map(function (t) { return '<span class="tag' + (t === PICK ? " pick" : "") + '">' + t + "</span>"; }).join("") +
             showFormat(s).map(function (x) { return '<span class="tag">' + Site.esc(x) + "</span>"; }).join("") +
             (progOf(s) ? '<span class="tag">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
           return '<div class="fr' + (past && !notOver(s) ? " past" : "") + '"><span class="tm">' + Site.esc(s.start) + "</span>" +
@@ -330,10 +367,14 @@
         '<span class="d">' + (p.end ? "~ " + Site.esc(p.end.slice(5).replace("-", ".")) : "진행 중") + "</span></a>";
     }).join("");
     // 특별전은 한 줄로 접어 두고, 누르면 펼친다
-    document.getElementById("progs").innerHTML = !progs.length ? "" :
+    var hits = D.pickHit || [];
+    var pickBox = !hits.length ? "" :
+      '<button type="button" class="prog-sum pick-sum" data-picktag aria-pressed="' + (state.tag === PICK) + '"><span><b>내 Pick ' + hits.length + "편 상영 중</b> <span>" +
+      Site.esc(hits.slice(0, 2).join(", ")) + (hits.length > 2 ? " 외" : "") + '</span></span><span class="pt">' + (state.tag === PICK ? "전체 보기" : "모아 보기") + "</span></button>";
+    document.getElementById("progs").innerHTML = pickBox + (!progs.length ? "" :
       '<button type="button" class="prog-sum" data-progs aria-expanded="' + (state.progOpen ? "true" : "false") + '"><span><b>진행 중인 특별전 ' + progs.length + "개</b> <span>" +
       Site.esc(progs[0].title || progs[0].id) + (progs.length > 1 ? " 외" : "") + '</span></span><span class="pt">' + (state.progOpen ? "접기" : "펼치기") + "</span></button>" +
-      (state.progOpen ? '<div class="prog-list">' + progHTML + "</div>" : "");
+      (state.progOpen ? '<div class="prog-list">' + progHTML + "</div>" : ""));
     // 회차가 특별전 상영작인지: 같은 극장 + 특별전 제목·상영작·메모에 영화 제목이 들어 있을 때만
     function progOf(s) {
       for (var i = 0; i < progs.length; i++) {
@@ -365,7 +406,7 @@
         if (h !== lastH) { html += '<div class="hour"><span>' + h + ":00</span></div>"; lastH = h; }
         var poster = D.posters[Site.norm(s.name)];
         var fmt = showFormat(s);
-        var tags = s.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") +
+        var tags = s.tags.map(function (t) { return '<span class="tag' + (t === PICK ? " pick" : "") + '">' + t + "</span>"; }).join("") +
           fmt.map(function (x) { return '<span class="tag">' + Site.esc(x) + "</span>"; }).join("") +
           (progOf(s) ? '<span class="tag">' + Site.esc(progOf(s).kind || "특별전") + "</span>" : "");
         var playing = isToday && past && notOver(s) && s.end > now.time;
@@ -394,6 +435,7 @@
 
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-progs]")) { state.progOpen = !state.progOpen; render(); return; }
+    if (e.target.closest("[data-picktag]")) { state.tag = state.tag === PICK ? "" : PICK; render(); return; }
     var b = e.target.closest("[data-day],[data-f],[data-view]");
     if (!b) return;
     if (b.dataset.view) state.view = b.dataset.view;

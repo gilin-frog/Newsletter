@@ -14,6 +14,7 @@ var Records = (function () {
   };
   var auth = null, db = null, user = null, listeners = [], profile = null;
 
+  var ready = false;
   function init() {
     if (auth) return;
     firebase.initializeApp(CONFIG);
@@ -21,13 +22,15 @@ var Records = (function () {
     db = firebase.firestore();
     auth.onAuthStateChanged(function (u) {
       user = u;
+      ready = true;
       profile = null;
       topAuth(u);
       if (u) getProfile().then(function () { topAuth(u); }).catch(function () {});
       listeners.forEach(function (fn) { fn(u); });
     });
   }
-  function onUser(fn) { init(); listeners.push(fn); }
+  // 로그인 상태가 이미 정해진 뒤에 등록해도 바로 한 번 알려 준다
+  function onUser(fn) { init(); listeners.push(fn); if (ready) fn(user); }
   function signIn() { init(); return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
   function signOut() { return auth.signOut(); }
   function col() { return db.collection("users").doc(user.uid).collection("visits"); }
