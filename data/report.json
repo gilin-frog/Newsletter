@@ -362,6 +362,12 @@
    ]
   },
   {
+   "film": "페널티킥 앞에 선 골키퍼의 불안",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "피닉스",
    "missing": [
     "release_kr",
@@ -401,9 +407,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-23T02:16:02+00:00",
+ "generated_at": "2026-12-23T02:18:27+00:00",
  "counts": {
-  "films": 359,
+  "films": 361,
   "theaters": 15,
   "programs": 5
  }
