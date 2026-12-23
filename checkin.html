@@ -67,7 +67,7 @@ form { display: grid; gap: 18px; }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="assets/site.js?v=261223b"></script>
-<script src="assets/records.js?v=261223d"></script>
+<script src="assets/records.js?v=261223e"></script>
 <script>
 (function () {
   Site.header("checkin.html");
@@ -107,9 +107,9 @@ form { display: grid; gap: 18px; }
 
   function theaterOptions() {
     var mine = data.visits.map(function (v) { return v.theater; });
-    var all = data.theaters.concat(mine).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).sort();
-    if (f.theater && f.theater !== NEW && all.indexOf(f.theater) < 0) all.push(f.theater);
-    return all;
+    var all = data.theaters.concat(mine).filter(function (x, i, a) { return x && x !== Records.HOME && a.indexOf(x) === i; }).sort();
+    if (f.theater && f.theater !== NEW && f.theater !== Records.HOME && all.indexOf(f.theater) < 0) all.push(f.theater);
+    return [Records.HOME].concat(all);
   }
 
   function render() {
@@ -122,7 +122,7 @@ form { display: grid; gap: 18px; }
       '<div class="field"><label for="date">날짜</label><input class="input" type="date" id="date" value="' + Site.esc(f.date) + '" max="' + now.date + '"></div>' +
       '<div class="field"><label for="theater">극장</label><select class="input" id="theater">' +
         '<option value="">극장을 고르세요</option>' +
-        ths.map(function (t) { return '<option' + (t === f.theater ? " selected" : "") + ">" + Site.esc(t) + "</option>"; }).join("") +
+        ths.map(function (t) { return '<option value="' + Site.esc(t) + '"' + (t === f.theater ? " selected" : "") + ">" + Site.esc(t === Records.HOME ? t + " (집에서)" : t) + "</option>"; }).join("") +
         '<option value="' + NEW + '"' + (f.theater === NEW ? " selected" : "") + ">+ 새 극장 추가</option></select>" +
         (f.theater === NEW ? '<input class="input" id="newTheater" placeholder="극장 이름" value="">' : "") +
         '<span class="hint">목록에 없으면 \'새 극장 추가\'로 직접 입력하세요</span></div>' +
@@ -135,9 +135,11 @@ form { display: grid; gap: 18px; }
         '<div class="sug" id="sug" role="listbox" aria-label="영화 검색 결과"></div>' +
         (data.tmdbKey ? '<span class="hint">목록에 없는 영화는 제목을 두 글자 이상 치면 찾아 드려요.</span>' : "") +
         (shows.length ? '<span class="hint">그날 이 극장 상영작이에요. 누르면 바로 채워집니다.</span>' : "") + "</div>" +
-      '<fieldset class="field" style="border:0"><legend>상영 형태</legend><div class="seg fmts">' +
+      (f.theater === Records.HOME
+        ? '<p class="hint" style="margin:0 0 18px">집에서 본 영화예요. 극장 도장과 방문 극장 수에는 들어가지 않고, Passport에 방구석 1열로 따로 쌓여요.</p>'
+        : '<fieldset class="field" style="border:0"><legend>상영 형태</legend><div class="seg fmts">' +
         ["디지털", "35mm", "IMAX", "Dolby", "ScreenX", "4DX"].map(function (x) { return '<button type="button" data-format="' + x + '" class="' + (f.format === x ? "on" : "") + '">' + x + "</button>"; }).join("") +
-        '</div><div class="seg gvrow"><button type="button" data-gv class="' + (f.gv ? "on" : "") + '">with GV</button></div></fieldset>' +
+        '</div><div class="seg gvrow"><button type="button" data-gv class="' + (f.gv ? "on" : "") + '">with GV</button></div></fieldset>') +
       '<fieldset class="field" style="border:0"><legend>별점</legend><div class="stars">' +
         [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rate="' + n + '" aria-label="' + n + '점" class="' + (n <= f.rating ? "on" : n - 0.5 === f.rating ? "half" : "") + '">' + n + "</button>"; }).join("") +
         '<span class="rate-val">' + (f.rating ? f.rating.toFixed(1) : "") + "</span>" +
@@ -232,8 +234,9 @@ form { display: grid; gap: 18px; }
     var msg = document.getElementById("msg");
     if (!theater || !f.film) { msg.innerHTML = '<p class="err">극장과 영화는 꼭 적어 주세요.</p>'; return; }
     var rec = Object.assign({}, f, { theater: theater });
+    if (theater === Records.HOME) { rec.home = true; rec.format = ""; rec.gv = false; rec.time = ""; }
     if (f.tmdb && f.tmdb.title === f.film) { rec.tmdb_id = f.tmdb.id; rec.poster = f.tmdb.poster; rec.year = f.tmdb.year; }
-    var before = data.visits.filter(function (v) { return v.id !== editId; });
+    var before = data.visits.filter(function (v) { return v.id !== editId && !Records.isHome(v); });
     var firstHere = !before.some(function (v) { return v.theater === theater; });
     var recP = editId ? Promise.resolve(false) : Records.markWatched(rec.film);
     recP.then(function (fromRec) {
@@ -246,7 +249,7 @@ form { display: grid; gap: 18px; }
       // 저장하면 내 Passport로 이동하고, 거기 맨 위에 도장 안내를 띄운다
       try {
         sessionStorage.setItem("stampBanner", JSON.stringify({
-          theater: theater, date: rec.date, film: rec.film, first: firstHere, rec: fromRec,
+          theater: theater, date: rec.date, film: rec.film, first: firstHere && !rec.home, rec: fromRec, home: !!rec.home,
           visitsHere: visitsHere, theaterCount: theaterCount, total: before.length + 1
         }));
       } catch (e) {}

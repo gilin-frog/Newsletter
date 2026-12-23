@@ -59,7 +59,7 @@ var Records = (function () {
   function save(rec, id) {
     var now = firebase.firestore.FieldValue.serverTimestamp();
     var data = {
-      date: rec.date, theater: rec.theater, film: rec.film, format: rec.format || "디지털",
+      date: rec.date, theater: rec.theater, film: rec.film, format: rec.home ? "" : (rec.format || "디지털"), home: !!rec.home,
       time: rec.time || "", gv: !!rec.gv, rating: rec.rating || null, note: rec.note || "", updatedAt: now
     };
     if (rec.recommended) data.recommended = true;
@@ -182,6 +182,9 @@ var Records = (function () {
     if (e.target.closest("[data-signin]")) signIn().catch(function (err) { alert(explain(err)); });
     if (e.target.closest("[data-signout]")) signOut();
   });
+  // 집에서 본 영화: 극장 목록 맨 위의 '방구석 1열'. 극장 도장·방문 극장 수에는 넣지 않는다
+  var HOME = "방구석 1열";
+  function isHome(v) { return !!(v && (v.home || v.theater === HOME)); }
   var GATE = '<div class="gate"><strong>로그인이 필요해요</strong><p>관람 기록은 내 Google 계정에만 저장됩니다. 개봉 일정의 찜 목록과 같은 계정이에요.</p>' +
     '<button type="button" class="btn dark" data-signin>Google로 로그인</button></div>';
 
@@ -393,7 +396,7 @@ var Records = (function () {
   }
 
   return { sendReport: sendReport, currentUser: currentUser, getPicks: getPicks, savePicks: savePicks, onUser: onUser, signIn: signIn, list: list, get: get, save: save, remove: remove, explain: explain, whoHTML: whoHTML, GATE: GATE,
-    PHRASES: PHRASES, SEND_PER_DAY: SEND_PER_DAY, recvOn: recvOn, setRecv: setRecv, inbox: inbox, markRead: markRead, dropRec: dropRec, blockRec: blockRec, reportRec: reportRec, markWatched: markWatched, sentSeen: sentSeen, sentToday: sentToday, sendRec: sendRec,
+    HOME: HOME, isHome: isHome, PHRASES: PHRASES, SEND_PER_DAY: SEND_PER_DAY, recvOn: recvOn, setRecv: setRecv, inbox: inbox, markRead: markRead, dropRec: dropRec, blockRec: blockRec, reportRec: reportRec, markWatched: markWatched, sentSeen: sentSeen, sentToday: sentToday, sendRec: sendRec,
     myGroups: myGroups, createGroup: createGroup, joinGroup: joinGroup, leaveGroup: leaveGroup, groupRecs: groupRecs, mySentIds: mySentIds,
     dropGroupRec: dropGroupRec, sendGroupRec: sendGroupRec, GROUP_MIN: GROUP_MIN, GROUP_MAX: GROUP_MAX,
     getProfile: getProfile, setHandle: setHandle, checkHandle: checkHandle, normHandle: normHandle, nextChange: nextChange };

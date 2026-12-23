@@ -90,7 +90,7 @@ body { background: var(--white); }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="assets/site.js?v=261223b"></script>
-<script src="assets/records.js?v=261223d"></script>
+<script src="assets/records.js?v=261223e"></script>
 <script>
 (function () {
   Site.header("cards.html");
@@ -164,8 +164,8 @@ body { background: var(--white); }
 
     visits.forEach(function (v) {
       var c = add({ id: v.no, kind: "관람 기록", title: v.film,
-        meta: [v.date, v.theater, v.format === "35mm" ? "필름상영" : (v.format || "디지털"), v.gv ? "GV" : ""].filter(Boolean).join(" "),
-        mh: '<div class="m0">' + Site.esc(v.date.replace(/-/g, ".")) + '</div><div class="m1">' + Site.esc(v.theater) + '</div><div class="mt"><span class="tag">' + (v.format === "35mm" ? "필름상영" : (v.format || "디지털")) + "</span>" + (v.gv ? '<span class="tag">GV</span>' : "") + "</div>",
+        meta: [v.date, v.theater, Records.isHome(v) ? "집에서" : v.format === "35mm" ? "필름상영" : (v.format || "디지털"), v.gv ? "GV" : ""].filter(Boolean).join(" "),
+        mh: '<div class="m0">' + Site.esc(v.date.replace(/-/g, ".")) + '</div><div class="m1">' + Site.esc(v.theater) + '</div><div class="mt"><span class="tag">' + (Records.isHome(v) ? "집에서" : v.format === "35mm" ? "필름상영" : (v.format || "디지털")) + "</span>" + (v.gv ? '<span class="tag">GV</span>' : "") + "</div>",
         note: v.note || "", tags: v.rating ? "★ " + (+v.rating).toFixed(1) : "", visit: v });
       link(c, theaterCards[v.theater]);
       link(c, filmCards[Site.norm(v.film)]);

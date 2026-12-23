@@ -40,6 +40,7 @@ body { background: var(--white); }
 .sec-h .m { font: 400 13px var(--sans); }
 .stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
 .stp { height: 150px; border: 3px solid var(--black); outline: 1px solid var(--black); outline-offset: -8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: var(--yellow); }
+.stp.home { background: var(--white); border-style: dashed; }
 .stp.rec { background: var(--black); color: var(--yellow); outline-color: var(--yellow); }
 .stp .a { display: flex; justify-content: space-between; font: 600 11px var(--mono); letter-spacing: .1em; }
 .stp .n { font-size: 18px; font-weight: 700; line-height: 1.25; word-break: keep-all; }
@@ -89,7 +90,7 @@ body { background: var(--white); }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="assets/site.js?v=261223b"></script>
-<script src="assets/records.js?v=261223d"></script>
+<script src="assets/records.js?v=261223e"></script>
 <script>
 (function () {
   Site.header("passport.html");
@@ -121,6 +122,11 @@ body { background: var(--white); }
   function stampBanner() {
     var b = justSaved;
     if (!b) return "";
+    if (b.home) {
+      return '<div class="done" role="status"><div class="st"><div class="stamp"><div class="a">AT HOME</div><div class="n">방구석 1열</div><div class="d">' + String(b.date || "").replace(/-/g, ".") + "</div></div></div>" +
+        '<div class="tx"><div class="k">RECORDED</div><div class="h">집에서 본 영화를 기록했어요</div><div class="m">' + Site.esc(b.film || "") + " 기록 완료 · 극장 도장에는 들어가지 않아요</div>" +
+        (b.rec ? '<div class="m"><span class="tag">추천받은 영화</span> 누군가 보내 준 추천을 봤어요. 보낸 사람에게도 알려 줄게요.</div>' : "") + "</div></div>";
+    }
     return '<div class="done" role="status"><div class="st"><div class="stamp"><div class="a">ADMITTED</div><div class="n">' + Site.esc(b.theater) +
       '</div><div class="d">' + String(b.date || "").replace(/-/g, ".") + "</div></div></div>" +
       '<div class="tx"><div class="k">' + (b.first ? "NEW STAMP" : "STAMPED") + '</div><div class="h">' +
@@ -132,7 +138,9 @@ body { background: var(--white); }
   function render() {
     var years = visits.map(function (v) { return (v.date || "").slice(0, 4); }).concat([now.date.slice(0, 4)])
       .filter(function (x, i, a) { return x && a.indexOf(x) === i; }).sort();
-    var vs = visits.filter(function (v) { return (v.date || "").slice(0, 4) === year; });
+    var all = visits.filter(function (v) { return (v.date || "").slice(0, 4) === year; });
+    var vs = all.filter(function (v) { return !Records.isHome(v); });  // 극장 관람만: 도장·통계
+    var homeCount = all.length - vs.length;
     var theaters = [];
     vs.forEach(function (v) {
       var t = theaters.filter(function (x) { return x.name === v.theater; })[0];
@@ -149,12 +157,13 @@ body { background: var(--white); }
     var grade = GRADES.filter(function (g) { return vs.length >= g[0]; })[0][1];
     var name = prof.handle ? "@" + prof.handle : (user.displayName || user.email || "");
     var issued = visits.length ? visits[0].date.replace(/-/g, ".") : now.date.replace(/-/g, ".");
+    var cinemaTotal = visits.filter(function (v) { return !Records.isHome(v); }).length;
     var mrzName = name.toUpperCase().replace(/[^A-Z0-9]/g, "") || "CINEPHILE";
 
     var html =
       '<section class="hero">' +
         '<div class="pcard"><div class="top"><div class="k">시네마 여권</div><div class="q">영화로 어디까지 가셨나요?</div></div>' +
-        '<div class="info"><div>소지인<b>' + Site.esc(name) + '</b></div><div>발급일<b class="mono">' + issued + '</b></div><div>등급<b>' + grade + '</b></div><div>관람 누적<b class="mono">' + visits.length + "편</b></div></div>" +
+        '<div class="info"><div>소지인<b>' + Site.esc(name) + '</b></div><div>발급일<b class="mono">' + issued + '</b></div><div>등급<b>' + grade + '</b></div><div>관람 누적<b class="mono">' + cinemaTotal + "편</b></div></div>" +
         '<div class="mrz"><span>P&lt;KOR&lt;&lt;' + Site.esc(mrzName.slice(0, 12)) + "&lt;&lt;&lt;&lt;&lt;&lt;</span><span>" + year + "</span></div></div>" +
         '<div class="intro"><div><div class="tabs-row"><label class="badge"><span>여행기록</span><select id="yearSel" aria-label="연도">' + years.slice().reverse().map(function (y) {
           return '<option value="' + y + '"' + (y === year ? " selected" : "") + ">" + y + "</option>";
@@ -170,7 +179,10 @@ body { background: var(--white); }
       "</section>";
 
     html += '<section><div class="sec-h"><h2>도장</h2><div class="m">' + theaters.length + "곳 방문</div></div>";
+    var homeStamp = homeCount ? '<div><div class="stp home" style="transform:rotate(-1deg)"><div class="a"><span>AT HOME</span><span>' + homeCount + '</span></div>' +
+      '<div class="n">방구석 1열</div><div class="f">집에서 본 영화 · 극장 도장과 따로 셈</div></div><div class="cap">' + homeCount + "편</div></div>" : "";
     if (!theaters.length) {
+      if (homeStamp) html += '<div class="stamps">' + homeStamp + "</div>";
       html += '<div class="empty">아직 도장이 없어요. 영화를 보고 <a href="checkin.html">관람 체크</a>를 하면 극장 도장이 찍힙니다.</div>';
     } else {
       var rots = [-2, 1.5, -1, 2, -2.5, 1];
@@ -181,20 +193,20 @@ body { background: var(--white); }
           '<div class="cap">' + t.count + "회 방문</div></div>";
       }).join("") +
       (recCount ? '<div><div class="stp rec" style="transform:rotate(1deg)"><div class="a"><span>RECOMMENDED</span><span>' + recCount + '</span></div>' +
-        '<div class="n">추천받은 영화</div><div class="f">모르는 관객이 보낸 영화를 보러 감</div></div><div class="cap">' + recCount + "편</div></div>" : "") + "</div>";
+        '<div class="n">추천받은 영화</div><div class="f">모르는 관객이 보낸 영화를 보러 감</div></div><div class="cap">' + recCount + "편</div></div>" : "") + homeStamp + "</div>";
     }
     html += "</section>";
 
     html += '<section><div class="sec-h"><h2>여행 기록</h2><a class="m" href="cards.html">카드로 보기</a></div>';
-    if (!vs.length) {
+    if (!all.length) {
       html += '<div class="empty">' + year + '년 기록이 없어요. <a href="checkin.html">첫 관람 기록하기 →</a></div>';
     } else {
       html += '<div class="ledger-wrap"><table class="ledger"><thead><tr><th style="width:9%">카드</th><th style="width:9%">날짜</th><th style="width:16%">극장</th><th style="width:28%">영화</th><th style="width:12%">상영</th><th style="width:7%">별점</th><th>한줄평</th></tr></thead><tbody>' +
-        vs.slice().reverse().map(function (v) {
+        all.slice().reverse().map(function (v) {
           var info = filmInfo[Site.norm(v.film)];
           var sub = info ? (info.director || []).join(", ") : "";
           var re = info && info.release_status === "재개봉";
-          var fmt = '<span class="tag">' + (v.format === "35mm" ? "필름상영" : (v.format || "디지털")) + "</span>" + (v.gv ? '<span class="tag">GV</span>' : "") + (v.recommended ? '<span class="tag">추천받음</span>' : "");
+          var fmt = (Records.isHome(v) ? '<span class="tag">집에서</span>' : '<span class="tag">' + (v.format === "35mm" ? "필름상영" : (v.format || "디지털")) + "</span>") + (v.gv ? '<span class="tag">GV</span>' : "") + (v.recommended ? '<span class="tag">추천받음</span>' : "");
           return '<tr data-id="' + v.id + '" title="눌러서 고치기"><td class="mono">' + v.no + '</td><td class="mono">' + dot(v.date) + "</td><td>" + Site.esc(v.theater) +
             "</td><td><strong>" + Site.esc(v.film) + "</strong>" + (sub || re ? '<div class="hint">' + Site.esc(sub) + (re ? ' <span class="tag">재개봉</span>' : "") + "</div>" : "") + "</td><td>" + fmt +
             '</td><td class="mono">' + (v.rating ? (+v.rating).toFixed(1) : "-") + '</td><td class="q">' + Site.esc(v.note || "") + "</td></tr>";
