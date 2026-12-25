@@ -111,6 +111,46 @@
   "reviews": []
  },
  {
+  "title_ko": "3개의 얼굴들",
+  "title_en": "3 FACES",
+  "director": [
+   "자파르 파나히"
+  ],
+  "director_en": [
+   "Jafar Panahi"
+  ],
+  "cast": [
+   "베나즈 자파리",
+   "자파르 파나히"
+  ],
+  "runtime": 100,
+  "country": [
+   "프랑스"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2021-03-04",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20206197",
+  "tmdb_id": 517731,
+  "poster": "https://image.tmdb.org/t/p/w185/lmFBCTrYmCIDeHM3BCzkOlZRf3B.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마"
+  ],
+  "id": "3개의 얼굴들",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-28 더숲아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "3학년 2학기",
   "title_en": "The Final Semester",
   "director": [
@@ -148,6 +188,52 @@
   "id": "3학년 2학기",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-28 아트나인)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "6번 칸",
+  "title_en": "Compartment No. 6",
+  "director": [
+   "유호 쿠오스마넨"
+  ],
+  "director_en": [
+   "Juho Kuosmanen"
+  ],
+  "cast": [
+   "세이디 하를라",
+   "유리 보리소프"
+  ],
+  "runtime": 107,
+  "country": [
+   "독일",
+   "핀란드",
+   "러시아",
+   "에스토니아"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2023-03-08",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20230082",
+  "tmdb_id": 588182,
+  "poster": "https://image.tmdb.org/t/p/w185/xRzoEljnd9pmTJpXctVtjvUH2tV.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스",
+   "원작",
+   "로드무비"
+  ],
+  "id": "6번 칸",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-25 더숲아트시네마)"
   },
   "programs": [],
   "reviews": []
@@ -1096,6 +1182,51 @@
   "reviews": []
  },
  {
+  "title_ko": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
+  "title_en": "Crayon Shin-chan the Movie: Spooky! My Yokai Vacation",
+  "director": [
+   "와타나베 마사키"
+  ],
+  "director_en": [
+   "Watanabe Masaki"
+  ],
+  "cast": [
+   "박영남",
+   "소연",
+   "김환진",
+   "여민정"
+  ],
+  "runtime": 100,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Animation",
+  "release_status": "신작",
+  "release_kr": "2026-12-03",
+  "release_month": null,
+  "year": null,
+  "in_releases": true,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20268441",
+  "tmdb_id": 1598766,
+  "poster": "https://image.tmdb.org/t/p/w185/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
+  "link": null,
+  "tags": [
+   "자동/신작판별",
+   "자동/상영작",
+   "모험",
+   "애니메이션",
+   "원작"
+  ],
+  "id": "극장판 짱구는 못말려 - 기기괴괴! 나의 요괴 바캉스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-24 아리랑시네센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "극장판 치이카와: 인어 섬의 비밀",
   "title_en": "Chiikawa the Movie: The Secret of the Mermaid Island",
   "director": [
@@ -1618,6 +1749,41 @@
    "독립영화"
   ],
   "id": "너바나 더 밴드",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "너와 나",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 972435,
+  "poster": "https://image.tmdb.org/t/p/w185/knxEfQXXbm0aPG4nTPU7MaCn6A0.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스",
+   "성장",
+   "퀴어",
+   "여성"
+  ],
+  "id": "너와 나",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-29 더숲아트시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -4516,6 +4682,50 @@
   "reviews": []
  },
  {
+  "title_ko": "몽상가의 나흘 밤",
+  "title_en": "Four Nights of a Dreamer",
+  "director": [
+   "로베르 브레송"
+  ],
+  "director_en": [
+   "Robert Bresson"
+  ],
+  "cast": [
+   "이자벨 웨인가튼"
+  ],
+  "runtime": 87,
+  "country": [
+   "프랑스",
+   "이탈리아"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20182546",
+  "tmdb_id": 55847,
+  "poster": "https://image.tmdb.org/t/p/w185/7if2J25PAoYwFldrkHXhsY5Pp8V.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스",
+   "고전",
+   "원작",
+   "예술가"
+  ],
+  "id": "몽상가의 나흘 밤",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-27 더숲아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "무현, 두 도시 이야기 : 파이널 컷",
   "title_en": "Moo-hyun, Tale of Two Cities - Final Cut",
   "director": [
@@ -4650,6 +4860,50 @@
    "영화에 관한 영화"
   ],
   "id": "미니언즈 & 몬스터즈",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "미드 90",
+  "title_en": "Mid90s",
+  "director": [
+   "조나 힐"
+  ],
+  "director_en": [
+   "Jonah Hill"
+  ],
+  "cast": [
+   "서니 설직",
+   "캐서린 워터스턴",
+   "루카스 헤지스"
+  ],
+  "runtime": 85,
+  "country": [
+   "미국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2019-09-25",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20190276",
+  "tmdb_id": 437586,
+  "poster": "https://image.tmdb.org/t/p/w185/g8m62GF8XPUCGLEZJDgzvVCT6du.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "코미디",
+   "성장",
+   "퀴어"
+  ],
+  "id": "미드 90",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-26 더숲아트시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -5594,6 +5848,49 @@
    "드라마"
   ],
   "id": "비광",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "비긴어게인",
+  "title_en": "Begin Again",
+  "director": [
+   "존 카니"
+  ],
+  "director_en": [
+   "John Carney"
+  ],
+  "cast": [
+   "키이라 나이틀리",
+   "마크 러팔로",
+   "애덤 리바인",
+   "헤일리 스테인펠드"
+  ],
+  "runtime": 103,
+  "country": [
+   "미국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2014-08-13",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20149629",
+  "tmdb_id": 198277,
+  "poster": "https://image.tmdb.org/t/p/w185/xVXC1mDkjJ1pK9tTFgO2DGPavJj.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "코미디",
+   "음악"
+  ],
+  "id": "비긴어게인",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-25 더숲아트시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -8320,6 +8617,9 @@
    "모험",
    "액션"
   ],
+  "review_candidates": [
+   "Little White Lies (위키백과에서 찾음) | https://lwlies.com/hard-craft/eye-of-the-giant"
+  ],
   "id": "오디세이",
   "programs": [],
   "reviews": []
@@ -8495,6 +8795,9 @@
   "tags": [
    "코미디",
    "음악"
+  ],
+  "review_candidates": [
+   "씨네21 (위키백과에서 찾음) | https://cine21.com/news/view/?mag_id=110206"
   ],
   "id": "와일드 씽",
   "programs": [],
@@ -10147,6 +10450,48 @@
   "reviews": []
  },
  {
+  "title_ko": "지구 최후의 밤",
+  "title_en": "Long Day's Journey Into Night",
+  "director": [
+   "비간"
+  ],
+  "director_en": [
+   "Gan Bi"
+  ],
+  "cast": [
+   "탕웨이",
+   "황각"
+  ],
+  "runtime": 138,
+  "country": [
+   "중국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2019-07-25",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20193265",
+  "tmdb_id": 1086037,
+  "poster": "https://image.tmdb.org/t/p/w185/v7SiGIDOia5nSsOpMfC3KYUIjpP.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "미스터리",
+   "원작"
+  ],
+  "id": "지구 최후의 밤",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-29 더숲아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "지난 여름",
   "title_en": "Last Summer",
   "director": [
@@ -10836,6 +11181,50 @@
    "여성"
   ],
   "id": "침묵의 친구",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "카메라를 멈추면 안 돼!",
+  "title_en": "One Cut of the Dead",
+  "director": [
+   "우에다 신이치로"
+  ],
+  "director_en": [
+   "Shinichiro Ueda"
+  ],
+  "cast": [
+   "하마츠 타카유키",
+   "아키야마 유즈키",
+   "나가야 카즈아키",
+   "슈하마 하루미"
+  ],
+  "runtime": 95,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2018-08-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20187142",
+  "tmdb_id": 513434,
+  "poster": "https://image.tmdb.org/t/p/w185/jioHvUiUYxPrIHzmHLQtvEh5EVB.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "코미디",
+   "호러",
+   "영화에 관한 영화"
+  ],
+  "id": "카메라를 멈추면 안 돼!",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-25 더숲아트시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -11644,6 +12033,48 @@
    "예술가"
   ],
   "id": "패러렐 테일즈 - 데칼로그",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "패터슨",
+  "title_en": "Paterson",
+  "director": [
+   "짐 자무쉬"
+  ],
+  "director_en": [
+   "Jim Jarmusch"
+  ],
+  "cast": [
+   "아담 드라이버",
+   "골시프테 파라하니"
+  ],
+  "runtime": 118,
+  "country": [
+   "프랑스",
+   "독일",
+   "미국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2017-12-21",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20176049",
+  "tmdb_id": 370755,
+  "poster": "https://image.tmdb.org/t/p/w185/tyug3ju4zaqglbndc8T6ZdUxl2j.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마"
+  ],
+  "id": "패터슨",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-29 더숲아트시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -12554,6 +12985,54 @@
    "독립영화"
   ],
   "id": "헤븐 노우즈 왓",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "헥스: 마녀왕국",
+  "title_en": "HEXED",
+  "director": [
+   "폰 비라선손",
+   "제이슨 핸드",
+   "조시 트리니다드"
+  ],
+  "director_en": [
+   "Fawn Veerasunthorn",
+   "Jason Hand",
+   "JOSIE TRINIDAD"
+  ],
+  "cast": [
+   "헤일리 스테인펠드",
+   "라시다 존스"
+  ],
+  "runtime": 109,
+  "country": [
+   "미국"
+  ],
+  "film_type": "Animation",
+  "release_status": "신작",
+  "release_kr": "2026-11-25",
+  "release_month": null,
+  "year": null,
+  "in_releases": true,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20264608",
+  "tmdb_id": 1538497,
+  "poster": "https://image.tmdb.org/t/p/w185/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
+  "link": null,
+  "tags": [
+   "자동/신작판별",
+   "자동/상영작",
+   "애니메이션",
+   "모험",
+   "성장",
+   "가족 관계"
+  ],
+  "id": "헥스 - 마녀왕국",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-24 아리랑시네센터)"
+  },
   "programs": [],
   "reviews": []
  },

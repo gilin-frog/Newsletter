@@ -73,6 +73,13 @@
    ]
   },
   {
+   "film": "너와 나",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "노 어더 랜드",
    "missing": [
     "director"
@@ -164,6 +171,12 @@
    "film": "모탈 컴뱃 2",
    "missing": [
     "director"
+   ]
+  },
+  {
+   "film": "몽상가의 나흘 밤",
+   "missing": [
+    "release_kr"
    ]
   },
   {
@@ -407,9 +420,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-24T01:23:29+00:00",
+ "generated_at": "2026-12-25T00:43:00+00:00",
  "counts": {
-  "films": 361,
+  "films": 372,
   "theaters": 14,
   "programs": 5
  }
