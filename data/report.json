@@ -144,12 +144,6 @@
    ]
   },
   {
-   "film": "로맨틱 컴퓨터",
-   "missing": [
-    "release_kr"
-   ]
-  },
-  {
    "film": "류이치 사카모토 - 다이어리",
    "missing": [
     "director"
@@ -420,7 +414,7 @@
    ]
   }
  ],
- "generated_at": "2026-12-29T03:12:38+00:00",
+ "generated_at": "2026-12-30T01:35:29+00:00",
  "counts": {
   "films": 372,
   "theaters": 14,
