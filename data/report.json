@@ -92,6 +92,12 @@
    ]
   },
   {
+   "film": "데스 오브 로빈 후드",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "데인저러스 애니멀스",
    "missing": [
     "director"
@@ -414,9 +420,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-30T07:01:27+00:00",
+ "generated_at": "2026-12-30T07:02:51+00:00",
  "counts": {
-  "films": 372,
+  "films": 374,
   "theaters": 14,
   "programs": 5
  }

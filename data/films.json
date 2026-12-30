@@ -742,6 +742,45 @@
   "reviews": []
  },
  {
+  "title_ko": "광야시대",
+  "title_en": "RESURRECTION",
+  "director": [
+   "비간"
+  ],
+  "director_en": [
+   "Gan Bi"
+  ],
+  "cast": [
+   "이양천새",
+   "서기"
+  ],
+  "runtime": 159,
+  "country": [
+   "중국"
+  ],
+  "film_type": "Live Action",
+  "release_status": "신작",
+  "release_kr": "2027-01-27",
+  "release_month": null,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20268388",
+  "tmdb_id": 10359,
+  "poster": "https://image.tmdb.org/t/p/w185/2j6cMHN1Mx1u8S897VVhO7wSrce.jpg",
+  "link": null,
+  "tags": [
+   "자동/개봉예정",
+   "범죄",
+   "미스터리"
+  ],
+  "id": "광야시대",
+  "sections": {
+   "메모": "KOBIS 개봉예정작에서 자동으로 만든 초안입니다. 사이트에 올리려면 approved를 true로 바꾸세요."
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "광장",
   "title_en": "The Square",
   "director": [
@@ -2387,6 +2426,41 @@
    "스릴러"
   ],
   "id": "데몬 샤크 헌터스",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "데스 오브 로빈 후드",
+  "title_en": "The Death of Robin Hood",
+  "director": [
+   "마이클 사노스키"
+  ],
+  "director_en": [
+   "Michael Sarnoski"
+  ],
+  "cast": [
+   "휴 잭맨",
+   "조디 코머"
+  ],
+  "runtime": 121,
+  "country": [
+   "미국"
+  ],
+  "film_type": "Live Action",
+  "release_status": "신작",
+  "release_kr": null,
+  "release_month": "2027-01",
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20267202",
+  "tmdb_id": 1284465,
+  "poster": "https://image.tmdb.org/t/p/w185/13MmRwmG5NmaMfU8qNrtgGXisiD.jpg",
+  "link": null,
+  "tags": [
+   "모험",
+   "드라마"
+  ],
+  "id": "데스 오브 로빈 후드",
   "programs": [],
   "reviews": []
  },
