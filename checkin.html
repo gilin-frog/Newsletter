@@ -136,7 +136,7 @@ form { display: grid; gap: 18px; }
         (data.tmdbKey ? '<span class="hint">목록에 없는 영화는 제목을 두 글자 이상 치면 찾아 드려요.</span>' : "") +
         (shows.length ? '<span class="hint">그날 이 극장 상영작이에요. 누르면 바로 채워집니다.</span>' : "") + "</div>" +
       (f.theater === Records.HOME
-        ? '<p class="hint" style="margin:0 0 18px">집에서 본 영화예요. 극장 도장과 방문 극장 수에는 들어가지 않고, Passport에 방구석 1열로 따로 쌓여요.</p>'
+        ? '<p class="hint" style="margin:0 0 18px">집에서 본 영화예요. 극장 도장과 방문 극장 수에는 들어가지 않고, 영화 여권에 방구석 1열로 따로 쌓여요.</p>'
         : '<fieldset class="field" style="border:0"><legend>상영 형태</legend><div class="seg fmts">' +
         ["디지털", "35mm", "IMAX", "Dolby", "ScreenX", "4DX"].map(function (x) { return '<button type="button" data-format="' + x + '" class="' + (f.format === x ? "on" : "") + '">' + x + "</button>"; }).join("") +
         '</div><div class="seg gvrow"><button type="button" data-gv class="' + (f.gv ? "on" : "") + '">with GV</button></div></fieldset>') +
