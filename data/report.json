@@ -42,6 +42,13 @@
    ]
   },
   {
+   "film": "귀향",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "그래도, 사랑해.",
    "missing": [
     "director"
@@ -63,6 +70,13 @@
    "film": "나니아 - 마법사의 조카",
    "missing": [
     "release_kr"
+   ]
+  },
+  {
+   "film": "나쁜 교육",
+   "missing": [
+    "release_kr",
+    "director"
    ]
   },
   {
@@ -141,6 +155,12 @@
    "missing": [
     "release_kr",
     "director"
+   ]
+  },
+  {
+   "film": "런던에서 온 사나이",
+   "missing": [
+    "release_kr"
    ]
   },
   {
@@ -329,6 +349,12 @@
    ]
   },
   {
+   "film": "와서 직접 봐봐",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "우리에게는 아직 내일이 있다",
    "missing": [
     "director"
@@ -440,6 +466,13 @@
    ]
   },
   {
+   "film": "하이힐",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "해피 아워",
    "missing": [
     "release_kr",
@@ -465,9 +498,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-31T01:07:31+00:00",
+ "generated_at": "2026-12-31T01:19:25+00:00",
  "counts": {
-  "films": 384,
+  "films": 396,
   "theaters": 14,
   "programs": 5
  }

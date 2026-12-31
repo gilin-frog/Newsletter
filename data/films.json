@@ -996,6 +996,38 @@
   "reviews": []
  },
  {
+  "title_ko": "귀향",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 384641,
+  "poster": "https://image.tmdb.org/t/p/w185/9ZZkrDtEG7yroF6PJ0PwiGw7KfT.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "역사"
+  ],
+  "id": "귀향",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-05 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "그녀가 돌아온 날",
   "title_en": "THE DAY SHE RETURNS",
   "director": [
@@ -1517,6 +1549,41 @@
    "원작"
   ],
   "id": "나니아 - 마법사의 조카",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "나쁜 교육",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 140,
+  "poster": "https://image.tmdb.org/t/p/w185/gUsYU7sw32Vs3wSxlJZWUesj1FK.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "범죄",
+   "퀴어",
+   "우정",
+   "영화에 관한 영화"
+  ],
+  "id": "나쁜 교육",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-05 서울영화센터)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -3161,6 +3228,48 @@
   "reviews": []
  },
  {
+  "title_ko": "라이브 플래쉬",
+  "title_en": "Live Flesh",
+  "director": [
+   "페드로 알모도바르"
+  ],
+  "director_en": [
+   "Pedro Almodovar"
+  ],
+  "cast": [
+   "하비에르 바르뎀",
+   "프란체스카 네리"
+  ],
+  "runtime": 90,
+  "country": [
+   "스페인"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "1999-10-09",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19970064",
+  "tmdb_id": 267,
+  "poster": "https://image.tmdb.org/t/p/w185/ihFKthUgFqKIIsuwM9Dm7vr3QR0.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스",
+   "성장"
+  ],
+  "id": "라이브 플래쉬",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-06 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "라이트하우스",
   "title_en": null,
   "director": [],
@@ -3331,6 +3440,50 @@
   "id": "러브레터",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 에무시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "런던에서 온 사나이",
+  "title_en": "The Man from London",
+  "director": [
+   "벨라 타르"
+  ],
+  "director_en": [
+   "Bela Tarr"
+  ],
+  "cast": [
+   "미로슬라브 크로보트",
+   "틸다 스윈튼"
+  ],
+  "runtime": 139,
+  "country": [
+   "프랑스",
+   "독일",
+   "헝가리"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20078751",
+  "tmdb_id": 31262,
+  "poster": "https://image.tmdb.org/t/p/w185/1Prf1Vdm88msqt4uvZ2iH5VysEy.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "미스터리",
+   "범죄",
+   "원작"
+  ],
+  "id": "런던에서 온 사나이",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-07 씨네큐브 광화문)"
   },
   "programs": [],
   "reviews": []
@@ -5556,6 +5709,48 @@
   "reviews": []
  },
  {
+  "title_ko": "벌집의 정령",
+  "title_en": "The Spirit Of The Beehive",
+  "director": [
+   "빅토르 에리세"
+  ],
+  "director_en": [
+   "Victor Erice"
+  ],
+  "cast": [
+   "아나 토렌트",
+   "이사벨 텔레리아"
+  ],
+  "runtime": 98,
+  "country": [
+   "스페인"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2025-01-29",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20113795",
+  "tmdb_id": 4495,
+  "poster": "https://image.tmdb.org/t/p/w185/j79GIofN9XNwRorNpFQoLGNELay.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "판타지",
+   "고전"
+  ],
+  "id": "벌집의 정령",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-05 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "베러티",
   "title_en": "Verity",
   "director": [
@@ -5924,6 +6119,48 @@
    "원작"
   ],
   "id": "브라이드!",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "브로큰 임브레이스",
+  "title_en": "Broken Hugs",
+  "director": [
+   "페드로 알모도바르"
+  ],
+  "director_en": [
+   "Pedro Almodovar"
+  ],
+  "cast": [
+   "페넬로페 크루즈",
+   "알레조 사우라스",
+   "안젤라 몰리나"
+  ],
+  "runtime": 120,
+  "country": [
+   "스페인"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2009-11-19",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20090588",
+  "tmdb_id": 8088,
+  "poster": "https://image.tmdb.org/t/p/w185/9lTYlbSbZE47YwidVtvpBNS2SBs.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스"
+  ],
+  "id": "브로큰 임브레이스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-06 서울영화센터)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -7529,6 +7766,51 @@
   "reviews": []
  },
  {
+  "title_ko": "신경쇠약 직전의 여자",
+  "title_en": "Women On The Verge Of A Nervous Breakdown",
+  "director": [
+   "페드로 알모도바르"
+  ],
+  "director_en": [
+   "Pedro Almodovar"
+  ],
+  "cast": [
+   "카르멘 마우라",
+   "안토니오 반데라스",
+   "줄리에타 세라노"
+  ],
+  "runtime": 89,
+  "country": [
+   "스페인"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "1991-06-22",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19910234",
+  "tmdb_id": 4203,
+  "poster": "https://image.tmdb.org/t/p/w185/A2c5XYOmgwgzvevmzNM7tOrXkno.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "코미디",
+   "드라마",
+   "여성",
+   "우정",
+   "독립영화"
+  ],
+  "id": "신경쇠약 직전의 여자",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-07 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "신병 더 무비: 군병원에 귀신이 산다",
   "title_en": "New Recruit: Haunted Military Hospital",
   "director": [
@@ -8293,6 +8575,44 @@
   "reviews": []
  },
  {
+  "title_ko": "어거스트 버진",
+  "title_en": "The August Virgin",
+  "director": [
+   "호나스 트루에바"
+  ],
+  "director_en": [
+   "Jonas Trueba"
+  ],
+  "cast": [],
+  "runtime": 129,
+  "country": [
+   "스페인"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2022-03-24",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20211527",
+  "tmdb_id": 562299,
+  "poster": "https://image.tmdb.org/t/p/w185/5hi8XizTWFOO5V7cX5m2PuST2Pz.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "코미디",
+   "드라마"
+  ],
+  "id": "어거스트 버진",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-06 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "어느 파리 택배기사의 48시간",
   "title_en": "Souleymane's Story",
   "director": [
@@ -8994,6 +9314,44 @@
    "독립영화"
   ],
   "id": "옵세션",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "와서 직접 봐봐",
+  "title_en": "You Have to Come and See It",
+  "director": [
+   "호나스 트루에바"
+  ],
+  "director_en": [
+   "Jonas Trueba"
+  ],
+  "cast": [],
+  "runtime": 65,
+  "country": [
+   "스페인"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20235535",
+  "tmdb_id": 837602,
+  "poster": "https://image.tmdb.org/t/p/w185/2XCxaYGcoqCtYvlktXFVuIb8lYL.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "코미디",
+   "드라마"
+  ],
+  "id": "와서 직접 봐봐",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-07 서울영화센터)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -10079,6 +10437,44 @@
    "드라마"
   ],
   "id": "이인",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "이제 다시 시작하려고 해",
+  "title_en": "The other way around",
+  "director": [
+   "호나스 트루에바"
+  ],
+  "director_en": [
+   "Jonas Trueba"
+  ],
+  "cast": [],
+  "runtime": 114,
+  "country": [
+   "스페인"
+  ],
+  "film_type": "Animation",
+  "release_status": null,
+  "release_kr": "2025-04-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20246191",
+  "tmdb_id": 1279964,
+  "poster": "https://image.tmdb.org/t/p/w185/sswQ6lniLzHK14pieJfLqv1LWkS.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "애니메이션",
+   "드라마"
+  ],
+  "id": "이제 다시 시작하려고 해",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-07 서울영화센터)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -11697,6 +12093,44 @@
   "reviews": []
  },
  {
+  "title_ko": "클로즈 유어 아이즈",
+  "title_en": "Close Your Eyes",
+  "director": [
+   "빅토르 에리세"
+  ],
+  "director_en": [
+   "Victor Erice"
+  ],
+  "cast": [],
+  "runtime": 169,
+  "country": [
+   "스페인"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2024-11-06",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20235557",
+  "tmdb_id": 658596,
+  "poster": "https://image.tmdb.org/t/p/w185/oHyhgkRl446TqkA2p00NWD439OD.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "호러",
+   "드라마"
+  ],
+  "id": "클로즈 유어 아이즈",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-07 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "클리프 부스의 더 뻔뻔한 모험",
   "title_en": "The Further Mis-Adventures of Cliff Booth",
   "director": [
@@ -13068,6 +13502,39 @@
    "원작"
   ],
   "id": "하우스메이드",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "하이힐",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 267573,
+  "poster": "https://image.tmdb.org/t/p/w185/rBHAMMBLFzB0YKtRtBUHkGMtwkE.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "액션",
+   "드라마",
+   "퀴어"
+  ],
+  "id": "하이힐",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-05 서울영화센터)"
+  },
   "programs": [],
   "reviews": []
  },
