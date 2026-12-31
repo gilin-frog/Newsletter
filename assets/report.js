@@ -12,14 +12,14 @@ var Report = (function () {
     "오늘 극장에서": ["상영 시간표", "극장 정보 (주소·홈페이지)", "특별전", "필터·검색"],
     "개봉 일정": ["영화 정보", "리뷰 링크", "장르 필터·검색", "내 Pick"],
     "카드 보관함": ["영화 카드", "극장·특별전 카드", "카드 연결"],
-    "내 Passport": ["도장", "여행기록", "관람 기록", "영화 추천 버튼"],
+    "내 기록": ["도장", "여행기록", "관람 기록", "영화 추천 버튼"],
     "관람 체크": ["극장 선택", "별점", "한줄평", "저장"],
     "영화 추천": ["받은 추천", "보내기", "설정"],
     "내 ID": ["ID 정하기", "ID 변경"],
     "기타": []
   };
   var FILE_PAGE = { "index.html": "오늘 극장에서", "": "오늘 극장에서", "releases.html": "개봉 일정", "cards.html": "카드 보관함",
-    "passport.html": "내 Passport", "checkin.html": "관람 체크", "recs.html": "영화 추천", "me.html": "내 ID" };
+    "passport.html": "내 기록", "checkin.html": "관람 체크", "recs.html": "영화 추천", "me.html": "내 ID" };
   var st = null, root = null, listening = false;
 
   function esc(s) { return Site.esc(s); }

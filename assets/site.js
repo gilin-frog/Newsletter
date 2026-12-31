@@ -34,7 +34,7 @@ var Site = (function () {
     ["index.html", "오늘 극장에서"],
     ["releases.html", "개봉 일정"],
     ["cards.html", "카드 보관함"],
-    ["passport.html", "내 Passport"]
+    ["passport.html", "내 기록"]
   ];
   function header(current) {
     var el = document.getElementById("top");
@@ -78,7 +78,7 @@ var Site = (function () {
   }
   function openReport(el) {
     ensureRecords()
-      .then(function () { return window.Report ? null : loadScript("assets/report.js?v=261222b"); })
+      .then(function () { return window.Report ? null : loadScript("assets/report.js?v=261231a"); })
       .then(function () { var d = el.dataset; Report.open({ film: d.film, theater: d.theater, date: d.date, time: d.time }, el); })
       .catch(function () { alert("오류 리포트 창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요."); });
   }
