@@ -142,6 +142,7 @@
   "booking_platform": "자체",
   "instagram": null,
   "homepage": "https://www.koreafilm.or.kr/cinematheque",
+  "programs_url": "https://koreafilm.or.kr/cinematheque/programs",
   "screens": null,
   "stamp": null,
   "tags": [
@@ -237,6 +238,7 @@
   "booking_platform": "디트릭스",
   "instagram": null,
   "homepage": "https://arthousemomo.co.kr/",
+  "programs_url": "https://arthousemomo.co.kr/special-program",
   "screens": null,
   "stamp": null,
   "tags": [
