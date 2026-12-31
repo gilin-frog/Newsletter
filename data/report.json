@@ -118,6 +118,12 @@
    ]
   },
   {
+   "film": "돼지와 군함",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "뒷자리에 태워줘",
    "missing": [
     "director"
@@ -213,6 +219,12 @@
    ]
   },
   {
+   "film": "미남 세르쥬",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "미션",
    "missing": [
     "release_kr",
@@ -253,6 +265,19 @@
    ]
   },
   {
+   "film": "복수는 나의 것",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
+   "film": "붉은 살의",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "사랑, 우유, 그리고 치즈",
    "missing": [
     "director"
@@ -284,6 +309,12 @@
    ]
   },
   {
+   "film": "선라이즈",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "소매치기",
    "missing": [
     "release_kr",
@@ -309,10 +340,31 @@
    ]
   },
   {
+   "film": "시네마테크 영화학교 1강 - 유레카",
+   "missing": [
+    "release_kr",
+    "poster",
+    "director"
+   ]
+  },
+  {
    "film": "시상식 BE -SEOUL, HELLO STRANGER",
    "missing": [
     "release_kr",
     "poster",
+    "director"
+   ]
+  },
+  {
+   "film": "신들의 깊은 욕망",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
+   "film": "아리엘",
+   "missing": [
+    "release_kr",
     "director"
    ]
   },
@@ -343,6 +395,18 @@
    ]
   },
   {
+   "film": "에에쟈나이카",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
+   "film": "연연풍진",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
    "film": "올 그린스",
    "missing": [
     "director"
@@ -368,6 +432,27 @@
   },
   {
    "film": "이어도",
+   "missing": [
+    "release_kr"
+   ]
+  },
+  {
+   "film": "인간증발",
+   "missing": [
+    "release_kr",
+    "poster",
+    "director"
+   ]
+  },
+  {
+   "film": "인류학 입문",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
+   "film": "일본곤충기",
    "missing": [
     "release_kr"
    ]
@@ -498,9 +583,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-31T02:20:56+00:00",
+ "generated_at": "2026-12-31T02:22:56+00:00",
  "counts": {
-  "films": 396,
+  "films": 411,
   "theaters": 14,
   "programs": 5
  }

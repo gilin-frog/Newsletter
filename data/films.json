@@ -338,7 +338,7 @@
   "approved": true,
   "kobis_code": "20254904",
   "tmdb_id": 1483525,
-  "poster": "https://image.tmdb.org/t/p/w185/7UAzxqezg5yvZyK3k62wOAzg0Zs.jpg",
+  "poster": "https://image.tmdb.org/t/p/w185/x6jswQmB10lv3CEZhO4yCWoHhpp.jpg",
   "link": null,
   "tags": [
    "드라마",
@@ -384,6 +384,48 @@
    "코미디"
   ],
   "id": "가족은 아니고",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "간장 선생",
+  "title_en": "Kanzo sensei",
+  "director": [
+   "이마무라 쇼헤이"
+  ],
+  "director_en": [
+   "Shohei Imamura"
+  ],
+  "cast": [
+   "아소 쿠미코",
+   "카라 주로",
+   "에모토 아키라"
+  ],
+  "runtime": 117,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2001-06-16",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19980047",
+  "tmdb_id": 68528,
+  "poster": "https://image.tmdb.org/t/p/w185/uBB8JObZ9lr58iHnn7UE87AHiwX.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "코미디",
+   "드라마"
+  ],
+  "id": "간장 선생",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-07 서울아트시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -518,7 +560,7 @@
   "approved": true,
   "kobis_code": "20247587",
   "tmdb_id": 369374,
-  "poster": "https://image.tmdb.org/t/p/w185/do2MBTBxmA9045upB4Z7SrQgns9.jpg",
+  "poster": "https://image.tmdb.org/t/p/w185/ha69smyAISTiqQKojjjCMnbXdA8.jpg",
   "link": null,
   "tags": [
    "서부극",
@@ -659,7 +701,7 @@
   "approved": true,
   "kobis_code": "20250824",
   "tmdb_id": 1603413,
-  "poster": "https://image.tmdb.org/t/p/w185/wUoLzYeVZBjipCek2uiOCT0UuN6.jpg",
+  "poster": "https://image.tmdb.org/t/p/w185/Aigch1bFRVVv3M7TEZ2FrjZFiRQ.jpg",
   "link": null,
   "tags": [
    "자동/개봉예정",
@@ -2723,6 +2765,46 @@
   "id": "돼지가 우물에 빠진 날",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-17 에무시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "돼지와 군함",
+  "title_en": "Pigs And Battleships",
+  "director": [
+   "이마무라 쇼헤이"
+  ],
+  "director_en": [
+   "Shohei Imamura"
+  ],
+  "cast": [],
+  "runtime": 108,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20127402",
+  "tmdb_id": 31104,
+  "poster": "https://image.tmdb.org/t/p/w185/zUJgHKs84sNvRZfhceRaMW89nuV.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "범죄",
+   "드라마",
+   "고전",
+   "사회"
+  ],
+  "id": "돼지와 군함",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-02 서울아트시네마)"
   },
   "programs": [],
   "reviews": []
@@ -5149,6 +5231,48 @@
   "reviews": []
  },
  {
+  "title_ko": "미남 세르쥬",
+  "title_en": "Bitter Reunion",
+  "director": [
+   "클로드 샤브롤"
+  ],
+  "director_en": [
+   "Claude Chabrol"
+  ],
+  "cast": [
+   "에드몽 뷰챙",
+   "제랄드 블랑"
+  ],
+  "runtime": 98,
+  "country": [
+   "프랑스"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20101383",
+  "tmdb_id": 5562,
+  "poster": "https://image.tmdb.org/t/p/w185/cvzE5sXIbkOMD5vdsciPJFT8YyJ.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "고전",
+   "우정"
+  ],
+  "id": "미남 세르쥬",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-31 서울아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "미니언즈 & 몬스터즈",
   "title_en": "MINIONS & MONSTERS",
   "director": [
@@ -5930,6 +6054,38 @@
   "reviews": []
  },
  {
+  "title_ko": "복수는 나의 것",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 4689,
+  "poster": "https://image.tmdb.org/t/p/w185/zrz5mJuXIhYGHBQndduUoT2JHvm.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "액션",
+   "드라마"
+  ],
+  "id": "복수는 나의 것",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-31 서울아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "부에노스 아이레스여 안녕",
   "title_en": "Adios Buenos Aires",
   "director": [
@@ -6080,6 +6236,44 @@
   "id": "붉은 사막",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-22 라이카시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "붉은 살의",
+  "title_en": "Intentions Of Murder",
+  "director": [
+   "이마무라 쇼헤이"
+  ],
+  "director_en": [
+   "Shohei Imamura"
+  ],
+  "cast": [],
+  "runtime": 150,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19648075",
+  "tmdb_id": 49571,
+  "poster": "https://image.tmdb.org/t/p/w185/8AIAu33U3DhQmvI0KwqpOcdJgWt.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "고전"
+  ],
+  "id": "붉은 살의",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-02 서울아트시네마)"
   },
   "programs": [],
   "reviews": []
@@ -6832,6 +7026,47 @@
   "id": "석류의 빛깔",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-23 에무시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "선라이즈",
+  "title_en": "Sunrise: A Song of Two Humans",
+  "director": [
+   "F.W. 무르나우"
+  ],
+  "director_en": [
+   "F.W. Murnau"
+  ],
+  "cast": [
+   "조지 오브라이언"
+  ],
+  "runtime": 95,
+  "country": [
+   "미국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20112688",
+  "tmdb_id": 631,
+  "poster": "https://image.tmdb.org/t/p/w185/5V9jDm4u2QemGHbqjUyP5HmFmzf.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스",
+   "고전"
+  ],
+  "id": "선라이즈",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-02 서울아트시네마)"
   },
   "programs": [],
   "reviews": []
@@ -7672,6 +7907,36 @@
   "reviews": []
  },
  {
+  "title_ko": "시네마테크 영화학교 1강: <유레카>",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": null,
+  "poster": null,
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "시네마테크 영화학교 1강 - 유레카",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-05 서울아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "시라트",
   "title_en": "Sirat",
   "director": [
@@ -7806,6 +8071,48 @@
   "id": "신경쇠약 직전의 여자",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-07 서울영화센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "신들의 깊은 욕망",
+  "title_en": "Deep Desire of Gods",
+  "director": [
+   "이마무라 쇼헤이"
+  ],
+  "director_en": [
+   "Shohei Imamura"
+  ],
+  "cast": [
+   "미쿠니 렌타로",
+   "카와라자키 초이치로"
+  ],
+  "runtime": 174,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "19688117",
+  "tmdb_id": 50696,
+  "poster": "https://image.tmdb.org/t/p/w185/u9elsQIbYL0uuQ16xRh0ui91uu6.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "고전",
+   "가족 관계"
+  ],
+  "id": "신들의 깊은 욕망",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-05 서울아트시네마)"
   },
   "programs": [],
   "reviews": []
@@ -8134,6 +8441,38 @@
    "독립영화"
   ],
   "id": "아르코",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "아리엘",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 2,
+  "poster": "https://image.tmdb.org/t/p/w185/zezQwt75vpXzj4Nhru0NJaCrnZO.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스"
+  ],
+  "id": "아리엘",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-07 서울아트시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -8819,6 +9158,47 @@
   "reviews": []
  },
  {
+  "title_ko": "에에쟈나이카",
+  "title_en": "Why Not?",
+  "director": [
+   "이마무라 쇼헤이"
+  ],
+  "director_en": [
+   "Shohei Imamura"
+  ],
+  "cast": [
+   "이즈미야 시게루",
+   "모모이 카오리",
+   "쿠사카리 마사오"
+  ],
+  "runtime": 151,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20172166",
+  "tmdb_id": 1801638,
+  "poster": "https://image.tmdb.org/t/p/w185/qP8njTIg9YbTfz6EasQtZ4bE2TO.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마"
+  ],
+  "id": "에에쟈나이카",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-03 서울아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "엔조",
   "title_en": "Enzo",
   "director": [
@@ -9004,6 +9384,46 @@
   "reviews": []
  },
  {
+  "title_ko": "연연풍진",
+  "title_en": "Dust in the Wind",
+  "director": [
+   "허우 샤오시엔"
+  ],
+  "director_en": [
+   "Hsiao-Hsien Hou"
+  ],
+  "cast": [
+   "신수분"
+  ],
+  "runtime": 109,
+  "country": [
+   "대만"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20080852",
+  "tmdb_id": 45996,
+  "poster": "https://image.tmdb.org/t/p/w185/tsJkQT2j1llQtyxrLsxzzZUnksR.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "로맨스"
+  ],
+  "id": "연연풍진",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-31 서울아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "연지구 디 오리지널 4K",
   "title_en": "Rouge",
   "director": [
@@ -9105,6 +9525,48 @@
    "코미디"
   ],
   "id": "영원",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "옆에서 숨만 쉬어도 좋아",
+  "title_en": "While You′re Here",
+  "director": [
+   "고형주"
+  ],
+  "director_en": [
+   "GO Hyeong-ju"
+  ],
+  "cast": [
+   "김향기",
+   "안동구",
+   "정이랑",
+   "고훈목"
+  ],
+  "runtime": 92,
+  "country": [
+   "한국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2026-11-18",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20231793",
+  "tmdb_id": 1125315,
+  "poster": "https://image.tmdb.org/t/p/w185/e1mlRZnKls1Hs1a5Ih1P3bsnIbq.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "로맨스"
+  ],
+  "id": "옆에서 숨만 쉬어도 좋아",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-02 인디스페이스)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -10588,6 +11050,70 @@
   "reviews": []
  },
  {
+  "title_ko": "인간증발",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 1857091,
+  "poster": null,
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "인간증발",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-06 서울아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "인류학 입문",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 42718,
+  "poster": "https://image.tmdb.org/t/p/w185/lMc40WSqDpWkqltoPwDMp28F7G0.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "코미디",
+   "드라마",
+   "고전",
+   "원작"
+  ],
+  "id": "인류학 입문",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-06 서울아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "인사이드 르윈",
   "title_en": "Inside Lewyn Davis",
   "director": [
@@ -10704,6 +11230,49 @@
    "우정"
   ],
   "id": "인턴",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "일본곤충기",
+  "title_en": "The Insect Woman",
+  "director": [
+   "이마무라 쇼헤이"
+  ],
+  "director_en": [
+   "Shohei Imamura"
+  ],
+  "cast": [
+   "하루카와 마스미",
+   "히다리 사치코"
+  ],
+  "runtime": 122,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20128467",
+  "tmdb_id": 42984,
+  "poster": "https://image.tmdb.org/t/p/w185/Ol4YF1PiTlkZWZnWEJF0P6xVVQ.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "고전",
+   "가족 관계",
+   "사회"
+  ],
+  "id": "일본곤충기",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-03 서울아트시네마)"
+  },
   "programs": [],
   "reviews": []
  },
