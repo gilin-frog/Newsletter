@@ -280,7 +280,9 @@
   function progLink(p) {
     var homes = (p.theaters || []).map(function (n) { return (D.theaters[n] || {}).homepage; }).filter(Boolean);
     if (p.source_url && homes.some(function (h) { return host(h) && host(h) === host(p.source_url); })) return p.source_url;
-    return homes[0] || "";
+    // 극장에 기획전 목록 페이지가 있으면 홈페이지 첫 화면 대신 그리로
+    var lists = (p.theaters || []).map(function (n) { return (D.theaters[n] || {}).programs_url; }).filter(Boolean);
+    return lists[0] || homes[0] || "";
   }
 
   function chips(id, counts, current, field, yellow) {
