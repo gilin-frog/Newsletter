@@ -1062,6 +1062,46 @@
   "reviews": []
  },
  {
+  "title_ko": "그리고 삶은 계속된다",
+  "title_en": "And Life Goes on...",
+  "director": [
+   "압바스 키아로스타미"
+  ],
+  "director_en": [
+   "Abbas Kiarostami"
+  ],
+  "cast": [
+   "부바 바이야르",
+   "파하드 케라만드"
+  ],
+  "runtime": 94,
+  "country": [
+   "이란"
+  ],
+  "film_type": "Documentary",
+  "release_status": null,
+  "release_kr": "1998-03-14",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20050096",
+  "tmdb_id": 1506718,
+  "poster": "https://image.tmdb.org/t/p/w185/rnf4NtM69uYSPn1HgXAbAiY6oCa.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "다큐멘터리"
+  ],
+  "id": "그리고 삶은 계속된다",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-01 더숲아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "그린 북",
   "title_en": "Green Book",
   "director": [
@@ -2269,6 +2309,50 @@
    "다큐멘터리"
   ],
   "id": "담요를 입은 사람",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "대통령 김대중",
+  "title_en": "President Kim Dae Jung",
+  "director": [
+   "정성훈"
+  ],
+  "director_en": [
+   "JEONG Seong-hoon"
+  ],
+  "cast": [
+   "김대중",
+   "장현성",
+   "한홍구",
+   "변영주"
+  ],
+  "runtime": 95,
+  "country": [
+   "한국"
+  ],
+  "film_type": "Documentary",
+  "release_status": null,
+  "release_kr": "2026-01-06",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20244181",
+  "tmdb_id": 1340388,
+  "poster": "https://image.tmdb.org/t/p/w185/oy1F22m6DMnBLN7nKrywCS70bzz.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "다큐멘터리",
+   "역사",
+   "사회"
+  ],
+  "id": "대통령 김대중",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-06 라이카시네마)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -5587,6 +5671,36 @@
   "reviews": []
  },
  {
+  "title_ko": "벨라 타르의 세계 씨네토크",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": null,
+  "poster": null,
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "벨라 타르의 세계 씨네토크",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-06 씨네큐브 광화문)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "변이",
   "title_en": "Species",
   "director": [
@@ -7350,6 +7464,36 @@
    "스릴러"
   ],
   "id": "시라트",
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "시상식 BE:SEOUL, HELLO STRANGER",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": null,
+  "poster": null,
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "시상식 BE -SEOUL, HELLO STRANGER",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-30 서울영화센터)"
+  },
   "programs": [],
   "reviews": []
  },
@@ -10790,6 +10934,36 @@
   "programs": []
  },
  {
+  "title_ko": "지우러 가는 길 + 과화만사성",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": null,
+  "poster": null,
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "지우러 가는 길 + 과화만사성",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-03 KU시네마테크)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "직사각형, 삼각형",
   "title_en": "Rectangle, Triangle",
   "director": [
@@ -11660,6 +11834,52 @@
   "reviews": []
  },
  {
+  "title_ko": "토리노의 말",
+  "title_en": "The Turin Horse",
+  "director": [
+   "벨라 타르"
+  ],
+  "director_en": [
+   "Bela Tarr"
+  ],
+  "cast": [
+   "에리카 보크",
+   "야노스 데르즈시"
+  ],
+  "runtime": 155,
+  "country": [
+   "헝가리",
+   "프랑스",
+   "독일",
+   "스위스",
+   "미국"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": "2012-02-23",
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20124427",
+  "tmdb_id": 81401,
+  "poster": "https://image.tmdb.org/t/p/w185/wZRROvVJWfuQNYV7Zzerv1Bmh6x.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "드라마",
+   "가족 관계",
+   "독립영화"
+  ],
+  "id": "토리노의 말",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-04 씨네큐브 광화문)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "토이 스토리 5",
   "title_en": "Toy Story 5",
   "director": [
@@ -12020,6 +12240,38 @@
   "reviews": []
  },
  {
+  "title_ko": "파멸",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": 4266,
+  "poster": "https://image.tmdb.org/t/p/w185/jiX8v5NPmnxQvIPxb6aZp76UYeJ.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "스릴러",
+   "고전"
+  ],
+  "id": "파멸",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2027-01-05 씨네큐브 광화문)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "파이널 피스",
   "title_en": "The Final Piece",
   "director": [
@@ -12357,6 +12609,46 @@
   "reviews": []
  },
  {
+  "title_ko": "풍류일대",
+  "title_en": "Caught by the Tides",
+  "director": [
+   "지아 장 커"
+  ],
+  "director_en": [
+   "Zhang Ke Jia"
+  ],
+  "cast": [
+   "자오 타오"
+  ],
+  "runtime": 111,
+  "country": [
+   "중국"
+  ],
+  "film_type": "Live Action",
+  "release_status": "신작",
+  "release_kr": "2026-12-31",
+  "release_month": null,
+  "year": null,
+  "in_releases": true,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20246317",
+  "tmdb_id": 1136837,
+  "poster": "https://image.tmdb.org/t/p/w185/27pwsYTYpOsgg0v87kejO5d585g.jpg",
+  "link": null,
+  "tags": [
+   "자동/신작판별",
+   "자동/상영작",
+   "드라마"
+  ],
+  "id": "풍류일대",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-31 더숲아트시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
   "title_ko": "프랙티컬 매직: 새로운 챕터",
   "title_en": "Practical Magic 2",
   "director": [
@@ -12627,6 +12919,36 @@
   "id": "하나 그리고 둘",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-20 에무시네마)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "하나 그리고 둘+원더풀 라이프+에브리씽 에브리웨어 올 앳 원스",
+  "title_en": null,
+  "director": [],
+  "director_en": [],
+  "cast": [],
+  "runtime": null,
+  "country": [],
+  "film_type": null,
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": null,
+  "tmdb_id": null,
+  "poster": null,
+  "link": null,
+  "tags": [
+   "자동/상영작"
+  ],
+  "id": "하나 그리고 둘+원더풀 라이프+에브리씽 에브리웨어 올 앳 원스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-31 아트나인)"
   },
   "programs": [],
   "reviews": []
@@ -13124,6 +13446,46 @@
   "id": "헥스 - 마녀왕국",
   "sections": {
    "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-24 아리랑시네센터)"
+  },
+  "programs": [],
+  "reviews": []
+ },
+ {
+  "title_ko": "헬프리스",
+  "title_en": "Helpless",
+  "director": [
+   "아오야마 신지"
+  ],
+  "director_en": [
+   "Shinji Aoyama"
+  ],
+  "cast": [
+   "미츠이시 켄",
+   "이사야마 히로코"
+  ],
+  "runtime": 80,
+  "country": [
+   "일본"
+  ],
+  "film_type": "Live Action",
+  "release_status": null,
+  "release_kr": null,
+  "release_month": null,
+  "year": null,
+  "in_releases": false,
+  "editor_pick": false,
+  "approved": true,
+  "kobis_code": "20147517",
+  "tmdb_id": 1588347,
+  "poster": "https://image.tmdb.org/t/p/w185/xzAL8vlF6PnBuLZo2PgarrTUDkA.jpg",
+  "link": null,
+  "tags": [
+   "자동/상영작",
+   "범죄"
+  ],
+  "id": "헬프리스",
+  "sections": {
+   "메모": "상영시간표에서 자동으로 만든 노트입니다. 정보가 틀리면 고쳐 주세요. (첫 상영 확인: 2026-12-31 에무시네마)"
   },
   "programs": [],
   "reviews": []

@@ -225,6 +225,14 @@
    ]
   },
   {
+   "film": "벨라 타르의 세계 씨네토크",
+   "missing": [
+    "release_kr",
+    "poster",
+    "director"
+   ]
+  },
+  {
    "film": "사랑, 우유, 그리고 치즈",
    "missing": [
     "director"
@@ -277,6 +285,14 @@
   {
    "film": "술타나의 꿈",
    "missing": [
+    "director"
+   ]
+  },
+  {
+   "film": "시상식 BE -SEOUL, HELLO STRANGER",
+   "missing": [
+    "release_kr",
+    "poster",
     "director"
    ]
   },
@@ -343,6 +359,14 @@
    ]
   },
   {
+   "film": "지우러 가는 길 + 과화만사성",
+   "missing": [
+    "release_kr",
+    "poster",
+    "director"
+   ]
+  },
+  {
    "film": "침묵의 친구",
    "missing": [
     "director"
@@ -375,6 +399,13 @@
    ]
   },
   {
+   "film": "파멸",
+   "missing": [
+    "release_kr",
+    "director"
+   ]
+  },
+  {
    "film": "페널티킥 앞에 선 골키퍼의 불안",
    "missing": [
     "release_kr"
@@ -394,6 +425,14 @@
    ]
   },
   {
+   "film": "하나 그리고 둘+원더풀 라이프+에브리씽 에브리웨어 올 앳 원스",
+   "missing": [
+    "release_kr",
+    "poster",
+    "director"
+   ]
+  },
+  {
    "film": "하나 그리고 둘",
    "missing": [
     "release_kr",
@@ -405,6 +444,12 @@
    "missing": [
     "release_kr",
     "director"
+   ]
+  },
+  {
+   "film": "헬프리스",
+   "missing": [
+    "release_kr"
    ]
   },
   {
@@ -420,9 +465,9 @@
    ]
   }
  ],
- "generated_at": "2026-12-31T00:39:12+00:00",
+ "generated_at": "2026-12-31T00:40:12+00:00",
  "counts": {
-  "films": 374,
+  "films": 384,
   "theaters": 14,
   "programs": 5
  }
